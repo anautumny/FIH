@@ -26,7 +26,7 @@ class CharacterSelectState(State):
             return
         self.app.progress = progress
         self.app.audio.play_sfx("confirm")
-        self.app.states.replace(HarborState(self.app))
+        self.app.states.replace(HarborState(self.app,start_empty_handed=True))
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:

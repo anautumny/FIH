@@ -24,12 +24,12 @@ class HarborState(State):
     BAIT_NOTICE_RECT = pygame.Rect(7, 245, 104, 20)
     CATCH_SUMMARY_RECT = pygame.Rect(24, 46, 432, 16)
     INVENTORY_LABEL = "`: Inventory"
-    def __init__(self, app):
+    def __init__(self, app, *, start_empty_handed=False):
         super().__init__(app)
         self.elapsed = 0.0
-        self.notice = "A/D: move   E: talk   F1: help"
+        self.notice = "A/D: move   1: hold rod   F1: help" if start_empty_handed else "A/D: move   E: talk   F1: help"
         self.notice_time = 7.0
-        self.selected_slot = 0
+        self.selected_slot = -1 if start_empty_handed else 0
         self.held_catch = None
         self.camera = 0
         self.inventory_rect = pygame.Rect(0, 0, app.ui.micro.size(self.INVENTORY_LABEL)[0] + 8, 10)
@@ -351,7 +351,7 @@ class HarborState(State):
                 if Progression(self.app.data, self.app.progress, self.app.saves.save).boss_ready(boss['id'], zone['id'], self.time.period):
                     hint = "F: Cast\nSomething powerful stirs here\nB: Fish clues"
                 else:
-                    hint = "F: Cast\nLegendary requirements: B"
+                    hint = "F: Cast"
             else:
                 hint = "F: Cast"
                 from ..progression import Progression

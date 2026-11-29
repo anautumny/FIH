@@ -68,7 +68,7 @@ conversion from that source. See `CREDITS_app_icon.txt`.
 
 ## Verification
 
-**297 tests passed**, including four packaging regressions for source/frozen
+**300 tests passed**, including four packaging regressions for source/frozen
 save paths, explicit save overrides and the seven transparent icon sizes.
 The standalone file is about 19.3 MiB. The asset audit decoded 1,132 images
 and 71 audio files with zero errors; existing merchant-anchor notices remain.
@@ -88,6 +88,11 @@ The live source save was validated read-only and was never shipped or migrated.
 The latest rebuild also includes inventory boss stacks and legacy trophy
 recovery. See BOSS_INVENTORY_VALIDATION.md and `artifacts/boss-inventory/` for
 the newer build hash, embedded-module check and isolated legacy-save launch.
+
+Release 1.0.1 adds empty-handed new adventures and removes the generic dock
+requirements caption. Its latest build hash/checks are in `artifacts/fresh-start/`
+and documented in FRESH_START_VALIDATION.md. Release versions now use numeric
+tags and titles without a `v` prefix.
 
 Automated launch and rule tests do not replace a human gameplay/audio session
 on each target machine.

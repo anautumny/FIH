@@ -93,6 +93,8 @@ installation, ignored by Git; it is not needed when a normal environment works.
   grass tufts. Lifebuoys attach to rails, lilies and buoys sit at the waterline,
   and submerged limestone/ruin feet reach the seabed. Water effects stay off
   solid bridge columns. Guides remain visible past nearby scenery.
+- New adventures arrive empty-handed. Press 1 to hold/stow the owned starting
+  rod before fishing. Merely opening and closing the Bag keeps it stowed.
 - F cast, Q/W/E/R shake, rarity alerts, Space hook and hold/release vertical reeling. RNG uses
   actual region/spot/time, rod capacity/luck, bait, preferred bait and pity.
 - Before the bite, press the one shown Q/W/E/R letter or click its keycap above
@@ -238,6 +240,8 @@ penalty, and original base weights remain. Final probabilities depend on the
 eligible pool. Region, fishing spot, capacity and boss progression still apply.
 Regional bosses can bite before regular discoveries are complete and can bite
 again after capture. The required rod, capacity and fishing spot still apply.
+The dock's generic "Legendary requirements" caption is removed; guides and
+discovered Index entries still explain the gear and location rules.
 Repeat victories increase the catch count; gold/equipment milestone rewards are
 awarded once. An early boss trophy stays saved while you finish the index; the
 last missing required fish triggers the island congratulations popup.
