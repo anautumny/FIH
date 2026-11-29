@@ -34,6 +34,7 @@ class GameApp:
         self.canvas = pygame.Surface(INTERNAL_SIZE).convert()
         self.clock = pygame.time.Clock()
         self.assets = AssetManager(self.config.root)
+        pygame.display.set_icon(self.assets.image('assets/app/fih-icon.png'))
         self.data = GameData(self.assets)
         set_image_loader(self.assets.image)
         self.ui = UI(self.assets)

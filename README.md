@@ -1,4 +1,14 @@
-# FIH — Shared environment pack (01)
+# FIH — Fish, Index, Hunt
+
+A pixel-art fishing adventure by **RAFFISHING**, with five islands, legendary
+bosses, secret catches, a fish collection and vertical reeling.
+
+**[Download FIH.exe for Windows 64-bit](https://github.com/anautumny/FIH/releases/latest/download/FIH.exe)**
+
+Download the executable and double-click it to play. Python is included;
+no separate installation is required. [View releases and checksums](https://github.com/anautumny/FIH/releases).
+
+![FIH fish mascot](assets/app/fih-icon.png)
 
 **Integrated application:** see [README_GAME.md](README_GAME.md) to run the
 completed eight-phase game with `main.py` or `launch.cmd`. The historical pack
@@ -6,6 +16,11 @@ documentation below is preserved.
 
 For repository contents, ignore rules and manual GitHub setup, see
 [Preparing FIH for GitHub](docs/GITHUB_SETUP.md).
+
+Developers: double-click `build-exe.cmd` to create `dist/FIH.exe` locally.
+See [Windows build and icon instructions](docs/WINDOWS_BUILD.md).
+
+## Original environment pack notes
 
 A starter art pack for Fish, Index, Hunt, using a low-detail cinnamon coastal palette and a side-view perspective. All source sprites are native-resolution RGBA PNG files. Terrain and water fill tiles are intentionally opaque; scenery sprites have transparent backgrounds. Use nearest-neighbor scaling (`pygame.transform.scale`, not `smoothscale`).
 

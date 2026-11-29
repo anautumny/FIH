@@ -1,6 +1,8 @@
 """Shared settings. All paths are anchored to the project, never the caller's cwd."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+import os
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 INTERNAL_SIZE = (480, 270)
@@ -10,11 +12,18 @@ MAX_FRAME_SECONDS = 0.1
 TITLE = "FIH — Fish, Index, Hunt"
 
 
+def default_save_path():
+    if getattr(sys,'frozen',False):
+        local=Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData'/'Local')
+        return local/'FIH'/'saves'/'progress.json'
+    return ROOT/'saves'/'progress.json'
+
+
 @dataclass(frozen=True)
 class Config:
     root: Path = ROOT
     window_size: tuple[int, int] = DEFAULT_WINDOW_SIZE
-    save_path: Path = ROOT / "saves" / "progress.json"
+    save_path: Path = field(default_factory=default_save_path)
     audio_enabled: bool = True
 
 

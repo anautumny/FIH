@@ -1,0 +1,9 @@
+FIH application icon — RAFFISHING
+
+New fish-with-straw-hat mascot generated with OpenAI built-in image_gen,
+transparent generation mode. The source image and full prompt are preserved in
+artwork/source/app_icon/. Existing game fish and character art is unchanged.
+
+tools/prepare_app_icon.py packages nearest-neighbor size variants into
+assets/app/fih.ico and a 256px assets/app/fih-icon.png. No external samples,
+stock icons or existing third-party character designs were used.

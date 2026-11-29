@@ -16,3 +16,8 @@ def fish_bag_usage(progress):
 
 def full_bag_message(progress):
     return f'Fish inventory full ({fish_bag_usage(progress)}).\nSell catches at a fish merchant.'
+
+
+def stack_label(catch):
+    quantity=catch.get('quantity',1)
+    return (f'x{quantity}' if quantity<100 else 'x99+') if quantity>1 else ''

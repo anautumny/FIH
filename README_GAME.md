@@ -21,6 +21,11 @@ prefers `.venv`, then `.runtime`, then a `python` executable on PATH. Use
 
 ## Standard installation on another computer
 
+For a standalone Windows build, run `dist/FIH.exe` or rebuild with
+`build-exe.cmd`. Python is bundled in the executable; players do not need a
+separate installation. See [Windows executable/icon guide](docs/WINDOWS_BUILD.md)
+for build dependencies and its separate persistent save location.
+
 With Python 3.12 installed:
 
 ```powershell
@@ -236,6 +241,11 @@ again after capture. The required rod, capacity and fishing spot still apply.
 Repeat victories increase the catch count; gold/equipment milestone rewards are
 awarded once. An early boss trophy stays saved while you finish the index; the
 last missing required fish triggers the island congratulations popup.
+Boss catches now also appear in fish Inventory: one protected stack per boss,
+with x2/x3 indicators for repeats. They can be held/favorited and keep their
+permanent Index entry. They are labeled Trophy and skipped by Sell All.
+Existing bosses are recovered on loading an older save; restart the game and
+Continue to see them. Existing source and executable save locations stay separate.
 
 Secrets and Trash can be caught with any owned/equipped rod at their existing
 locations. Their fixed chances stay unchanged; weights fit the rod's maximum kg.

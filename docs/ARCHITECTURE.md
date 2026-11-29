@@ -460,6 +460,17 @@ generator at encounter construction without changing actual inputs or rewards.
 Boss rewards are transactional and idempotent per encounter. The first capture
 records a permanent trophy and awards the configured gold/equipment once.
 Repeat encounters increment discoveries without duplicating those rewards.
+Each win also updates a protected inventory stack for that boss. A stack uses
+one slot, retains its favorite/held reference, and displays cumulative quantity.
+The actual boss sprite is holdable through the existing inventory/hotbar flow.
+Bosses remain non-sellable: quotes, Sell All and direct single-sale calls exclude
+or reject them, and the UI labels them Trophy instead of calculating a price.
+The optional `boss_inventory_version` field defaults to 1 for new progress.
+Legacy documents without it validate first, recover existing trophies/counts in
+memory, then mark version 1. Loading never rewrites the file; the next ordinary
+save persists recovery. Existing full bags preserve their catches even when
+recovery needs extra legacy slots. Repeat bosses share at most six stacks, so
+non-sellable duplicates cannot permanently fill all thirty storage slots.
 `complete_region` requires the full current required index and the boss trophy;
 it can run after either a boss or regular catch. Early trophies may belong to an
 unlocked, incomplete region, which save validation now permits. Completed/unlocked

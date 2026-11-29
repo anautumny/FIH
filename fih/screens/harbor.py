@@ -8,7 +8,7 @@ from ..player import Player
 from .dialogue import DialogueState
 from .overlays import PauseState
 from ..time import WorldClock
-from ..inventory import fish_bag_full, full_bag_message
+from ..inventory import fish_bag_full, full_bag_message,stack_label
 from ..rarity import rarity_color, rarity_strip
 
 
@@ -465,6 +465,8 @@ class HarborState(State):
                 if catch_index<len(self.app.progress.inventory_fish):
                     species=self.app.data.fish[self.app.progress.inventory_fish[catch_index]['fish_id']]
                     rarity_strip(surface,rect,species['rarity'])
+                    label=stack_label(self.app.progress.inventory_fish[catch_index])
+                    if label:ui.outlined_label(surface,label,(rect.x+10,rect.y+2),ui.micro,width=12)
                 if catch_index<len(self.app.progress.inventory_fish) and self.app.progress.inventory_fish[catch_index].get('favorite',False):
                     surface.blit(ui.favorite_marks[True],(rect.right-9,rect.y+2))
         ui.outlined_label(surface, self.INVENTORY_LABEL, self.inventory_rect.center, font=ui.micro, center=True,

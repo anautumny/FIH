@@ -1,8 +1,9 @@
 # Preparing FIH for GitHub
 
-The project root currently has no Git repository. The commands below are for
-you to run when ready. No repository, commit, remote or push was created during
-the ignore-file setup.
+The source repository is [anautumny/FIH](https://github.com/anautumny/FIH).
+This workspace uses `main` and the `origin` remote. Downloadable Windows builds
+are published under [Releases](https://github.com/anautumny/FIH/releases);
+`dist/FIH.exe` stays out of source commits and is attached to a release instead.
 
 ## Files to include
 
@@ -25,10 +26,10 @@ remain included. The original `previews/` library is separate and stays included
 
 ## Initialize, review and commit locally
 
-Open PowerShell in the FIH project folder:
+For a folder that has not been initialized, open PowerShell in FIH and run
+`git init -b main`. Clones/already-initialized folders skip that command:
 
 ```powershell
-git init -b main
 git add .
 git status --short
 git diff --cached --stat
@@ -48,14 +49,16 @@ need an explicit removal from Git's index to stop tracking them.
 
 ## Connect and push when you choose
 
-Create an empty repository on GitHub, then replace `YOUR-USERNAME` in:
+For a new copy without a remote, connect the existing repository below.
+Clones already have `origin`; check with `git remote -v` and skip remote add:
 
 ```powershell
-git remote add origin https://github.com/YOUR-USERNAME/FIH.git
+git remote add origin https://github.com/anautumny/FIH.git
 git push -u origin main
 ```
 
-These commands are provided for your use; nothing was pushed automatically.
+These commands are available for later source updates. Executable downloads
+belong on Releases rather than in the ignored build folders.
 
 ## Running a fresh clone
 
@@ -70,7 +73,7 @@ py -3.12 -m venv .venv
 Your local `.runtime/` does not need to be uploaded. A new player's save and
 sound settings are created locally. See [the game guide](../README_GAME.md).
 
-## Verified contents
+## Initial ignore-file verification
 
 The ignore rules passed 34 inclusion/exclusion checks using temporary Git
 metadata, leaving the project root uninitialized. The candidate upload contains

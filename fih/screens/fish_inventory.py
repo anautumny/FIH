@@ -1,7 +1,7 @@
 """Caught-fish storage expands upward from the square hotbar."""
 import pygame
 from fishing_rules import sale_value
-from ..inventory import fish_bag_usage
+from ..inventory import fish_bag_usage,stack_label
 from ..state import State
 from ..ui import panel, slot, button
 from ..economy import Economy
@@ -131,6 +131,8 @@ class FishInventoryState(State):
                 surface.blit(self.images[actual], self.images[actual].get_rect(center=rect.center))
                 fish=self.app.data.fish[self.catches[actual]['fish_id']]
                 rarity_strip(surface,rect,fish['rarity'])
+                if stack_label(self.catches[actual]):
+                    ui.outlined_label(surface,stack_label(self.catches[actual]),(rect.x+3,rect.y+2),ui.micro)
                 if self.catches[actual].get('favorite',False):surface.blit(ui.favorite_marks[True],(rect.right-9,rect.y+2))
         held=bool(self.catches) and self.harbor.held_catch is self.catches[self.selected]
         button(surface,self.HOLD_RECT,'Stow' if held else 'Hold',disabled=not self.catches,font=ui.small)
@@ -138,11 +140,13 @@ class FishInventoryState(State):
             catch = self.catches[self.selected]
             fish = self.app.data.fish[catch['fish_id']]
             color=rarity_color(fish['rarity'])
-            ui.outlined_label(surface, fish['name'], (130, 204), ui.small, color=color,width=160)
+            name=fish['name']+(f" x{catch['quantity']}" if catch.get('quantity',1)>1 else '')
+            ui.outlined_label(surface, name, (130, 204), ui.small, color=color,width=160)
             rarity=fish['rarity'].title()
             ui.outlined_label(surface,rarity,(130,218),ui.prompt,color=color)
             start=130+ui.prompt.size(rarity)[0]+5
-            ui.label(surface, f"| {catch['weight_kg']:.2f} kg | {sale_value(fish, catch['weight_kg']):,} G",
+            value=f"{sale_value(fish,catch['weight_kg']):,} G" if fish['sellable'] else 'Trophy'
+            ui.label(surface, f"| {catch['weight_kg']:.2f} kg | {value}",
                      (start, 218), ui.prompt, width=290-start)
         else:
             ui.label(surface, 'No catches yet', (130, 204), ui.small)

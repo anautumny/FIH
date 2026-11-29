@@ -46,11 +46,13 @@ class EconomyState(State):
         if self.mode in ("inventory", "sell") and not self.EQUIPMENT_ONLY:
             for index, catch in enumerate(p.inventory_fish):
                 fish = data.fish[catch["fish_id"]]
-                value = sale_value(fish, catch["weight_kg"])
+                value = f"{sale_value(fish,catch['weight_kg']):,} G" if fish['sellable'] else 'Trophy - kept'
+                trophy_note=(f"Protected trophy | {catch.get('quantity',1)} caught.\nCannot be sold. Hold it from Inventory.\n" if not fish['sellable'] else '')
                 rows.append({"kind": "fish", "id": index, "name": fish["name"], "sprite": fish["sprite"],
                              'favorite': catch.get('favorite', False), 'rarity': fish['rarity'],
-                             "status": f"{catch['weight_kg']:.2f} kg  /  {value:,} G",
-                             "description": f"{fish['name']}\nRarity: {fish['rarity'].title()}\nWeight: {catch['weight_kg']:.2f} kg\nValue: {value:,} G\n" + ('Favorite: skipped by Sell All.\n' if catch.get('favorite',False) else '') + ("Selling keeps index progress." if self.mode == "sell" else "Sell at a fish merchant.")})
+                             "sellable":fish['sellable'],
+                             "status": f"{catch['weight_kg']:.2f} kg  /  {value}",
+                             "description": f"{fish['name']}\nRarity: {fish['rarity'].title()}\nWeight: {catch['weight_kg']:.2f} kg\nValue: {value}\n" + trophy_note + ('Favorite: skipped by Sell All.\n' if catch.get('favorite',False) else '') + ("Selling keeps index progress." if self.mode == "sell" else "Sell at a fish merchant.")})
         if self.mode == "bait":
             level = list(data.levels).index(p.current_region) + 1
             for bait in data.baits.values():
@@ -86,8 +88,8 @@ class EconomyState(State):
                     ("Buy 5", lambda: self.transact(lambda: self.service.buy_bait(row["id"], 5)), available and p.gold >= price * 5),
                     ("No bait", lambda: self.transact(lambda: self.service.equip_bait(None)), p.equipped_bait is not None)]
         if self.mode == "sell":
-            eligible=any(not catch.get('favorite',False) for catch in p.inventory_fish)
-            return [("Sell fish", self.activate, bool(row)), ("Sell all", self.request_sell_all, eligible)]
+            eligible=any(self.app.data.fish[c['fish_id']]['sellable'] and not c.get('favorite',False) for c in p.inventory_fish)
+            return [("Sell fish", self.activate, bool(row) and row.get('sellable',False)), ("Sell all", self.request_sell_all, eligible)]
         if row and row["kind"] == "rod":
             owned = row["id"] in p.owned_rods
             equipped = row["id"] == p.equipped_rod

@@ -44,6 +44,7 @@ class SellAllConfirmState(State):
         panel(surface,self.PANEL_RECT)
         ui.label(surface,'Sell all catches?',(240,82),ui.heading,center=True,width=284)
         kept=f"{quote.protected_count} favorite{'s' if quote.protected_count!=1 else ''} kept"
+        if quote.trophy_count:kept=f'{quote.protected_count} protected kept'
         ui.label(surface,f'{quote.count} to sell | {kept}',(240,110),ui.small,center=True,width=284)
         ui.label(surface,f'You earn {quote.gold:,} G',(240,134),ui.body,center=True,width=284)
         ui.label(surface,f'Gold: {self.app.progress.gold:,} -> {self.app.progress.gold+quote.gold:,}',(240,154),ui.small,center=True,width=284)

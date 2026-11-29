@@ -10,6 +10,7 @@ class SaleQuote:
     gold: int
     protected_count: int
     inventory_stamp: tuple
+    trophy_count: int = 0
 
 
 class Economy:
@@ -133,12 +134,17 @@ class Economy:
         catches = self.progress.inventory_fish
         if not catches:
             raise ValueError('No catches to sell.')
-        eligible = [catch for catch in catches if not catch.get('favorite', False)]
+        eligible = [catch for catch in catches if self.data.fish[catch['fish_id']]['sellable'] and not catch.get('favorite', False)]
         if not eligible:
+            if all(not self.data.fish[c['fish_id']]['sellable'] for c in catches):
+                raise ValueError('Boss trophies are kept. Catch regular fish to sell.')
+            if any(not self.data.fish[c['fish_id']]['sellable'] for c in catches):
+                raise ValueError('All sellable catches are favorites. Boss trophies are kept.')
             raise ValueError('All catches are favorites. Unfavorite one in Inventory first.')
         value = sum(sale_value(self.data.fish[catch['fish_id']], catch['weight_kg']) for catch in eligible)
-        stamp = tuple((id(catch), catch['fish_id'], catch['weight_kg'], catch.get('favorite', False)) for catch in catches)
-        return SaleQuote(len(eligible), value, len(catches)-len(eligible), stamp)
+        stamp = tuple((id(catch), catch['fish_id'], catch['weight_kg'], catch.get('favorite', False),catch.get('quantity',1)) for catch in catches)
+        trophies=sum(not self.data.fish[c['fish_id']]['sellable'] for c in catches)
+        return SaleQuote(len(eligible), value, len(catches)-len(eligible), stamp,trophies)
 
     def sell_all(self, quote):
         if quote != self.sell_quote():
@@ -151,16 +157,20 @@ class Economy:
             raise ValueError("No fish to sell. Cast at a regular fishing spot.")
         if index is not None and (type(index) is not int or not 0 <= index < len(catches)):
             raise ValueError("Select a captured fish.")
+        if index is not None and not self.data.fish[catches[index]['fish_id']]['sellable']:
+            raise ValueError('Boss trophies cannot be sold.')
         if index is None:
             self.sell_quote()  # Reject an all-favorite bag without writing a save.
         def change():
-            selected = [catch for catch in catches if not catch.get('favorite', False)] if index is None else [catches[index]]
+            selected = [catch for catch in catches if self.data.fish[catch['fish_id']]['sellable'] and not catch.get('favorite', False)] if index is None else [catches[index]]
             value = sum(sale_value(self.data.fish[c["fish_id"]], c["weight_kg"]) for c in selected)
             if index is None:
-                catches[:] = [catch for catch in catches if catch.get('favorite', False)]
+                catches[:] = [catch for catch in catches if catch.get('favorite', False) or not self.data.fish[catch['fish_id']]['sellable']]
             else:
                 catches.pop(index)
             self.progress.gold += value
             kept = f"{len(catches)} favorite{'s' if len(catches)!=1 else ''} kept." if index is None and catches else 'Index discoveries are permanent.'
+            if index is None and any(not self.data.fish[c['fish_id']]['sellable'] for c in catches):
+                kept=f'{len(catches)} protected catches kept.'
             return f"Sold for {value:,} G. {kept}"
         return self.transaction(change)

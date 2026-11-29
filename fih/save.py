@@ -33,6 +33,7 @@ class Progress:
     duplicate_streak: int = 0
     player_x: float = 76.0
     weather_seed: int = field(default_factory=lambda: random.SystemRandom().randrange(2**31))
+    boss_inventory_version: int = 1
 
     def to_dict(self):
         return {"version": SCHEMA_VERSION, **asdict(self)}
@@ -42,11 +43,26 @@ class Progress:
         if (not isinstance(document, dict) or type(document.get("version")) is not int
                 or document["version"] != SCHEMA_VERSION):
             raise ValueError("Unsupported save format")
-        values = {key: document[key] for key in cls.__dataclass_fields__ if key != 'weather_seed'}
+        values = {key: document[key] for key in cls.__dataclass_fields__ if key not in ('weather_seed','boss_inventory_version')}
         values['weather_seed'] = document.get('weather_seed', 0)
+        values['boss_inventory_version'] = document.get('boss_inventory_version',0)
         progress = cls(**values)
         progress.validate(data)
+        if progress.boss_inventory_version==0:
+            for boss_id in progress.captured_bosses:
+                progress.store_boss(data,boss_id)
+            progress.boss_inventory_version=1
+            progress.validate(data)
         return progress
+
+    def store_boss(self,data,boss_id):
+        """One protected inventory stack per boss, retaining favorite/held refs."""
+        count=self.discoveries[boss_id]
+        catch=next((c for c in self.inventory_fish if c['fish_id']==boss_id),None)
+        if catch is None:
+            catch={'fish_id':boss_id,'weight_kg':data.fish[boss_id]['weight_max_kg']}
+            self.inventory_fish.append(catch)
+        catch['quantity']=count
 
     def validate(self, data):
         def require(condition, message):
@@ -80,6 +96,7 @@ class Progress:
         require(math.isfinite(seconds) and math.ulp(seconds) <= 1/60,
                 "Game clock cannot represent animation time safely")
         require(integer(self.weather_seed) and self.weather_seed < 2**31, 'Invalid weather seed')
+        require(type(self.boss_inventory_version) is int and self.boss_inventory_version in (0,1),'Invalid boss inventory version')
         require(number(self.player_x), "Invalid player position")
         require(ids(self.owned_rods, data.rods) and bool(self.owned_rods), "Invalid owned rods")
         require(self.equipped_rod is None or (isinstance(self.equipped_rod, str) and self.equipped_rod in self.owned_rods),
@@ -119,15 +136,23 @@ class Progress:
         require(isinstance(self.current_region, str) and self.current_region in self.unlocked_regions,
                 "Current region is locked")
         require(isinstance(self.inventory_fish, list), "Invalid fish inventory")
+        boss_stacks=set()
         for catch in self.inventory_fish:
             require(isinstance(catch, dict) and isinstance(catch.get("fish_id"), str)
                     and catch.get("fish_id") in data.fish, "Invalid catch species")
             species = data.fish[catch["fish_id"]]
             weight = catch.get("weight_kg")
             require(type(catch.get('favorite', False)) is bool, 'Invalid catch favorite flag')
-            require(species["sellable"] and number(weight) and
+            trophy=species['kind'] in ('regional_boss','final_boss')
+            quantity=catch.get('quantity',1)
+            require(integer(quantity,1) and (trophy or quantity==1),'Invalid catch quantity')
+            if trophy:
+                require(species['id'] in self.captured_bosses and species['id'] not in boss_stacks
+                        and quantity<=self.discoveries[species['id']],'Invalid boss inventory stack')
+                boss_stacks.add(species['id'])
+            require((species["sellable"] or trophy) and number(weight) and
                     (.01 if species['kind'] in ('secret','trash') else species["weight_min_kg"]) <= weight <= species["weight_max_kg"],
-                    "Invalid catch weight or trophy in inventory")
+                    "Invalid catch weight")
 
 
 class SaveManager:

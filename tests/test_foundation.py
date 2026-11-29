@@ -127,7 +127,7 @@ class StateTests(unittest.TestCase):
     def test_library_references_and_database_integrity(self):
         report = audit()
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["counts"]["asset_pngs"], 1076)
+        self.assertEqual(report["counts"]["asset_pngs"], 1077)
 
 
 class AppTests(unittest.TestCase):
