@@ -1,0 +1,3655 @@
+{
+  "id": "level_04",
+  "name": "Patag Highlands",
+  "tile_size": 16,
+  "world_size": [
+    1152,
+    272
+  ],
+  "viewport": [
+    480,
+    270
+  ],
+  "ground_y": 176,
+  "walk_bounds": [
+    12,
+    882
+  ],
+  "spawn": [
+    82,
+    176
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1024,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1024,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1024,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1024,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1024,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1040,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1040,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1040,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1040,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1040,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1056,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1056,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1056,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1056,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1056,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1072,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1072,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1072,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1072,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1072,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1088,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1088,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1088,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1088,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1088,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1104,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1104,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1104,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1104,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1104,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1120,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1120,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1120,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1120,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1120,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1136,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1136,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1136,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1136,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1136,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 368,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 400,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 416,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 432,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 464,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 480,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 480,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 496,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 496,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 496,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_left_ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 256,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 240,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 608,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 608,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 608,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 608,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 624,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 624,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 624,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/depth/tiles/ground_shore_right_ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 656,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 672,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 688,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 720,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 736,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 752,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 784,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 800,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 816,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 832,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 832,
+      "y": 192,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 832,
+      "y": 208,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 832,
+      "y": 224,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 832,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 848,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 864,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 880,
+      "y": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/tiles/deck_01.png",
+      "animated": false
+    }
+  ],
+  "props": [
+    {
+      "x": 1,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/pine_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 277,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/pine_00.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 296,
+      "bottom": 270,
+      "asset": "assets/environments/patag_highlands/depth/props/waterfall_bank_00.png",
+      "layer": "landscape"
+    },
+    {
+      "x": 401,
+      "bottom": 270,
+      "asset": "assets/environments/patag_highlands/enhanced/props/rocks_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 451,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/pine_00.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 601,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/crystal_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 719,
+      "bottom": 270,
+      "asset": "assets/environments/patag_highlands/enhanced/props/crystal_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 888,
+      "bottom": 270,
+      "asset": "assets/environments/patag_highlands/depth/props/waterfall_bank_00.png",
+      "layer": "landscape"
+    },
+    {
+      "x": 980,
+      "bottom": 270,
+      "asset": "assets/environments/patag_highlands/enhanced/props/rocks_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 170,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/buildings/rod_shop.png",
+      "layer": "back"
+    },
+    {
+      "x": 505,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/buildings/fish_stall_back.png",
+      "layer": "back"
+    },
+    {
+      "x": 505,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/buildings/fish_stall_counter.png",
+      "layer": "front"
+    },
+    {
+      "x": 54,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/buildings/coastal_house.png",
+      "layer": "back"
+    },
+    {
+      "x": 710,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/lantern_00.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 838,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/lantern_00.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 792,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/depth/props/marker_compact.png",
+      "layer": "back"
+    },
+    {
+      "x": 20,
+      "bottom": 176,
+      "layer": "back",
+      "asset": "assets/environments/shared/decorations/vegetation/grass_tuft.png"
+    },
+    {
+      "x": 300,
+      "bottom": 176,
+      "layer": "back",
+      "asset": "assets/environments/shared/decorations/vegetation/grass_tuft.png"
+    },
+    {
+      "x": 473,
+      "bottom": 176,
+      "layer": "back",
+      "asset": "assets/environments/shared/decorations/vegetation/grass_tuft.png"
+    },
+    {
+      "x": 628,
+      "bottom": 176,
+      "layer": "back",
+      "asset": "assets/environments/shared/decorations/vegetation/grass_tuft.png"
+    },
+    {
+      "x": 728,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/enhanced/props/stone_rail_00.png",
+      "layer": "back"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "harbor_guide",
+      "x": 54,
+      "y": 176,
+      "interaction": "guide"
+    },
+    {
+      "id": "rod_merchant",
+      "x": 226,
+      "y": 176,
+      "interaction": "rod_shop"
+    },
+    {
+      "id": "fish_merchant",
+      "x": 545,
+      "y": 161,
+      "interaction": "sell_fish"
+    }
+  ],
+  "fishing_zones": [
+    {
+      "id": "regular_spot",
+      "x_min": 680,
+      "x_max": 812,
+      "kind": "regular"
+    },
+    {
+      "id": "legendary_spot",
+      "x_min": 824,
+      "x_max": 882,
+      "kind": "legendary",
+      "requires": [
+        "regular_bestiary_complete",
+        "astral_rod"
+      ]
+    }
+  ],
+  "sky": {
+    "morning": "assets/environments/patag_highlands/enhanced/sky/morning.png",
+    "afternoon": "assets/environments/patag_highlands/enhanced/sky/afternoon.png",
+    "sunset": "assets/environments/patag_highlands/enhanced/sky/sunset.png",
+    "night": "assets/environments/patag_highlands/enhanced/sky/night.png"
+  },
+  "default_phase": "morning",
+  "visual_revision": "regional_environment_v3",
+  "environment_depth": {
+    "backgrounds": {
+      "morning": {
+        "sky": "assets/environments/patag_highlands/depth/backgrounds/sky/morning.png",
+        "clouds": "assets/environments/patag_highlands/depth/backgrounds/clouds/morning.png",
+        "far": "assets/environments/patag_highlands/depth/backgrounds/far/morning.png",
+        "mid": "assets/environments/patag_highlands/depth/backgrounds/mid/morning.png",
+        "near": "assets/environments/patag_highlands/depth/backgrounds/near/morning.png"
+      },
+      "afternoon": {
+        "sky": "assets/environments/patag_highlands/depth/backgrounds/sky/afternoon.png",
+        "clouds": "assets/environments/patag_highlands/depth/backgrounds/clouds/afternoon.png",
+        "far": "assets/environments/patag_highlands/depth/backgrounds/far/afternoon.png",
+        "mid": "assets/environments/patag_highlands/depth/backgrounds/mid/afternoon.png",
+        "near": "assets/environments/patag_highlands/depth/backgrounds/near/afternoon.png"
+      },
+      "sunset": {
+        "sky": "assets/environments/patag_highlands/depth/backgrounds/sky/sunset.png",
+        "clouds": "assets/environments/patag_highlands/depth/backgrounds/clouds/sunset.png",
+        "far": "assets/environments/patag_highlands/depth/backgrounds/far/sunset.png",
+        "mid": "assets/environments/patag_highlands/depth/backgrounds/mid/sunset.png",
+        "near": "assets/environments/patag_highlands/depth/backgrounds/near/sunset.png"
+      },
+      "night": {
+        "sky": "assets/environments/patag_highlands/depth/backgrounds/sky/night.png",
+        "clouds": "assets/environments/patag_highlands/depth/backgrounds/clouds/night.png",
+        "far": "assets/environments/patag_highlands/depth/backgrounds/far/night.png",
+        "mid": "assets/environments/patag_highlands/depth/backgrounds/mid/night.png",
+        "near": "assets/environments/patag_highlands/depth/backgrounds/near/night.png"
+      }
+    },
+    "parallax": {
+      "clouds": 0.04,
+      "far": 0.12,
+      "mid": 0.23,
+      "near": 0.36
+    },
+    "decorations": {
+      "soil_0": "assets/environments/patag_highlands/depth/decorations/soil_00.png",
+      "soil_1": "assets/environments/patag_highlands/depth/decorations/soil_01.png",
+      "soil_2": "assets/environments/patag_highlands/depth/decorations/soil_02.png",
+      "soil_3": "assets/environments/patag_highlands/depth/decorations/soil_03.png",
+      "roots": "assets/environments/patag_highlands/depth/decorations/roots_00.png",
+      "moss": "assets/environments/patag_highlands/depth/decorations/moss_00.png",
+      "grass_edge": "assets/environments/patag_highlands/depth/decorations/grass_edge_00.png",
+      "pebbles_0": "assets/environments/patag_highlands/depth/decorations/pebbles_00.png",
+      "pebbles_1": "assets/environments/patag_highlands/depth/decorations/pebbles_01.png",
+      "pebbles_2": "assets/environments/patag_highlands/depth/decorations/pebbles_02.png",
+      "brace": "assets/environments/patag_highlands/depth/decorations/brace_00.png",
+      "mooring_post": "assets/environments/patag_highlands/depth/decorations/mooring_post_00.png",
+      "seabed": "assets/environments/patag_highlands/depth/decorations/seabed_00.png",
+      "bird": "assets/environments/patag_highlands/depth/animations/bird",
+      "fish_shadow": "assets/environments/patag_highlands/depth/animations/fish_shadow"
+    },
+    "animations": {
+      "assets/environments/patag_highlands/enhanced/props/pine_00.png": "assets/environments/patag_highlands/depth/animations/pine_00",
+      "assets/environments/patag_highlands/depth/props/waterfall_bank_00.png": "assets/environments/patag_highlands/depth/animations/waterfall_bank_00",
+      "assets/environments/shared/decorations/vegetation/grass_tuft.png": "assets/environments/patag_highlands/depth/animations/grass_tuft",
+      "assets/environments/patag_highlands/props/fern.png": "assets/environments/patag_highlands/depth/animations/fern"
+    }
+  }
+}

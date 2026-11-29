@@ -1,0 +1,123 @@
+"""Shared deterministic, frame-rate independent vertical fishing logic (no Pygame)."""
+from dataclasses import dataclass, field
+import random
+import math
+
+TRACK_HEIGHT = 124
+READY_SECONDS = 1.0
+RARITY_ACTIVITY = {'common': 1.15, 'uncommon': 1.3, 'rare': 1.45, 'epic': 1.6, 'legendary': 1.75}
+RARITY_TURN_FREQUENCY = {'common': 1.15, 'uncommon': 1.35, 'rare': 1.6, 'epic': 1.85, 'legendary': 2.1}
+RARITY_ACTIVITY['secret']=1.75
+RARITY_TURN_FREQUENCY['secret']=2.1
+RARITY_ACTIVITY['trash']=.9
+RARITY_TURN_FREQUENCY['trash']=.9
+
+
+def progress_speed_penalty(fish):
+    return max(0, min(90, fish.get('progress_speed_penalty_pct', 0)))
+
+
+def progress_gain(fish):
+    difficulty = max(1, min(10, fish.get('difficulty', 1)))
+    return max(12, 24 - .9 * difficulty) * (1 - progress_speed_penalty(fish) / 100)
+
+
+def movement_factor(rod, fish):
+    resilience = min(90, max(0, rod['resilience_pct']))
+    return RARITY_ACTIVITY.get(fish.get('rarity', 'common'), 1.0) * (1 - .35 * resilience / 100)
+
+
+def turn_frequency_factor(rod, fish):
+    resilience = min(90, max(0, rod['resilience_pct']))
+    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * (1 - .35 * resilience / 100)
+
+
+def control_height(rod, track_height=TRACK_HEIGHT):
+    return min(track_height * .65, max(12, track_height * .25 * (1 + rod['control_pct']/100)))
+
+
+def progress_loss(base, rod):
+    return base * (1 - min(90, max(0, rod['resilience_pct'])) / 100)
+
+
+def panel_position(player_rect, facing, viewport=(480,270), size=(40,108)):
+    """Screen-space rect tuple, aligned beside player, clamped to viewport."""
+    x,y,w,h = player_rect; pw,ph=size; vw,vh=viewport
+    right=x+w+8; left=x-pw-8
+    px=right if facing>=0 else left
+    if px<0 or px+pw>vw: px=left if facing>=0 else right
+    return (max(0,min(vw-pw,px)),max(0,min(vh-ph,y+h-ph)),pw,ph)
+
+
+@dataclass
+class Reeling:
+    rod: dict
+    fish: dict
+    rng: random.Random = field(default_factory=random.Random)
+    progress: float = 30.0
+    fish_y: float = 62.0
+    bar_y: float = 62.0
+    velocity: float = 0.0
+    elapsed: float = 0.0
+    target_y: float = 62.0
+    change_in: float = 0.0
+    state: str = 'active'
+    ready_remaining: float = READY_SECONDS
+    fish_velocity: float = 0.0
+    control_acceleration: float = 0.0
+
+    @property
+    def bar_height(self): return control_height(self.rod)
+    @property
+    def inside(self): return abs(self.fish_y-self.bar_y) <= self.bar_height/2
+
+    def tick(self, dt, held):
+        if self.state != 'active': return self.state
+        # Substep long frames, avoid physics tunneling.
+        remaining=max(0,min(dt,.25))
+        if self.ready_remaining > 0:
+            paused = min(remaining, self.ready_remaining)
+            self.ready_remaining = max(0.0, self.ready_remaining - paused)
+            remaining -= paused
+        while remaining>1e-9 and self.state=='active':
+            step=min(remaining,1/120); remaining-=step; self._step(step,held)
+        return self.state
+
+    def _step(self,dt,held):
+        self.elapsed+=dt; self.change_in-=dt
+        d=max(1,min(10,self.fish.get('difficulty',1)))
+        activity = movement_factor(self.rod, self.fish)
+        speed=self.fish.get('swim_speed_px_s',20+6*d) * activity
+        pattern=self.fish.get('movement_pattern','smooth')
+        interval=self.fish.get('direction_change_seconds',max(.35,1.8-.12*d)) / turn_frequency_factor(self.rod, self.fish)
+        if self.change_in<=0:
+            self.change_in=interval*self.rng.uniform(.75,1.25)
+            if pattern=='hover': self.target_y=max(6,min(118,self.fish_y+self.rng.uniform(-27,27)))
+            elif pattern=='sink': self.target_y=self.rng.uniform(55,118) if self.rng.random()<.65 else self.rng.uniform(6,55)
+            elif pattern=='dart': self.target_y=self.rng.uniform(6,32) if self.fish_y>62 else self.rng.uniform(92,118)
+            elif pattern=='zigzag': self.target_y=self.rng.uniform(6,54) if self.fish_y>62 else self.rng.uniform(70,118)
+            else: self.target_y=self.rng.uniform(6,118)
+        delta=self.target_y-self.fish_y
+        response = {'smooth': 10, 'hover': 8, 'sink': 10, 'zigzag': 14, 'dart': 20}.get(pattern, 10)
+        desired_velocity = max(-speed, min(speed, delta * 8))
+        self.fish_velocity += (desired_velocity - self.fish_velocity) * (1 - math.exp(-response * dt))
+        self.fish_y += self.fish_velocity * dt
+        if pattern=='hover': self.fish_y+=math.sin(self.elapsed*5)*dt*4 * activity
+        if self.fish_y <= 6 or self.fish_y >= 118:
+            self.fish_y = max(6, min(118, self.fish_y))
+            self.fish_velocity = 0
+        desired_acceleration = -540 if held else 410
+        self.control_acceleration += (desired_acceleration - self.control_acceleration) * (1 - math.exp(-30 * dt))
+        self.velocity=max(-145,min(145,self.velocity+self.control_acceleration*dt))
+        half=self.bar_height/2
+        distance = self.bar_y - half if self.velocity < 0 else TRACK_HEIGHT - half - self.bar_y
+        edge_speed = math.sqrt(2 * 650 * max(0, distance))
+        self.velocity = math.copysign(min(abs(self.velocity), edge_speed), self.velocity)
+        self.bar_y+=self.velocity*dt
+        if self.bar_y<=half: self.bar_y=half; self.velocity=max(0,self.velocity)
+        if self.bar_y>=TRACK_HEIGHT-half: self.bar_y=TRACK_HEIGHT-half; self.velocity=min(0,self.velocity)
+        gain=progress_gain(self.fish)
+        loss=progress_loss(15+1.1*d,self.rod)
+        self.progress=max(0,min(100,self.progress+(gain if self.inside else -loss)*dt))
+        if self.progress>=100:self.state='caught'
+        elif self.progress<=0:self.state='escaped'

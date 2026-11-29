@@ -1,0 +1,990 @@
+{
+  "id": "final_boss",
+  "name": "The Abyss",
+  "tile_size": 16,
+  "world_size": [
+    480,
+    272
+  ],
+  "viewport": [
+    480,
+    270
+  ],
+  "ground_y": 176,
+  "walk_bounds": [
+    240,
+    240
+  ],
+  "spawn": [
+    240,
+    176
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 192,
+      "asset": "assets/environments/the_abyss/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 208,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 224,
+      "asset": "assets/environments/the_abyss/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 240,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 256,
+      "asset": "assets/environments/the_abyss/enhanced/water/deep",
+      "animated": true
+    }
+  ],
+  "props": [
+    {
+      "x": 205,
+      "bottom": 252,
+      "asset": "assets/environments/the_abyss/enhanced/props/arch_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 35,
+      "bottom": 262,
+      "asset": "assets/environments/the_abyss/enhanced/props/crystal_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 412,
+      "bottom": 261,
+      "asset": "assets/environments/the_abyss/enhanced/props/crystal_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 98,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 356,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 0,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/enhanced/props/rocks_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 440,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/enhanced/props/rocks_00.png",
+      "layer": "back"
+    }
+  ],
+  "npcs": [],
+  "fishing_zones": [
+    {
+      "id": "final_arena",
+      "kind": "legendary",
+      "x_min": 240,
+      "x_max": 240,
+      "requires": [
+        "all_five_regions_complete",
+        "abyssal_rod"
+      ]
+    }
+  ],
+  "sky": {
+    "morning": "assets/environments/the_abyss/enhanced/sky/morning.png",
+    "afternoon": "assets/environments/the_abyss/enhanced/sky/afternoon.png",
+    "sunset": "assets/environments/the_abyss/enhanced/sky/sunset.png",
+    "night": "assets/environments/the_abyss/enhanced/sky/night.png"
+  },
+  "default_phase": "night",
+  "direct_boss_id": "abyssal_serpent",
+  "visual_revision": "regional_environment_v3"
+}

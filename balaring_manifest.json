@@ -1,0 +1,108 @@
+{
+  "level": "Balaring Harbor",
+  "id": "level_01",
+  "assets": [
+    {
+      "path": "assets/environments/balaring_harbor/buildings/rod_shop.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/buildings/coastal_house.png",
+      "size": [
+        96,
+        96
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/buildings/fish_stall_back.png",
+      "size": [
+        72,
+        64
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/buildings/fish_stall_counter.png",
+      "size": [
+        72,
+        24
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/sign_fish.png",
+      "size": [
+        35,
+        32
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/sign_rod.png",
+      "size": [
+        35,
+        32
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/sign_pier.png",
+      "size": [
+        35,
+        32
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/harbor_fence.png",
+      "size": [
+        35,
+        24
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/lifebuoy.png",
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/drying_rack.png",
+      "size": [
+        39,
+        32
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/props/fish_basket.png",
+      "size": [
+        24,
+        20
+      ],
+      "format": "RGBA PNG"
+    },
+    {
+      "path": "assets/environments/balaring_harbor/vegetation/mangrove.png",
+      "size": [
+        48,
+        64
+      ],
+      "format": "RGBA PNG"
+    }
+  ],
+  "dependencies": [
+    "01_shared_environment.zip",
+    "02_characters.zip"
+  ],
+  "map": "data/level_01_balaring_harbor.json",
+  "notes": "Fictional stylized game layout; not a real-world geographic reconstruction."
+}

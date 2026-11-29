@@ -1,0 +1,374 @@
+[
+  {
+    "id": "ancient_catfish",
+    "name": "Ancient Catfish",
+    "level_id": "level_01",
+    "island": "Balaring Harbor",
+    "mechanic": "Waterfall Dodge",
+    "instruction": "Avoid falling water droplets.",
+    "required_rod_id": "harbor_master_rod",
+    "required_rod_max_kg": 30,
+    "resilience_pct": 25,
+    "control_pct": 30,
+    "base_damage": 18,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": null,
+    "frame_size": [
+      96,
+      64
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/ancient_catfish/idle/00.png",
+            "assets/bosses/ancient_catfish/idle/01.png",
+            "assets/bosses/ancient_catfish/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/ancient_catfish/attack/00.png",
+            "assets/bosses/ancient_catfish/attack/01.png",
+            "assets/bosses/ancient_catfish/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/ancient_catfish/captured/00.png",
+            "assets/bosses/ancient_catfish/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 300,
+    "reward_rod_id": null,
+    "time": "any",
+    "projectiles": {
+      "water_drop": "assets/bosses/ancient_catfish/projectiles/water_drop.png"
+    },
+    "reeling_difficulty": 5,
+    "reeling_pattern": "smooth",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 35
+  },
+  {
+    "id": "coral_guardian",
+    "name": "Coral Guardian",
+    "level_id": "level_02",
+    "island": "Banago Coast",
+    "mechanic": "Coral Grid",
+    "instruction": "Move into the marked safe tile before coral spikes rise.",
+    "required_rod_id": "tidal_rod",
+    "required_rod_max_kg": 100,
+    "resilience_pct": 32,
+    "control_pct": 38,
+    "base_damage": 22,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": null,
+    "frame_size": [
+      96,
+      64
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/coral_guardian/idle/00.png",
+            "assets/bosses/coral_guardian/idle/01.png",
+            "assets/bosses/coral_guardian/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/coral_guardian/attack/00.png",
+            "assets/bosses/coral_guardian/attack/01.png",
+            "assets/bosses/coral_guardian/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/coral_guardian/captured/00.png",
+            "assets/bosses/coral_guardian/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 1000,
+    "reward_rod_id": null,
+    "time": "any",
+    "projectiles": {
+      "coral_spike": "assets/bosses/coral_guardian/projectiles/coral_spike.png",
+      "warning_tile": "assets/bosses/coral_guardian/projectiles/warning_tile.png"
+    },
+    "reeling_difficulty": 6,
+    "reeling_pattern": "hover",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 42
+  },
+  {
+    "id": "moonlight_jellyfish",
+    "name": "Moonlight Jellyfish",
+    "level_id": "level_03",
+    "island": "Sipalay Shores",
+    "mechanic": "Lunar Pulse",
+    "instruction": "Move out of the expanding moon pulse.",
+    "required_rod_id": "eclipse_rod",
+    "required_rod_max_kg": 300,
+    "resilience_pct": 40,
+    "control_pct": 45,
+    "base_damage": 25,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": null,
+    "frame_size": [
+      96,
+      64
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/moonlight_jellyfish/idle/00.png",
+            "assets/bosses/moonlight_jellyfish/idle/01.png",
+            "assets/bosses/moonlight_jellyfish/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/moonlight_jellyfish/attack/00.png",
+            "assets/bosses/moonlight_jellyfish/attack/01.png",
+            "assets/bosses/moonlight_jellyfish/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/moonlight_jellyfish/captured/00.png",
+            "assets/bosses/moonlight_jellyfish/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 3000,
+    "reward_rod_id": null,
+    "time": "night",
+    "projectiles": {
+      "moon_orb": "assets/bosses/moonlight_jellyfish/projectiles/moon_orb.png",
+      "pulse_ring": "assets/bosses/moonlight_jellyfish/projectiles/pulse_ring.png"
+    },
+    "reeling_difficulty": 7,
+    "reeling_pattern": "zigzag",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 38
+  },
+  {
+    "id": "thunder_eel",
+    "name": "Thunder Eel",
+    "level_id": "level_04",
+    "island": "Patag Highlands",
+    "mechanic": "Thunder Rules",
+    "instruction": "Blue: stop. Orange: move. Follow the warning.",
+    "required_rod_id": "astral_rod",
+    "required_rod_max_kg": 850,
+    "resilience_pct": 48,
+    "control_pct": 55,
+    "base_damage": 28,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": null,
+    "frame_size": [
+      96,
+      64
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/thunder_eel/idle/00.png",
+            "assets/bosses/thunder_eel/idle/01.png",
+            "assets/bosses/thunder_eel/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/thunder_eel/attack/00.png",
+            "assets/bosses/thunder_eel/attack/01.png",
+            "assets/bosses/thunder_eel/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/thunder_eel/captured/00.png",
+            "assets/bosses/thunder_eel/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 8000,
+    "reward_rod_id": null,
+    "time": "any",
+    "projectiles": {
+      "blue_electricity": "assets/bosses/thunder_eel/projectiles/blue_electricity.png",
+      "orange_electricity": "assets/bosses/thunder_eel/projectiles/orange_electricity.png"
+    },
+    "reeling_difficulty": 8,
+    "reeling_pattern": "dart",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 55
+  },
+  {
+    "id": "phantom_shark",
+    "name": "Phantom Shark",
+    "level_id": "level_05",
+    "island": "Mambulac Depths",
+    "mechanic": "Phantom Charge",
+    "instruction": "Leave the marked lane before the shark charges.",
+    "required_rod_id": "abyssal_rod",
+    "required_rod_max_kg": 2500,
+    "resilience_pct": 55,
+    "control_pct": 65,
+    "base_damage": 32,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": null,
+    "frame_size": [
+      96,
+      64
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/phantom_shark/idle/00.png",
+            "assets/bosses/phantom_shark/idle/01.png",
+            "assets/bosses/phantom_shark/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/phantom_shark/attack/00.png",
+            "assets/bosses/phantom_shark/attack/01.png",
+            "assets/bosses/phantom_shark/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/phantom_shark/captured/00.png",
+            "assets/bosses/phantom_shark/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 20000,
+    "reward_rod_id": null,
+    "time": "any",
+    "projectiles": {
+      "shark_shadow": "assets/bosses/phantom_shark/projectiles/shark_shadow.png",
+      "charge_warning": "assets/bosses/phantom_shark/projectiles/charge_warning.png"
+    },
+    "reeling_difficulty": 9,
+    "reeling_pattern": "sink",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 60
+  },
+  {
+    "id": "abyssal_serpent",
+    "name": "Abyssal Serpent",
+    "level_id": "final_boss",
+    "island": "The Abyss",
+    "mechanic": "Abyssal Trial",
+    "instruction": "Phase 1: waves and orbs. Phase 2: mixed attacks.",
+    "required_rod_id": "abyssal_rod",
+    "required_rod_max_kg": 2500,
+    "resilience_pct": 55,
+    "control_pct": 65,
+    "base_damage": 36,
+    "resistance_max": 100,
+    "line_max": 100,
+    "attempts": 3,
+    "phase_threshold_pct": 50,
+    "frame_size": [
+      128,
+      96
+    ],
+    "fps": {
+      "idle": 5,
+      "attack": 8,
+      "captured": 5
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "animations": {
+          "idle": [
+            "assets/bosses/abyssal_serpent/phase_01/idle/00.png",
+            "assets/bosses/abyssal_serpent/phase_01/idle/01.png",
+            "assets/bosses/abyssal_serpent/phase_01/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/abyssal_serpent/phase_01/attack/00.png",
+            "assets/bosses/abyssal_serpent/phase_01/attack/01.png",
+            "assets/bosses/abyssal_serpent/phase_01/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/abyssal_serpent/phase_01/captured/00.png",
+            "assets/bosses/abyssal_serpent/phase_01/captured/01.png"
+          ]
+        }
+      },
+      {
+        "phase": 2,
+        "animations": {
+          "idle": [
+            "assets/bosses/abyssal_serpent/phase_02/idle/00.png",
+            "assets/bosses/abyssal_serpent/phase_02/idle/01.png",
+            "assets/bosses/abyssal_serpent/phase_02/idle/02.png"
+          ],
+          "attack": [
+            "assets/bosses/abyssal_serpent/phase_02/attack/00.png",
+            "assets/bosses/abyssal_serpent/phase_02/attack/01.png",
+            "assets/bosses/abyssal_serpent/phase_02/attack/02.png"
+          ],
+          "captured": [
+            "assets/bosses/abyssal_serpent/phase_02/captured/00.png",
+            "assets/bosses/abyssal_serpent/phase_02/captured/01.png"
+          ]
+        }
+      }
+    ],
+    "reward_gold": 0,
+    "reward_rod_id": "leviathan_rod",
+    "time": "any",
+    "projectiles": {
+      "abyss_orb": "assets/bosses/abyssal_serpent/projectiles/abyss_orb.png",
+      "abyss_wave": "assets/bosses/abyssal_serpent/projectiles/abyss_wave.png"
+    },
+    "reeling_difficulty": 9,
+    "reeling_pattern": "smooth",
+    "reeling_type": "vertical_tracking",
+    "resistance_per_successful_reel_pct": 25,
+    "progress_speed_penalty_pct": 65
+  }
+]

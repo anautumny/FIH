@@ -1,0 +1,219 @@
+{
+  "native_size": [
+    32,
+    16
+  ],
+  "style": "Simple muted Terraria-inspired FIH inventory pixel art, 6–8 colors, right-facing, full fish, transparent, no text, no scene, crisp uniform pixel grid. Nearest-neighbor conversion to 32x16; existing original fish palette only.",
+  "entries": [
+    {
+      "id": "mullet",
+      "subject": "Mullet, a slim silver green coastal fish with a squared blunt head, subtle horizontal stripes and forked tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-abc333cf-561e-41ad-ac96-2c6cb3085092.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "mudskipper",
+      "subject": "Mudskipper, a small olive and ochre fish with two comically raised eyes and stout pectoral fins",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-d5af721d-a2a9-4e49-a0a1-87bc29e9c5b3.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "needlefish",
+      "subject": "Needlefish, a very slim turquoise silver fish with a pointed long beak",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-1b3f124b-1cff-4038-9c2a-06376c54876d.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "parrotfish",
+      "subject": "Parrotfish, a teal and muted coral fish with a short chunky beak and a rounded dorsal fin",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-966a80f7-c620-45e0-af71-5ad72b5362b1.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "rabbitfish",
+      "subject": "Rabbitfish, a pale gold green fish with a blunt snout and sparse darker small speckles",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-b85d8f56-d181-409e-857c-5f64121aaf84.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "spotted_goby",
+      "subject": "Spotted Goby, a short sand-colored fish with a round head, small brown blotches and a compact fin",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-189df634-d7e8-4953-b7cd-9786ed1d29af.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "brook_trout",
+      "subject": "Brook Trout, a dark blue green river fish with pale cream spots and one muted orange fin",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-0ff082f8-13ea-4d3b-8263-9c9e01b8cff4.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "mountain_loach",
+      "subject": "Mountain Loach, a small earthy ochre brown bottom fish with a long rounded body and short whiskers",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-6f1c525d-34ff-43f3-a1e4-9ba663968891.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "glass_eel",
+      "subject": "Glass Eel, a silvery lavender slender eel with a curled small tail and a pale translucent-looking body but opaque pixel colors",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-550c5422-bbda-458e-8bf4-8ea84176667c.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "gloom_grouper",
+      "subject": "Gloom Grouper, a chunky dark slate purple fish with a large mouth and muted pale mottling",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-10a3123d-cf85-4e7a-89e5-35d78ff8ae98.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "matt_tilapia",
+      "subject": "Matt-tilapia, a funny short green tilapia with oversized unequal googly eyes, one raised eyebrow and a tiny pixel moustache",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-1af9d0b8-0dbf-4017-b2b8-a5a67b8357f7.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "gerald_gulp",
+      "subject": "Gerald Gulp-a-Lot, a silly blue round fish with huge open round mouth, puffed cheeks and tiny flipper fins",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-f8cb297e-ebfa-4411-9a1a-bb34743d622e.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "raffy_puffamos",
+      "subject": "Raffy Puffamos, a funny round yellow ochre pufferfish with short blunt spikes, tiny dark sunglasses and two buck teeth",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-92c9cd7f-f43d-467b-8e73-3511bb1a9c4d.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "karl_chonkuello",
+      "subject": "Karl Chonkuello, a funny squat lavender catfish with four curly whiskers, a huge grinning mouth and ridiculously tiny fins",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-6b525dfa-213e-4c21-b879-b7488f005f92.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "sir_raffishington",
+      "subject": "Sir Raffishington, an absurd dark teal rotund fish with a tiny ochre three-point crown, an oversized moustache and a confident raised eyebrow",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-c60b15ca-8da3-4b20-b43a-e2c6b4252af9.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "milkfish",
+      "subject": "Milkfish, a streamlined silver sea fish with a large deeply forked tail and dark blue green back",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-61b9a52d-09db-4aad-9195-b83a64fb4864.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "triggerfish",
+      "subject": "Triggerfish, a diamond-shaped muted tan blue fish with a stout dorsal spine and tiny pointed mouth",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-3e769037-b337-4c9b-bc9b-3ab0741c5664.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "blue_tang",
+      "subject": "Blue Tang, a compact muted cobalt blue fish with a dark marking and a small ochre tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-e890f8e4-ed76-41b5-91b7-a523b6426a99.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "threadfin",
+      "subject": "Threadfin, a silver gold fish with two long delicate pixel fin filaments beneath its chin",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-c67e584e-5cb9-4d40-9b09-9cc4f275d4eb.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "silver_pompano",
+      "subject": "Silver Pompano, a broad diamond-shaped silvery fish with pale amber fins and a short forked tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-f83a186a-ac5b-4ada-9b87-dd352ed777a4.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "reef_wrasse",
+      "subject": "Reef Wrasse, a small olive teal fish with three broad muted pink stripes and a rounded tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-bbba0007-b412-4155-8e03-e189f8e5316c.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "river_catfish",
+      "subject": "River Catfish, a dusky brown river fish with pale belly, wide head and two short thin whiskers",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-e309f15c-3fdd-4716-9b18-2c5ca3859406.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "mahseer",
+      "subject": "Mahseer, a sturdy muted bronze river fish with a large blunt head and forked dark tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-e10a4310-0066-497a-a998-7f1bc025412f.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "rainbow_dace",
+      "subject": "Rainbow Dace, a slim slate silver river fish with one restrained coral stripe and small gold fins",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-24ff7233-3260-421d-b359-9213bf518658.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "stone_carp",
+      "subject": "Stone Carp, a broad grey olive freshwater fish with one pale belly band, stubby fins and a rounded head",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-64fc4890-ac82-4180-98bd-9762f8b97061.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "dusk_stingray",
+      "subject": "Dusk Stingray, a small diamond-shaped dark violet ray viewed in side silhouette with an oversized tapering tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-7624a1d4-ad5a-41ae-b4e9-4b659a7623f6.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "lantern_smelt",
+      "subject": "Lantern Smelt, a tiny midnight blue fish with two simple pale gold square light spots along its belly",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-78733886-eaf5-40e9-8525-bbf0623641dd.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "ghost_moray",
+      "subject": "Ghost Moray, an ivory pale slate eel with an open angular jaw and curling thin tail",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-20a6e950-e108-437d-a86b-d00d3e4e7d4e.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "ruin_coelacanth",
+      "subject": "Ruin Coelacanth, a broad dark indigo prehistoric fish with four short lobed fins and simple pale square mottles",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-294cf0ee-d564-4f87-a5c5-86ff4e88b3c3.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "night_oarfish",
+      "subject": "Night Oarfish, a slender long silvery purple ribbon fish with a tiny muted crimson fin crest",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-d52f160f-36e3-4ef7-97dc-bf7b43e5da6c.png",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    }
+  ]
+}

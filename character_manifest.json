@@ -1,0 +1,222 @@
+{
+  "pack": "02_characters",
+  "animation": {
+    "idle": {
+      "frames": 2,
+      "cycle_seconds": 2.0,
+      "blink_seconds": 0.13
+    },
+    "walk": {
+      "frames": 4,
+      "fps": 8
+    }
+  },
+  "anchor_convention": "bottom center (16,32), place at feet; flip horizontally for left",
+  "assets": {
+    "assets/characters/boy/idle/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/idle/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/walk/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/walk/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/walk/02.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/walk/03.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/boy/portrait.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    "assets/characters/girl/idle/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/idle/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/walk/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/walk/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/walk/02.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/walk/03.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/characters/girl/portrait.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    "assets/npcs/rod_merchant/idle/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/rod_merchant/idle/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/rod_merchant/portrait.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    "assets/npcs/fish_merchant/idle/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/fish_merchant/idle/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/fish_merchant/portrait.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    "assets/npcs/harbor_guide/idle/00.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/harbor_guide/idle/01.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "anchor": [
+        16,
+        32
+      ],
+      "facing": "right"
+    },
+    "assets/npcs/harbor_guide/portrait.png": {
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    }
+  }
+}

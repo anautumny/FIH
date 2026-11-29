@@ -1,0 +1,2 @@
+FIH — rods asset pack
+Original programmatically drawn pixel art, designed with ChatGPT-assisted code for the FIH student project. No third-party sprite files used. Catalog font used for labels only; no font files distributed. Confirm course approval for AI-assisted artwork.

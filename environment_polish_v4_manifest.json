@@ -1,0 +1,14 @@
+{
+  "revision": "environment_polish_v4",
+  "preserves_map_coordinates_and_collision": true,
+  "preserves_original_pngs": true,
+  "shop_original": "assets/environments/balaring_harbor/enhanced/buildings/rod_shop.png",
+  "shop_generated_source": "artwork/source/rod_shop_polish_v4.png",
+  "shop_game_sprite": "assets/environments/balaring_harbor/enhanced/buildings/rod_shop_detail_v4.png",
+  "prompt_notes": "artwork/ART_POLISH_NOTES.txt",
+  "native_shop_size": [112, 106],
+  "exact_original_shop_alpha_and_palette": true,
+  "seasonal_materials": ["spring", "summer", "autumn", "winter"],
+  "condition_details": ["wet materials", "water ripples", "layered drifting fog", "warm night windows", "lantern and crystal light", "seasonal plants and particles"],
+  "abyss_terrestrial_weather": false
+}

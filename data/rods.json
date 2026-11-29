@@ -1,0 +1,354 @@
+[
+  {
+    "id": "wooden_rod",
+    "name": "Wooden Rod",
+    "level_id": "level_01",
+    "tier": 1,
+    "price_gold": 0,
+    "max_kg": 3,
+    "lure_speed_pct": 10,
+    "luck_pct": 0,
+    "control_pct": 10,
+    "resilience_pct": 5,
+    "obtain": "starter",
+    "sprite": "assets/rods/level_01/wooden.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "copper_rod",
+    "name": "Copper Rod",
+    "level_id": "level_01",
+    "tier": 2,
+    "price_gold": 500,
+    "max_kg": 10,
+    "lure_speed_pct": 20,
+    "luck_pct": 15,
+    "control_pct": 20,
+    "resilience_pct": 15,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_01/copper.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "harbor_master_rod",
+    "name": "Harbor Master Rod",
+    "level_id": "level_01",
+    "tier": 3,
+    "price_gold": 1200,
+    "max_kg": 30,
+    "lure_speed_pct": 30,
+    "luck_pct": 25,
+    "control_pct": 30,
+    "resilience_pct": 25,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_01/harbor_master.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "reef_rod",
+    "name": "Reef Rod",
+    "level_id": "level_02",
+    "tier": 1,
+    "price_gold": 1800,
+    "max_kg": 45,
+    "lure_speed_pct": 32,
+    "luck_pct": 28,
+    "control_pct": 32,
+    "resilience_pct": 28,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_02/reef.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "coral_rod",
+    "name": "Coral Rod",
+    "level_id": "level_02",
+    "tier": 2,
+    "price_gold": 3000,
+    "max_kg": 70,
+    "lure_speed_pct": 35,
+    "luck_pct": 30,
+    "control_pct": 35,
+    "resilience_pct": 30,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_02/coral.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "tidal_rod",
+    "name": "Tidal Rod",
+    "level_id": "level_02",
+    "tier": 3,
+    "price_gold": 5000,
+    "max_kg": 100,
+    "lure_speed_pct": 38,
+    "luck_pct": 35,
+    "control_pct": 38,
+    "resilience_pct": 32,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_02/tidal.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "lunar_rod",
+    "name": "Lunar Rod",
+    "level_id": "level_03",
+    "tier": 1,
+    "price_gold": 7000,
+    "max_kg": 150,
+    "lure_speed_pct": 40,
+    "luck_pct": 38,
+    "control_pct": 40,
+    "resilience_pct": 35,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_03/lunar.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "silvermoon_rod",
+    "name": "Silvermoon Rod",
+    "level_id": "level_03",
+    "tier": 2,
+    "price_gold": 10000,
+    "max_kg": 200,
+    "lure_speed_pct": 42,
+    "luck_pct": 42,
+    "control_pct": 42,
+    "resilience_pct": 38,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_03/silvermoon.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "eclipse_rod",
+    "name": "Eclipse Rod",
+    "level_id": "level_03",
+    "tier": 3,
+    "price_gold": 15000,
+    "max_kg": 300,
+    "lure_speed_pct": 45,
+    "luck_pct": 45,
+    "control_pct": 45,
+    "resilience_pct": 40,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_03/eclipse.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "amethyst_rod",
+    "name": "Amethyst Rod",
+    "level_id": "level_04",
+    "tier": 1,
+    "price_gold": 20000,
+    "max_kg": 450,
+    "lure_speed_pct": 48,
+    "luck_pct": 48,
+    "control_pct": 48,
+    "resilience_pct": 42,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_04/amethyst.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "crystal_rod",
+    "name": "Crystal Rod",
+    "level_id": "level_04",
+    "tier": 2,
+    "price_gold": 29000,
+    "max_kg": 600,
+    "lure_speed_pct": 50,
+    "luck_pct": 52,
+    "control_pct": 50,
+    "resilience_pct": 45,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_04/crystal.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "astral_rod",
+    "name": "Astral Rod",
+    "level_id": "level_04",
+    "tier": 3,
+    "price_gold": 42000,
+    "max_kg": 850,
+    "lure_speed_pct": 55,
+    "luck_pct": 55,
+    "control_pct": 55,
+    "resilience_pct": 48,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_04/astral.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "phantom_rod",
+    "name": "Phantom Rod",
+    "level_id": "level_05",
+    "tier": 1,
+    "price_gold": 56000,
+    "max_kg": 1200,
+    "lure_speed_pct": 58,
+    "luck_pct": 60,
+    "control_pct": 58,
+    "resilience_pct": 50,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_05/phantom.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "ancient_rod",
+    "name": "Ancient Rod",
+    "level_id": "level_05",
+    "tier": 2,
+    "price_gold": 80000,
+    "max_kg": 1800,
+    "lure_speed_pct": 62,
+    "luck_pct": 65,
+    "control_pct": 62,
+    "resilience_pct": 53,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_05/ancient.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "abyssal_rod",
+    "name": "Abyssal Rod",
+    "level_id": "level_05",
+    "tier": 3,
+    "price_gold": 112000,
+    "max_kg": 2500,
+    "lure_speed_pct": 65,
+    "luck_pct": 70,
+    "control_pct": 65,
+    "resilience_pct": 55,
+    "obtain": "shop",
+    "sprite": "assets/rods/level_05/abyssal.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  },
+  {
+    "id": "leviathan_rod",
+    "name": "Leviathan Rod",
+    "level_id": "reward",
+    "tier": 4,
+    "price_gold": null,
+    "max_kg": 5000,
+    "lure_speed_pct": 75,
+    "luck_pct": 85,
+    "control_pct": 75,
+    "resilience_pct": 65,
+    "obtain": "final_boss_reward",
+    "sprite": "assets/rods/rewards/leviathan.png",
+    "grip_px": [
+      5,
+      27
+    ],
+    "tip_px": [
+      27,
+      3
+    ]
+  }
+]

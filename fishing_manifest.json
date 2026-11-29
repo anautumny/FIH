@@ -1,0 +1,710 @@
+{
+  "pack": "03_fishing",
+  "character_canvas": [
+    48,
+    48
+  ],
+  "foot_anchor": [
+    24,
+    48
+  ],
+  "facing": "right",
+  "animations": {
+    "boy/casting": {
+      "fps": 8,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            31,
+            33
+          ],
+          "rod_tip": [
+            11,
+            19
+          ],
+          "rod_angle_deg": -145
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            36,
+            35
+          ],
+          "rod_tip": [
+            42,
+            12
+          ],
+          "rod_angle_deg": -75
+        },
+        {
+          "frame": "02.png",
+          "hand": [
+            38,
+            39
+          ],
+          "rod_tip": [
+            60,
+            30
+          ],
+          "rod_angle_deg": -22
+        }
+      ]
+    },
+    "boy/waiting": {
+      "fps": 2,
+      "loop": true,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            36,
+            40
+          ],
+          "rod_tip": [
+            55,
+            26
+          ],
+          "rod_angle_deg": -37
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            36,
+            40
+          ],
+          "rod_tip": [
+            56,
+            26
+          ],
+          "rod_angle_deg": -35
+        }
+      ]
+    },
+    "boy/reeling": {
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            35,
+            39
+          ],
+          "rod_tip": [
+            49,
+            19
+          ],
+          "rod_angle_deg": -55
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            37,
+            37
+          ],
+          "rod_tip": [
+            55,
+            21
+          ],
+          "rod_angle_deg": -43
+        },
+        {
+          "frame": "02.png",
+          "hand": [
+            35,
+            40
+          ],
+          "rod_tip": [
+            47,
+            19
+          ],
+          "rod_angle_deg": -60
+        }
+      ]
+    },
+    "boy/catch_success": {
+      "fps": 5,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            33,
+            34
+          ],
+          "rod_tip": [
+            35,
+            10
+          ],
+          "rod_angle_deg": -85
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            35,
+            32
+          ],
+          "rod_tip": [
+            41,
+            9
+          ],
+          "rod_angle_deg": -76
+        }
+      ]
+    },
+    "boy/catch_failed": {
+      "fps": 5,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            36,
+            41
+          ],
+          "rod_tip": [
+            60,
+            43
+          ],
+          "rod_angle_deg": 5
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            35,
+            42
+          ],
+          "rod_tip": [
+            58,
+            47
+          ],
+          "rod_angle_deg": 12
+        }
+      ]
+    },
+    "girl/casting": {
+      "fps": 8,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            31,
+            33
+          ],
+          "rod_tip": [
+            11,
+            19
+          ],
+          "rod_angle_deg": -145
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            36,
+            35
+          ],
+          "rod_tip": [
+            42,
+            12
+          ],
+          "rod_angle_deg": -75
+        },
+        {
+          "frame": "02.png",
+          "hand": [
+            38,
+            39
+          ],
+          "rod_tip": [
+            60,
+            30
+          ],
+          "rod_angle_deg": -22
+        }
+      ]
+    },
+    "girl/waiting": {
+      "fps": 2,
+      "loop": true,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            36,
+            40
+          ],
+          "rod_tip": [
+            55,
+            26
+          ],
+          "rod_angle_deg": -37
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            36,
+            40
+          ],
+          "rod_tip": [
+            56,
+            26
+          ],
+          "rod_angle_deg": -35
+        }
+      ]
+    },
+    "girl/reeling": {
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            35,
+            39
+          ],
+          "rod_tip": [
+            49,
+            19
+          ],
+          "rod_angle_deg": -55
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            37,
+            37
+          ],
+          "rod_tip": [
+            55,
+            21
+          ],
+          "rod_angle_deg": -43
+        },
+        {
+          "frame": "02.png",
+          "hand": [
+            35,
+            40
+          ],
+          "rod_tip": [
+            47,
+            19
+          ],
+          "rod_angle_deg": -60
+        }
+      ]
+    },
+    "girl/catch_success": {
+      "fps": 5,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            33,
+            34
+          ],
+          "rod_tip": [
+            35,
+            10
+          ],
+          "rod_angle_deg": -85
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            35,
+            32
+          ],
+          "rod_tip": [
+            41,
+            9
+          ],
+          "rod_angle_deg": -76
+        }
+      ]
+    },
+    "girl/catch_failed": {
+      "fps": 5,
+      "loop": false,
+      "frames": [
+        {
+          "frame": "00.png",
+          "hand": [
+            36,
+            41
+          ],
+          "rod_tip": [
+            60,
+            43
+          ],
+          "rod_angle_deg": 5
+        },
+        {
+          "frame": "01.png",
+          "hand": [
+            35,
+            42
+          ],
+          "rod_tip": [
+            58,
+            47
+          ],
+          "rod_angle_deg": 12
+        }
+      ]
+    }
+  },
+  "assets": {
+    "assets/fishing/boy/casting/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/casting/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/casting/02.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/waiting/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/waiting/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/reeling/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/reeling/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/reeling/02.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/catch_success/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/catch_success/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/catch_failed/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/boy/catch_failed/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/casting/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/casting/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/casting/02.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/waiting/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/waiting/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/reeling/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/reeling/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/reeling/02.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/catch_success/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/catch_success/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/catch_failed/00.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/girl/catch_failed/01.png": {
+      "size": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/idle/00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/idle/01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/splash/00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/splash/01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/splash/02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/bite/00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/bobber/bite/01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/effects/water_splash/00.png": {
+      "size": [
+        24,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/effects/water_splash/01.png": {
+      "size": [
+        24,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/effects/water_splash/02.png": {
+      "size": [
+        24,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/alerts/common.png": {
+      "size": [
+        12,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/alerts/uncommon.png": {
+      "size": [
+        12,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/alerts/rare.png": {
+      "size": [
+        12,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/alerts/epic.png": {
+      "size": [
+        12,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/alerts/legendary.png": {
+      "size": [
+        12,
+        16
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/minigame/frame.png": {
+      "size": [
+        40,
+        108
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/minigame/background.png": {
+      "size": [
+        24,
+        84
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/minigame/target_zone.png": {
+      "size": [
+        22,
+        22
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/minigame/indicator.png": {
+      "size": [
+        16,
+        8
+      ],
+      "format": "RGBA PNG"
+    },
+    "assets/fishing/minigame/progress_bar.png": {
+      "size": [
+        7,
+        84
+      ],
+      "format": "RGBA PNG"
+    }
+  },
+  "rarity_colors": {
+    "common": "#f5f1e7",
+    "uncommon": "#83c66a",
+    "rare": "#58a8df",
+    "epic": "#ad79d4",
+    "legendary": "#efb94e"
+  },
+  "effect_animations": {
+    "bobber/idle": {
+      "fps": 3,
+      "loop": true
+    },
+    "bobber/splash": {
+      "fps": 10,
+      "loop": false
+    },
+    "bobber/bite": {
+      "fps": 8,
+      "loop": true
+    },
+    "effects/water_splash": {
+      "fps": 10,
+      "loop": false
+    }
+  },
+  "minigame": {
+    "type": "vertical_tracking",
+    "track_height": 124,
+    "panel_size": [
+      40,
+      108
+    ],
+    "start_progress_pct": 30,
+    "controls": "hold Space to rise; release to fall",
+    "placement": "beside player in screen space; flip or clamp at edges",
+    "display_track_height": 84,
+    "progress_meters": 1
+  }
+}

@@ -1,0 +1,3 @@
+FIH — Character and NPC asset pack 02
+All included character/NPC PNGs and previews: original programmatically drawn pixel art, created with AI assistance for this project. No commercial game assets copied. Environment in the composite preview: FIH Shared Environment pack 01. Preview source: AI-assisted Python/Pygame code. Font in catalog: DejaVu Sans (rendered text only; font files not distributed).
+Merge this record into the project's CREDITS.txt before submission and confirm the course's permitted asset sources.

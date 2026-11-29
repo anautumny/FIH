@@ -1,0 +1,193 @@
+"""Application ownership: display, clock, shared services and active states."""
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+import pygame
+
+from audio_manager import AudioManager
+from ui_components import set_image_loader
+from .assets import AssetManager
+from .config import Config, FPS, INTERNAL_SIZE, MAX_FRAME_SECONDS, TITLE, viewport
+from .data import GameData
+from .save import SaveManager
+from .state import StateManager
+from .ui import UI
+from .settings import SoundSettings
+from .world import HarborWorld
+
+REPEAT_NAVIGATION_KEYS = frozenset((pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT,
+    pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END,
+    pygame.K_w, pygame.K_a, pygame.K_s, pygame.K_d))
+
+
+class GameApp:
+    def __init__(self, config=None):
+        self.config = config or Config()
+        pygame.display.init()
+        pygame.font.init()
+        self.window = pygame.display.set_mode(self.config.window_size, pygame.RESIZABLE)
+        self._present_target = self._present_window = None
+        self._present_window_size = None
+        pygame.display.set_caption(TITLE)
+        self.canvas = pygame.Surface(INTERNAL_SIZE).convert()
+        self.clock = pygame.time.Clock()
+        self.assets = AssetManager(self.config.root)
+        self.data = GameData(self.assets)
+        set_image_loader(self.assets.image)
+        self.ui = UI(self.assets)
+        from .menu_background import MenuBackground
+        self.menu_background = MenuBackground(self.assets)
+        from vertical_ui import VerticalPanel
+        self.reeling_panel = VerticalPanel(self.assets)
+        self.sound_settings = SoundSettings(Path(self.config.save_path).parent / 'sound-settings.json')
+        self.audio = AudioManager(self.config.root, enabled=self.config.audio_enabled,
+                                  levels=self.sound_settings.values)
+        self.audio.set_volume(self.sound_settings.values['master'])
+        self.world = HarborWorld(self.assets)
+        self.worlds = {"level_01": self.world}
+        self.saves = SaveManager(self.config.save_path, self.data)
+        self.progress = None
+        self.states = StateManager()
+        self.running = True
+        from .screens.main_menu import MainMenuState
+        self.states.push(MainMenuState(self))
+
+    def get_world(self, region):
+        if region not in self.worlds:
+            self.worlds[region] = HarborWorld(self.assets, region)
+        return self.worlds[region]
+
+    def travel(self, region):
+        if region not in self.progress.unlocked_regions:
+            raise ValueError("This region is still locked.")
+        if region == "final_boss" and "abyssal_serpent" not in self.progress.captured_bosses and self.progress.equipped_rod != "abyssal_rod":
+            raise ValueError("Equip the Abyssal Rod before entering the final encounter.")
+        world = self.get_world(region)
+        old = (self.progress.current_region, self.progress.player_x)
+        self.progress.current_region, self.progress.player_x = region, float(world.map["spawn"][0])
+        if not self.saves.save(self.progress):
+            self.progress.current_region, self.progress.player_x = old
+            raise ValueError("Travel could not be saved. Please try again.")
+        self.world = world
+        from .screens.harbor import HarborState
+        from .screens.abyss import AbyssState
+        self.states.reset(AbyssState(self) if region == "final_boss" else HarborState(self))
+
+    def logical_mouse(self, position):
+        x, y, width, height = viewport(self.window.get_size())
+        if not pygame.Rect(x, y, width, height).collidepoint(position):
+            return None
+        return ((position[0] - x) * INTERNAL_SIZE[0] // width,
+                (position[1] - y) * INTERNAL_SIZE[1] // height)
+
+    def save_progress(self):
+        if self.progress is None:
+            return True
+        ready = all(state.prepare_save() for state in tuple(self.states.stack))
+        if ready and self.saves.save(self.progress):
+            return True
+        from .screens.overlays import SaveErrorState
+        logging.getLogger(__name__).error(self.saves.error)
+        if not any(isinstance(state, SaveErrorState) for state in self.states.stack):
+            self.states.push(SaveErrorState(self))
+        return False
+
+    def request_quit(self):
+        if self.save_progress():
+            self.running = False
+
+    def handle_events(self, events):
+        transitioned = False
+        for event in events:
+            # Held navigation remains responsive. Confirmations, casts, menus
+            # and toggles require a fresh press, including after a state change.
+            # Continuous movement/reeling still reads get_pressed in update.
+            if (event.type == pygame.KEYDOWN and getattr(event, 'repeat', False)
+                    and event.key not in REPEAT_NAVIGATION_KEYS):
+                continue
+            previous = self.states.current
+            if event.type == pygame.QUIT:
+                self.request_quit()
+            elif event.type == pygame.VIDEORESIZE:
+                size = (max(INTERNAL_SIZE[0], event.w), max(INTERNAL_SIZE[1], event.h))
+                # Release the old window view before SDL replaces its storage.
+                self._present_target = self._present_window = None
+                self.window = pygame.display.set_mode(size, pygame.RESIZABLE)
+            elif event.type == pygame.WINDOWFOCUSLOST:
+                from .screens.overlays import PauseState
+                if getattr(self.states.current, "pausable", False):
+                    self.states.push(PauseState(self))
+            elif not transitioned:
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                    from .screens.overlays import ControlsState
+                    if isinstance(self.states.current, ControlsState):
+                        self.states.pop()
+                    else:
+                        self.states.push(ControlsState(self))
+                else:
+                    self.states.handle_event(event)
+            # Consume transitions one at a time; a second queued Enter must not
+            # activate a different screen within the same event batch.
+            if not self.running:
+                break
+            transitioned = transitioned or self.states.current is not previous
+
+    def render(self):
+        self.canvas.fill((54, 95, 120))
+        self.states.draw(self.canvas)
+        window_size = self.window.get_size()
+        if (self._present_target is None or self._present_window is not self.window
+                or self._present_window_size != window_size):
+            view = pygame.Rect(viewport(window_size))
+            self._present_window, self._present_window_size = self.window, window_size
+            self._present_size, self._present_position = view.size, view.topleft
+            bounds = self.window.get_rect()
+            self._present_direct = bounds.contains(view)
+            self._present_target = (self.window.subsurface(view) if self._present_direct
+                                    else pygame.Surface(view.size).convert())
+            # Standard game windows scale straight into their viewport. Keep a
+            # reusable buffer only for an explicitly undersized initial window.
+            self._present_borders = tuple(rect for rect in (
+                pygame.Rect(0, 0, bounds.width, max(0, view.top)),
+                pygame.Rect(0, view.bottom, bounds.width, max(0, bounds.bottom-view.bottom)),
+                pygame.Rect(0, view.top, max(0, view.left), view.height),
+                pygame.Rect(view.right, view.top, max(0, bounds.right-view.right), view.height),
+            ) if rect.width and rect.height)
+        for border in self._present_borders:
+            self.window.fill((37, 39, 42), border)
+        pygame.transform.scale(self.canvas, self._present_size, self._present_target)
+        if not self._present_direct:
+            self.window.blit(self._present_target, self._present_position)
+        pygame.display.flip()
+
+    def capture(self, path):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pygame.image.save(self.canvas, str(path))
+
+    def run(self, max_frames=None, screenshot=None):
+        frames = 0
+        while self.running:
+            dt = min(self.clock.tick(FPS) / 1000.0, MAX_FRAME_SECONDS)
+            self.handle_events(pygame.event.get())
+            if not self.running:
+                break
+            self.states.update(dt)
+            self.audio.update()
+            self.render()
+            frames += 1
+            if max_frames is not None and frames >= max_frames:
+                self.request_quit()
+                if self.running:
+                    raise OSError(self.saves.error or "Frame limit reached but progress could not be saved.")
+        if screenshot:
+            self.capture(screenshot)
+        return frames
+
+    def close(self):
+        self.audio.stop()
+        self._present_target = self._present_window = None
+        set_image_loader()
+        pygame.quit()

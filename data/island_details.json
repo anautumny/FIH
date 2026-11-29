@@ -1,0 +1,200 @@
+{
+  "level_01": [
+    {
+      "x": 264,
+      "bottom": 176,
+      "asset": "assets/environments/balaring_harbor/props/drying_rack.png",
+      "layer": "ground"
+    },
+    {
+      "x": 390,
+      "bottom": 176,
+      "asset": "assets/environments/balaring_harbor/props/fish_basket.png",
+      "layer": "ground"
+    },
+    {
+      "x": 620,
+      "bottom": 174,
+      "asset": "assets/environments/balaring_harbor/props/lifebuoy.png",
+      "layer": "ground"
+    },
+    {
+      "x": 477,
+      "bottom": 178,
+      "asset": "assets/environments/shared/decorations/props/shell.png",
+      "layer": "ground"
+    },
+    {
+      "x": 574,
+      "bottom": 270,
+      "asset": "assets/environments/balaring_harbor/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 108,
+      "bottom": 176,
+      "layer": "ground",
+      "asset": "assets/environments/shared/decorations/props/barrel.png"
+    }
+  ],
+  "level_02": [
+    {
+      "x": 94,
+      "bottom": 176,
+      "asset": "assets/environments/shared/decorations/props/crate.png",
+      "layer": "ground"
+    },
+    {
+      "x": 392,
+      "bottom": 176,
+      "asset": "assets/environments/shared/decorations/props/crate.png",
+      "layer": "back"
+    },
+    {
+      "x": 464,
+      "bottom": 270,
+      "asset": "assets/environments/banago_coast/props/coral.png",
+      "layer": "back"
+    },
+    {
+      "x": 833,
+      "bottom": 270,
+      "asset": "assets/environments/banago_coast/props/coral.png",
+      "layer": "back"
+    },
+    {
+      "x": 946,
+      "bottom": 270,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_00.png",
+      "layer": "back"
+    }
+  ],
+  "level_03": [
+    {
+      "x": 230,
+      "bottom": 176,
+      "asset": "assets/environments/sipalay_shores/props/moon_flower.png",
+      "layer": "ground"
+    },
+    {
+      "x": 541,
+      "bottom": 176,
+      "asset": "assets/environments/sipalay_shores/props/moon_flower.png",
+      "layer": "ground"
+    },
+    {
+      "x": 90,
+      "bottom": 176,
+      "asset": "assets/environments/shared/decorations/vegetation/bush.png",
+      "layer": "back"
+    },
+    {
+      "x": 411,
+      "bottom": 196,
+      "asset": "assets/environments/sipalay_shores/enhanced/props/lily_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 544,
+      "bottom": 270,
+      "asset": "assets/environments/sipalay_shores/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    }
+  ],
+  "level_04": [
+    {
+      "x": 305,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/props/fern.png",
+      "layer": "ground"
+    },
+    {
+      "x": 469,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/props/fern.png",
+      "layer": "ground"
+    },
+    {
+      "x": 587,
+      "bottom": 176,
+      "asset": "assets/environments/patag_highlands/props/fern.png",
+      "layer": "ground"
+    },
+    {
+      "x": 296,
+      "bottom": 176,
+      "asset": "assets/environments/shared/decorations/props/rock.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 640,
+      "bottom": 271,
+      "asset": "assets/environments/patag_highlands/props/crystals.png",
+      "layer": "back"
+    },
+    {
+      "x": 855,
+      "bottom": 271,
+      "asset": "assets/environments/patag_highlands/props/crystals.png",
+      "layer": "back"
+    },
+    {
+      "x": 1016,
+      "bottom": 270,
+      "asset": "assets/environments/shared/decorations/props/rock.png",
+      "layer": "back"
+    }
+  ],
+  "level_05": [
+    {
+      "x": 56,
+      "bottom": 176,
+      "asset": "assets/environments/mambulac_depths/props/broken_pillar.png",
+      "layer": "back"
+    },
+    {
+      "x": 474,
+      "bottom": 176,
+      "asset": "assets/environments/mambulac_depths/props/broken_pillar.png",
+      "layer": "back"
+    },
+    {
+      "x": 588,
+      "bottom": 176,
+      "asset": "assets/environments/mambulac_depths/props/dead_tree.png",
+      "layer": "occluder"
+    },
+    {
+      "x": 815,
+      "bottom": 270,
+      "asset": "assets/environments/mambulac_depths/props/broken_pillar.png",
+      "layer": "back"
+    },
+    {
+      "x": 765,
+      "bottom": 270,
+      "asset": "assets/environments/mambulac_depths/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 1067,
+      "bottom": 270,
+      "asset": "assets/environments/shared/decorations/props/rock.png",
+      "layer": "back"
+    }
+  ],
+  "final_boss": [
+    {
+      "x": 153,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/props/seaweed.png",
+      "layer": "back"
+    },
+    {
+      "x": 310,
+      "bottom": 270,
+      "asset": "assets/environments/the_abyss/props/seaweed.png",
+      "layer": "back"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+FIH environmental depth pass
+
+Existing FIH regional/shared sprites, tile palettes and sky silhouettes remain
+the basis of the artwork. Original source PNGs were retained. Python/Pygame tools
+separate background layers and author native-resolution transparent detail PNGs,
+shore corner variants and small animation frames. No whole AI-generated landscape
+or new image-generation service was used for this pass. Code was AI-assisted.
+
+Builder: tools/build_environment_depth.py
+Runtime: fih/environment_depth.py
+Source map snapshots: artwork/source/maps_before_depth/
+Asset/provenance/placement manifest: environment_depth_manifest.json
+
+Keep CREDITS_MASTER.txt and the existing region, character, UI, environment and
+font credits. Earlier Balaring rod-shop polish provenance remains documented
+separately in artwork/ART_POLISH_NOTES.txt and CREDITS_environment_v4.txt.
+
+Placement/occlusion follow-up: native mangrove-stem revision preserves the original
+canopy/palette; connected waterfall banks and compact signs derive from existing
+regional sprites. Pygame-only construction remains in the same build tool.
+Menu phases reuse existing shared skies; weather glyphs are original tiny UI code.
+
+Sky separation follow-up: intact native sun/cloud shapes are reused from the
+existing Banago enhanced sky PNGs, with each region's existing visible palette.
+Hidden mountain sections are completed from neighbouring original pixels at the
+same resolution. Original enhanced sources remain unchanged; no generated image
+or new external artwork is involved.
+
+Scenery arrangement follow-up: small native grass_tuft.png sprites replace wide
+reeds at village entrances; their three-frame sway clips reuse the original
+pixels. Submerged karst/arch foundations extend existing region sprites and
+exclude the original solid tile masks. Waterfall ledges/cracks use the existing
+rock palette. Explicit props replace automatic shop decoration. No external
+artwork, character redesign, rescaling or image-generation service was used.

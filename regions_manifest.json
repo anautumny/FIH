@@ -1,0 +1,849 @@
+{
+  "assets": [
+    {
+      "path": "assets/environments/banago_coast/buildings/fish_stall_back.png",
+      "size": [
+        72,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/buildings/fish_stall_counter.png",
+      "size": [
+        72,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/buildings/rod_shop.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/props/coral.png",
+      "size": [
+        28,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/props/palm.png",
+      "size": [
+        48,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/props/shell_cluster.png",
+      "size": [
+        24,
+        12
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/sky/afternoon.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/sky/morning.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/sky/night.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/sky/sunset.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/tiles/ground_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/tiles/ground_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/tiles/top_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/tiles/top_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/deep/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/deep/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/deep/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/shallow/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/shallow/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/shallow/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/surface/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/surface/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/banago_coast/water/surface/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/buildings/fish_stall_back.png",
+      "size": [
+        72,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/buildings/fish_stall_counter.png",
+      "size": [
+        72,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/buildings/rod_shop.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/props/broken_pillar.png",
+      "size": [
+        20,
+        40
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/props/dead_tree.png",
+      "size": [
+        48,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/props/ruin_arch.png",
+      "size": [
+        64,
+        72
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/sky/afternoon.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/sky/morning.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/sky/night.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/sky/sunset.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/tiles/ground_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/tiles/ground_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/tiles/top_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/tiles/top_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/deep/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/deep/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/deep/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/shallow/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/shallow/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/shallow/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/surface/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/surface/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/mambulac_depths/water/surface/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/buildings/fish_stall_back.png",
+      "size": [
+        72,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/buildings/fish_stall_counter.png",
+      "size": [
+        72,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/buildings/rod_shop.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/props/crystals.png",
+      "size": [
+        32,
+        40
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/props/fern.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/props/waterfall.png",
+      "size": [
+        36,
+        96
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/sky/afternoon.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/sky/morning.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/sky/night.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/sky/sunset.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/tiles/ground_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/tiles/ground_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/tiles/top_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/tiles/top_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/deep/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/deep/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/deep/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/shallow/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/shallow/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/shallow/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/surface/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/surface/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/patag_highlands/water/surface/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/buildings/fish_stall_back.png",
+      "size": [
+        72,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/buildings/fish_stall_counter.png",
+      "size": [
+        72,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/buildings/rod_shop.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/props/lily.png",
+      "size": [
+        28,
+        10
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/props/moon_flower.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/props/pine.png",
+      "size": [
+        40,
+        64
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/sky/afternoon.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/sky/morning.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/sky/night.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/sky/sunset.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/tiles/ground_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/tiles/ground_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/tiles/top_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/tiles/top_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/deep/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/deep/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/deep/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/shallow/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/shallow/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/shallow/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/surface/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/surface/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/sipalay_shores/water/surface/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/props/abyss_crystal.png",
+      "size": [
+        32,
+        40
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/props/seaweed.png",
+      "size": [
+        24,
+        34
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/props/stone_gate.png",
+      "size": [
+        80,
+        80
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/sky/afternoon.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/sky/morning.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/sky/night.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/sky/sunset.png",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/tiles/ground_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/tiles/ground_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/tiles/top_00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/tiles/top_01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/deep/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/deep/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/deep/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/shallow/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/shallow/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/shallow/02.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/surface/00.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/surface/01.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/environments/the_abyss/water/surface/02.png",
+      "size": [
+        16,
+        16
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "level_01",
+      "name": "Balaring Harbor",
+      "map": "data/level_01_balaring_harbor.json",
+      "boss_id": "ancient_catfish",
+      "requires_previous": false,
+      "mechanic": "Basic fishing"
+    },
+    {
+      "id": "level_02",
+      "name": "Banago Coast",
+      "map": "data/level_02_banago_coast.json",
+      "boss_id": "coral_guardian",
+      "requires_previous": true,
+      "mechanic": "Fishing spot selection"
+    },
+    {
+      "id": "level_03",
+      "name": "Sipalay Shores",
+      "map": "data/level_03_sipalay_shores.json",
+      "boss_id": "moonlight_jellyfish",
+      "requires_previous": true,
+      "mechanic": "Day/night fish"
+    },
+    {
+      "id": "level_04",
+      "name": "Patag Highlands",
+      "map": "data/level_04_patag_highlands.json",
+      "boss_id": "thunder_eel",
+      "requires_previous": true,
+      "mechanic": "Advanced reeling"
+    },
+    {
+      "id": "level_05",
+      "name": "Mambulac Depths",
+      "map": "data/level_05_mambulac_depths.json",
+      "boss_id": "phantom_shark",
+      "requires_previous": true,
+      "mechanic": "Multi-stage fishing"
+    },
+    {
+      "id": "final_boss",
+      "name": "The Abyss",
+      "map": "data/final_boss_the_abyss.json",
+      "boss_id": "abyssal_serpent",
+      "requires_previous": true,
+      "mechanic": "Two-phase final encounter"
+    }
+  ],
+  "preview_files": [
+    "previews/regions/banago_coast_village.png",
+    "previews/regions/banago_coast_pier.png",
+    "previews/regions/sipalay_shores_village.png",
+    "previews/regions/sipalay_shores_pier.png",
+    "previews/regions/patag_highlands_village.png",
+    "previews/regions/patag_highlands_pier.png",
+    "previews/regions/mambulac_depths_village.png",
+    "previews/regions/mambulac_depths_pier.png",
+    "previews/regions/the_abyss_village.png"
+  ]
+}

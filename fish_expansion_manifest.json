@@ -1,0 +1,350 @@
+{
+  "revision": 2,
+  "regular_additions_by_island": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "indexed_total": 56,
+  "secret_total": 6,
+  "trash_total": 1,
+  "secret_index_visibility": "Only after discovery; optional and excluded from completion counts.",
+  "secret_fixed_bite_chance": 0.0012,
+  "sprites": [
+    {
+      "id": "mullet",
+      "sprite": "assets/fish/level_01/mullet.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/mullet-source.png",
+      "subject_prompt": "Mullet, a slim silver green coastal fish with a squared blunt head, subtle horizontal stripes and forked tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "mudskipper",
+      "sprite": "assets/fish/level_01/mudskipper.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/mudskipper-source.png",
+      "subject_prompt": "Mudskipper, a small olive and ochre fish with two comically raised eyes and stout pectoral fins",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "needlefish",
+      "sprite": "assets/fish/level_02/needlefish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/needlefish-source.png",
+      "subject_prompt": "Needlefish, a very slim turquoise silver fish with a pointed long beak",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "parrotfish",
+      "sprite": "assets/fish/level_02/parrotfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/parrotfish-source.png",
+      "subject_prompt": "Parrotfish, a teal and muted coral fish with a short chunky beak and a rounded dorsal fin",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "rabbitfish",
+      "sprite": "assets/fish/level_03/rabbitfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/rabbitfish-source.png",
+      "subject_prompt": "Rabbitfish, a pale gold green fish with a blunt snout and sparse darker small speckles",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "spotted_goby",
+      "sprite": "assets/fish/level_03/spotted_goby.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/spotted_goby-source.png",
+      "subject_prompt": "Spotted Goby, a short sand-colored fish with a round head, small brown blotches and a compact fin",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "brook_trout",
+      "sprite": "assets/fish/level_04/brook_trout.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/brook_trout-source.png",
+      "subject_prompt": "Brook Trout, a dark blue green river fish with pale cream spots and one muted orange fin",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "mountain_loach",
+      "sprite": "assets/fish/level_04/mountain_loach.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/mountain_loach-source.png",
+      "subject_prompt": "Mountain Loach, a small earthy ochre brown bottom fish with a long rounded body and short whiskers",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "glass_eel",
+      "sprite": "assets/fish/level_05/glass_eel.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/glass_eel-source.png",
+      "subject_prompt": "Glass Eel, a silvery lavender slender eel with a curled small tail and a pale translucent-looking body but opaque pixel colors",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "gloom_grouper",
+      "sprite": "assets/fish/level_05/gloom_grouper.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/gloom_grouper-source.png",
+      "subject_prompt": "Gloom Grouper, a chunky dark slate purple fish with a large mouth and muted pale mottling",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "matt_tilapia",
+      "sprite": "assets/fish/level_01/matt_tilapia.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/matt_tilapia-source.png",
+      "subject_prompt": "Matt-tilapia, a funny short green tilapia with oversized unequal googly eyes, one raised eyebrow and a tiny pixel moustache",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "gerald_gulp",
+      "sprite": "assets/fish/level_02/gerald_gulp.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/gerald_gulp-source.png",
+      "subject_prompt": "Gerald Gulp-a-Lot, a silly blue round fish with huge open round mouth, puffed cheeks and tiny flipper fins",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "raffy_puffamos",
+      "sprite": "assets/fish/level_03/raffy_puffamos.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/raffy_puffamos-source.png",
+      "subject_prompt": "Raffy Puffamos, a funny round yellow ochre pufferfish with short blunt spikes, tiny dark sunglasses and two buck teeth",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "karl_chonkuello",
+      "sprite": "assets/fish/level_04/karl_chonkuello.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/karl_chonkuello-source.png",
+      "subject_prompt": "Karl Chonkuello, a funny squat lavender catfish with four curly whiskers, a huge grinning mouth and ridiculously tiny fins",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "sir_raffishington",
+      "sprite": "assets/fish/level_05/sir_raffishington.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/sir_raffishington-source.png",
+      "subject_prompt": "Sir Raffishington, an absurd dark teal rotund fish with a tiny ochre three-point crown, an oversized moustache and a confident raised eyebrow",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "milkfish",
+      "sprite": "assets/fish/level_01/milkfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/milkfish-source.png",
+      "subject_prompt": "Milkfish, a streamlined silver sea fish with a large deeply forked tail and dark blue green back",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "triggerfish",
+      "sprite": "assets/fish/level_02/triggerfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/triggerfish-source.png",
+      "subject_prompt": "Triggerfish, a diamond-shaped muted tan blue fish with a stout dorsal spine and tiny pointed mouth",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "blue_tang",
+      "sprite": "assets/fish/level_02/blue_tang.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/blue_tang-source.png",
+      "subject_prompt": "Blue Tang, a compact muted cobalt blue fish with a dark marking and a small ochre tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "threadfin",
+      "sprite": "assets/fish/level_03/threadfin.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/threadfin-source.png",
+      "subject_prompt": "Threadfin, a silver gold fish with two long delicate pixel fin filaments beneath its chin",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "silver_pompano",
+      "sprite": "assets/fish/level_03/silver_pompano.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/silver_pompano-source.png",
+      "subject_prompt": "Silver Pompano, a broad diamond-shaped silvery fish with pale amber fins and a short forked tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "reef_wrasse",
+      "sprite": "assets/fish/level_03/reef_wrasse.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/reef_wrasse-source.png",
+      "subject_prompt": "Reef Wrasse, a small olive teal fish with three broad muted pink stripes and a rounded tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "river_catfish",
+      "sprite": "assets/fish/level_04/river_catfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/river_catfish-source.png",
+      "subject_prompt": "River Catfish, a dusky brown river fish with pale belly, wide head and two short thin whiskers",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "mahseer",
+      "sprite": "assets/fish/level_04/mahseer.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/mahseer-source.png",
+      "subject_prompt": "Mahseer, a sturdy muted bronze river fish with a large blunt head and forked dark tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "rainbow_dace",
+      "sprite": "assets/fish/level_04/rainbow_dace.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/rainbow_dace-source.png",
+      "subject_prompt": "Rainbow Dace, a slim slate silver river fish with one restrained coral stripe and small gold fins",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "stone_carp",
+      "sprite": "assets/fish/level_04/stone_carp.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/stone_carp-source.png",
+      "subject_prompt": "Stone Carp, a broad grey olive freshwater fish with one pale belly band, stubby fins and a rounded head",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "dusk_stingray",
+      "sprite": "assets/fish/level_05/dusk_stingray.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/dusk_stingray-source.png",
+      "subject_prompt": "Dusk Stingray, a small diamond-shaped dark violet ray viewed in side silhouette with an oversized tapering tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "lantern_smelt",
+      "sprite": "assets/fish/level_05/lantern_smelt.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/lantern_smelt-source.png",
+      "subject_prompt": "Lantern Smelt, a tiny midnight blue fish with two simple pale gold square light spots along its belly",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "ghost_moray",
+      "sprite": "assets/fish/level_05/ghost_moray.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/ghost_moray-source.png",
+      "subject_prompt": "Ghost Moray, an ivory pale slate eel with an open angular jaw and curling thin tail",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "ruin_coelacanth",
+      "sprite": "assets/fish/level_05/ruin_coelacanth.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/ruin_coelacanth-source.png",
+      "subject_prompt": "Ruin Coelacanth, a broad dark indigo prehistoric fish with four short lobed fins and simple pale square mottles",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "id": "night_oarfish",
+      "sprite": "assets/fish/level_05/night_oarfish.png",
+      "size": [
+        32,
+        16
+      ],
+      "source": "artwork/source/fish_expansion/night_oarfish-source.png",
+      "subject_prompt": "Night Oarfish, a slender long silvery purple ribbon fish with a tiny muted crimson fin crest",
+      "generator": "OpenAI built-in image_gen"
+    }
+  ],
+  "original_catalog": "artwork/source/fish_expansion/fish_before_expansion.json",
+  "generation_prompts": "artwork/source/fish_expansion/prompts.json",
+  "pricing": "Species base at minimum kg plus a fixed gold-per-kg premium; no shop-time rerolls."
+}

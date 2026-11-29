@@ -1,0 +1,32 @@
+FIH fishing presentation, audio and bait update
+
+The reel reuses FIH's original neutral indicator. Its frame, secret pixel
+sparkles and unique exclamation are native Pygame UI drawing with cached frames.
+No fish or character sprite was replaced.
+
+Six new bait sprite designs were generated with OpenAI built-in image_gen
+(generate mode, transparent background). Sources and full prompts are archived
+in artwork/source/bait_expansion/generated_sources.json and sibling source PNGs.
+Native 16x16 RGBA sprites use the existing bait palette; Python/Pygame performed
+nearest-neighbor reduction and palette matching. See bait_expansion_manifest.json
+and tools/build_bait_expansion.py. Original eight bait sprites/data are retained.
+
+Eighteen new soft WAV effects (sixteen shake notes and two secret chimes) were
+procedurally synthesized with Python standard-library math/array/wave code.
+No samples, external recordings, commercial melody or external sound service
+were used. Rebuild with tools/build_fishing_audio.py. Original audio files are
+unchanged; runtime filtering/envelopes prepare softer cached fishing effects.
+
+RAFFISHING team and original asset/font/audio credits remain in CREDITS_MASTER.txt.
+
+Catch-flow update: seven distinct hook motifs, seven landing melodies and a
+soft string/fibre snap were synthesized with the same standard-library builder.
+The generated cues use a final tail envelope and peak normalization; the original
+pack audio remains available. No samples or external recordings were used.
+The neutral tracking indicator now uses the Index's dark silhouette palette.
+Secret and boss frames/anonymous markers are cached native Pygame UI drawing.
+
+Rarity identity pass: seven procedural instrument voices add distinct harmonic
+envelopes, soft pitch glides or shimmer to the existing hook/landing motifs.
+No samples or recordings were used. Color variants reuse existing alert PNGs
+and cache recolored copies; source fish sprites and original alerts are intact.

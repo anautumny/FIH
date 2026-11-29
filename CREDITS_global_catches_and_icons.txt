@@ -1,0 +1,22 @@
+FIH global novelty catches and larger inventory icons
+
+Cennejay Ray is a fictional secret fish name inspired by the user-provided
+Cennedy Jay. Brep ni Raffy is an optional underwear catch named by the user.
+Their two sprite designs were generated with OpenAI built-in image_gen in
+generate mode. Source PNGs and full prompts are archived under
+artwork/source/global_catches/. Production sprites are individual 32x16 RGBA
+files under assets/fish/global/, listed in global_catch_manifest.json.
+
+Enhanced Bag and Index icons were created with OpenAI built-in image_gen in
+edit mode, referencing the original FIH backpack/book icons. The original files
+remain unchanged. Sources/full prompts are under artwork/source/inventory_icons/;
+native 16x16 RGBA versions are assets/ui/icons/backpack_v2.png and book_v2.png,
+listed in inventory_icons_manifest.json.
+
+Python/Pygame performed transparent cropping, nearest-neighbor reduction and
+matching to the original FIH palette. UI display variants are cropped/cached
+from the existing native sprites; rods and other fish were not redrawn.
+No third-party art files or runtime dependencies were introduced.
+
+Original FIH artwork, fonts, audio and RAFFISHING member attribution remain in
+CREDITS_MASTER.txt and the pre-existing individual credit files.

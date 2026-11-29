@@ -1,0 +1,86 @@
+FIH master credits — preserves original pack credit records.
+
+RAFFISHING
+Matt Daniel Delotavo
+Gerald Orillo
+Raffy Ramos
+Karl John Troy Cuello
+
+New fish sprite generation and native integration: CREDITS_fish_expansion.txt.
+Fishing feedback, soft audio and six new bait sprites: CREDITS_fishing_feedback.txt.
+Global novelty catches and larger inventory icons: CREDITS_global_catches_and_icons.txt.
+
+--- CREDITS.txt ---
+FIH: Fish, Index, Hunt — Shared environment pack
+
+All PNGs under assets/environments/shared/: original AI-assisted programmatic pixel artwork created for this project with Pillow by ChatGPT. No third-party game sprites or textures incorporated.
+Preview images: composites of the same original sprites.
+preview.py: generated Python/Pygame example code.
+
+Academic submission: confirm whether AI-assisted assets are allowed by the course instructor. Do not misrepresent these as manually drawn student work. Add credits and license details for any additional third-party assets used in the final game.
+
+
+--- CREDITS_audio.txt ---
+FIH Pack 11 audio — original procedural synthesis and composition generated for this project with ChatGPT assistance. No third-party recordings, melodies, or sample libraries intentionally used. Python, NumPy, SciPy and libsndfile were used for generation; only Pygame is needed at runtime. Confirm the instructor permits AI-assisted assets and disclose this assistance in submission credits.
+
+
+--- CREDITS_baits.txt ---
+FIH — baits asset pack
+Original programmatically drawn pixel art, designed with ChatGPT-assisted code for the FIH student project. No third-party sprite files used. Catalog font used for labels only; no font files distributed. Confirm course approval for AI-assisted artwork.
+
+
+--- CREDITS_balaring.txt ---
+FIH Asset Pack 04 — Balaring Harbor
+12 original programmatically drawn pixel sprites, AI-assisted with ChatGPT, November 2026.
+No external sprite sources used in this pack. Shared assets are credited in Packs 01–02. Confirm course policy on AI-assisted artwork.
+
+
+--- CREDITS_bosses.txt ---
+FIH Pack 08: original AI-assisted procedural pixel artwork derived from FIH Pack 05; animation and reference code generated for the project. No third-party art files included. Confirm instructor permission for AI-assisted assets. Pygame is a separately installed dependency.
+
+
+--- CREDITS_characters.txt ---
+FIH — Character and NPC asset pack 02
+All included character/NPC PNGs and previews: original programmatically drawn pixel art, created with AI assistance for this project. No commercial game assets copied. Environment in the composite preview: FIH Shared Environment pack 01. Preview source: AI-assisted Python/Pygame code. Font in catalog: DejaVu Sans (rendered text only; font files not distributed).
+Merge this record into the project's CREDITS.txt before submission and confirm the course's permitted asset sources.
+
+
+--- CREDITS_fish.txt ---
+FIH — fish asset pack
+Original programmatically drawn pixel art, designed with ChatGPT-assisted code for the FIH student project. No third-party sprite files used. Catalog font used for labels only; no font files distributed. Confirm course approval for AI-assisted artwork.
+
+
+--- CREDITS_fishing.txt ---
+FIH — Pack 03 Fishing
+Original programmatically drawn pixel sprites created with ChatGPT assistance for FIH, using the previously created Pack 02 character art as the base. No external sprites or audio included. Catalog uses Pack 01 environment art and Pack 02 character art. Record AI assistance in the project's final credits and obtain course approval if required. Fonts used in the catalog are not distributed.
+
+
+--- CREDITS_regions.txt ---
+FIH Pack 10 — original AI-assisted procedural pixel art and map layouts created for the project. Reuses FIH Packs 01, 02 and 04 sprites; retain their credit files. Region names supplied by user. No external art downloaded. Confirm instructor acceptance of AI-assisted assets before submission.
+
+
+--- CREDITS_rods.txt ---
+FIH — rods asset pack
+Original programmatically drawn pixel art, designed with ChatGPT-assisted code for the FIH student project. No third-party sprite files used. Catalog font used for labels only; no font files distributed. Confirm course approval for AI-assisted artwork.
+
+
+--- CREDITS_ui.txt ---
+FIH UI sprites: original programmatic pixel artwork created with AI assistance for this project. Preview screenshots also use the existing FIH packs 01–08; retain their credits. The integrated game's text uses Spleen 2.2.0 by Frederic Cambus, distributed under BSD 2-Clause; see CREDITS_fonts.txt and assets/fonts/spleen/LICENSE. Confirm AI-assisted artwork is permitted by the instructor.
+
+--- CREDITS_fonts.txt ---
+FIH game text: Spleen 2.2.0 by Frederic Cambus.
+Copyright (c) 2018-2026, Frederic Cambus.
+Distributed under the BSD 2-Clause license.
+Source: https://github.com/fcambus/spleen/tree/2.2.0
+Unmodified font sources and the full license are included in assets/fonts/spleen/.
+
+--- CREDITS_environment_v4.txt ---
+Environmental polish reuses the existing FIH art packs. Balaring's rod-shop detail
+edit used OpenAI built-in image_gen, normalized to the original native palette,
+canvas and alpha mask. See CREDITS_environment_v4.txt and
+artwork/ART_POLISH_NOTES.txt for the source, exact prompt and integration details.
+
+--- CREDITS_environment_depth.txt ---
+The native environmental depth pass reuses existing FIH art and palettes, with
+Python/Pygame-authored modular details, extracted background layers and animation
+frames. See CREDITS_environment_depth.txt and environment_depth_manifest.json.

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "worm",
+    "name": "Worm",
+    "price_gold": 5,
+    "lure_speed_bonus_pct": 5,
+    "universal_luck_bonus_pct": 0,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/worm.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "rice_grain",
+    "name": "Rice Grains",
+    "price_gold": 6,
+    "lure_speed_bonus_pct": 2,
+    "universal_luck_bonus_pct": 0,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/rice_grain.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "price_gold": 8,
+    "lure_speed_bonus_pct": 10,
+    "universal_luck_bonus_pct": 0,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/bread.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "shrimp",
+    "name": "Shrimp",
+    "price_gold": 15,
+    "lure_speed_bonus_pct": 5,
+    "universal_luck_bonus_pct": 5,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/shrimp.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "insect",
+    "name": "Insect",
+    "price_gold": 20,
+    "lure_speed_bonus_pct": 5,
+    "universal_luck_bonus_pct": 10,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/insect.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "minnow",
+    "name": "Minnow",
+    "price_gold": 35,
+    "lure_speed_bonus_pct": 0,
+    "universal_luck_bonus_pct": 15,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 1,
+    "sprite": "assets/baits/minnow.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "seaweed",
+    "name": "Seaweed",
+    "price_gold": 18,
+    "lure_speed_bonus_pct": 3,
+    "universal_luck_bonus_pct": 2,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 2,
+    "sprite": "assets/baits/seaweed.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "crab_meat",
+    "name": "Crab Meat",
+    "price_gold": 30,
+    "lure_speed_bonus_pct": 5,
+    "universal_luck_bonus_pct": 10,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 2,
+    "sprite": "assets/baits/crab_meat.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "squid",
+    "name": "Squid",
+    "price_gold": 50,
+    "lure_speed_bonus_pct": 0,
+    "universal_luck_bonus_pct": 20,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 2,
+    "sprite": "assets/baits/squid.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "sand_flea",
+    "name": "Sand Flea",
+    "price_gold": 42,
+    "lure_speed_bonus_pct": 8,
+    "universal_luck_bonus_pct": 10,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 3,
+    "sprite": "assets/baits/sand_flea.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "glow_worm",
+    "name": "Glow Worm",
+    "price_gold": 75,
+    "lure_speed_bonus_pct": 15,
+    "universal_luck_bonus_pct": 20,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 3,
+    "sprite": "assets/baits/glow_worm.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "caddis_larva",
+    "name": "Caddis Larva",
+    "price_gold": 65,
+    "lure_speed_bonus_pct": 10,
+    "universal_luck_bonus_pct": 12,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 4,
+    "sprite": "assets/baits/caddis_larva.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "mystic_bait",
+    "name": "Mystic Bait",
+    "price_gold": 120,
+    "lure_speed_bonus_pct": 0,
+    "universal_luck_bonus_pct": 35,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 4,
+    "sprite": "assets/baits/mystic_bait.png",
+    "consumption": "on_bite"
+  },
+  {
+    "id": "deep_chum",
+    "name": "Deep Chum",
+    "price_gold": 110,
+    "lure_speed_bonus_pct": 5,
+    "universal_luck_bonus_pct": 22,
+    "preferred_luck_bonus_pct": 200,
+    "available_from_level": 5,
+    "sprite": "assets/baits/deep_chum.png",
+    "consumption": "on_bite"
+  }
+]

@@ -1,0 +1,625 @@
+{
+  "assets/environments/shared/decorations/props/barrel.png": {
+    "size": [
+      16,
+      20
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/props/crate.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/props/fence.png": {
+    "size": [
+      16,
+      24
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/props/lantern.png": {
+    "size": [
+      16,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/props/rock.png": {
+    "size": [
+      24,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/props/shell.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/bush.png": {
+    "size": [
+      32,
+      24
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/flowers.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/grass_tuft.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/palm.png": {
+    "size": [
+      48,
+      64
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/tree_autumn.png": {
+    "size": [
+      48,
+      64
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/decorations/vegetation/tree_sage.png": {
+    "size": [
+      48,
+      64
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/docks/ladder.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/docks/left_end.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/docks/plank.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/docks/post.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/docks/right_end.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/sky/afternoon.png": {
+    "size": [
+      480,
+      270
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/sky/morning.png": {
+    "size": [
+      480,
+      270
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/sky/night.png": {
+    "size": [
+      480,
+      270
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/sky/sunset.png": {
+    "size": [
+      480,
+      270
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/dirt_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/dirt_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/grass_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/grass_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/grass_top_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/grass_top_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/path_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/path_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_slope_left.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_slope_right.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_top_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/sand_top_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/stone_00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/tiles/stone_01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/deep/00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/deep/01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/deep/02.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/ripples/00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/ripples/01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/ripples/02.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/shallow/00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/shallow/01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/shallow/02.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/surface/00.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/surface/01.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/environments/shared/water/surface/02.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_01/mullet.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_01/mudskipper.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_02/needlefish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_02/parrotfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/rabbitfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/spotted_goby.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/brook_trout.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/mountain_loach.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/glass_eel.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/gloom_grouper.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_01/matt_tilapia.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_02/gerald_gulp.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/raffy_puffamos.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/karl_chonkuello.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/sir_raffishington.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_01/milkfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_02/triggerfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_02/blue_tang.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/threadfin.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/silver_pompano.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_03/reef_wrasse.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/river_catfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/mahseer.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/rainbow_dace.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_04/stone_carp.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/dusk_stingray.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/lantern_smelt.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/ghost_moray.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/ruin_coelacanth.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/level_05/night_oarfish.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/rice_grain.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/crab_meat.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/seaweed.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/sand_flea.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/caddis_larva.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/baits/deep_chum.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/global/cennejay_ray.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/fish/global/brep_ni_raffy.png": {
+    "size": [
+      32,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/ui/icons/backpack_v2.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  },
+  "assets/ui/icons/book_v2.png": {
+    "size": [
+      16,
+      16
+    ],
+    "mode": "RGBA"
+  }
+}

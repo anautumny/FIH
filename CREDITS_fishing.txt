@@ -1,0 +1,2 @@
+FIH — Pack 03 Fishing
+Original programmatically drawn pixel sprites created with ChatGPT assistance for FIH, using the previously created Pack 02 character art as the base. No external sprites or audio included. Catalog uses Pack 01 environment art and Pack 02 character art. Record AI assistance in the project's final credits and obtain course approval if required. Fonts used in the catalog are not distributed.

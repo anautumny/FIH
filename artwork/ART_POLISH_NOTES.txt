@@ -1,0 +1,16 @@
+FIH environmental polish V4
+
+Built-in image_gen edit; no CLI/API fallback was used.
+Edit target: assets/environments/balaring_harbor/enhanced/buildings/rod_shop.png
+Generated source: artwork/source/rod_shop_polish_v4.png
+Game asset: assets/environments/balaring_harbor/enhanced/buildings/rod_shop_detail_v4.png
+Integration: tools/prepare_environment_art.py normalizes the generated source to
+the original 112x106 canvas, palette and exact alpha mask, preserving outlines,
+window glass, sign and baseline. The original asset remains untouched.
+
+Final generation prompt:
+Use case: precise-object-edit. Edit this existing FIH pixel-art fishing-rod shop sprite, preserving its approved architecture, silhouette, front orthographic 2D side-view camera, centered rod sign, door/window positions, four stilts, and bottom baseline. This is a production game sprite for a 112 by 106 logical-pixel canvas. Keep exactly the same clean low-resolution pixel-art language and muted palette of terracotta, ochre wood, cream trim, blue-green window glass and dark brown outlines. Add tasteful subtle material detail: a few well-placed wooden plank grain marks, tiny nail heads on beams, roof shingle separators and two small weathered wood highlights. Keep big color areas calm and readable; do not clutter. Preserve the original shape and proportions so it fits the existing village map without changing collisions or NPC positions. Hard pixel edges, no antialiasing, no painterly texture, no blur, no gradients, no shadows outside the silhouette, no photorealism, no extra signage or text, no people, no scenery, no new objects. Use a genuinely transparent background and retain transparent openings between stilts. The provided image is the edit target, not a loose style reference. Output the polished single shop sprite.
+
+Other world details reuse existing crates, barrels, flowers, regional props,
+vegetation, skies and water frames. Condition changes are cached native-size
+palette/material variants, with in-game lighting, rain ripples and particles.

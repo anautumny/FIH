@@ -1,0 +1,57 @@
+{
+  "mode": "generate",
+  "native_size": [
+    16,
+    16
+  ],
+  "entries": [
+    {
+      "id": "rice_grain",
+      "subject": "Rice Grains, three plump off-white grains loosely clustered diagonally with tiny muted ochre pixel shadows",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-7439ed19-92e5-4ca1-9c20-e57f68fb39bc.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Rice Grains, three plump off-white grains loosely clustered diagonally with tiny muted ochre pixel shadows. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "crab_meat",
+      "subject": "Crab Meat, a small ivory chunk of crab flesh with a muted terracotta shell edge",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-6e65c522-0e86-4330-a85d-88055b0126e8.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Crab Meat, a small ivory chunk of crab flesh with a muted terracotta shell edge. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "seaweed",
+      "subject": "Seaweed, a short olive-green clump with three curved flat seaweed fronds and a tiny rooted base",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-96bdfd83-b823-47e3-bc64-e9770f7d212d.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Seaweed, a short olive-green clump with three curved flat seaweed fronds and a tiny rooted base. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "sand_flea",
+      "subject": "Sand Flea, a tiny pale tan segmented sandhopper with a curved back and two small dark antennae, side-view",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-8da6320f-2368-4520-81bc-6e17a491b9a1.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Sand Flea, a tiny pale tan segmented sandhopper with a curved back and two small dark antennae, side-view. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "caddis_larva",
+      "subject": "Caddis Larva, a short olive brown aquatic grub emerging from a little brown twig tube, side-view",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-943772b9-f7d4-487c-b43c-5d4c129fd346.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Caddis Larva, a short olive brown aquatic grub emerging from a little brown twig tube, side-view. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    },
+    {
+      "id": "deep_chum",
+      "subject": "Deep Chum, a small charcoal-brown bait cup with three muted purple fish scraps visible inside, simple wood texture",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-8e2215c0-bc3d-457d-8c87-a26c51b48248.png",
+      "prompt": "Create ONE small production inventory bait sprite for the existing FIH pixel-art fishing game. Subject: Deep Chum, a small charcoal-brown bait cup with three muted purple fish scraps visible inside, simple wood texture. Exactly a 16 by 16 logical pixel canvas, object occupying at most 12 by 12 logical pixels and fully within transparent margins. Display as a large uniform nearest-neighbor enlargement of the 16x16 grid. Very simple early Terraria inventory pixel art, single logical pixel charcoal-brown outline, flat muted cream/tan/olive/brown colors, maximum 6 colors, no text, no label, no scene, no floor, no shadow outside sprite, no gradient, no realism, no high-detail illustration, no antialiasing. Every pixel a sharp uniform square, readable at 16x16. Truly transparent background. One inventory object only.",
+      "generator": "OpenAI built-in image_gen",
+      "transparent_background": true
+    }
+  ]
+}

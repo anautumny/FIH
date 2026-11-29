@@ -1,0 +1,3342 @@
+{
+  "id": "level_02",
+  "name": "Banago Coast",
+  "tile_size": 16,
+  "world_size": [
+    1024,
+    272
+  ],
+  "viewport": [
+    480,
+    270
+  ],
+  "ground_y": 176,
+  "walk_bounds": [
+    12,
+    786
+  ],
+  "spawn": [
+    103,
+    176
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 16,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 32,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 48,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 64,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 80,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 96,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 112,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 128,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 144,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 160,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 176,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 192,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 208,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 224,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 240,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 272,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 288,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 304,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 320,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 336,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 352,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 368,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 384,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 400,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 416,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 432,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 448,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 464,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 480,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 496,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 512,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 528,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 544,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 560,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 576,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 592,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 608,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 624,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 640,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 656,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 672,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 688,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 704,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 720,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 736,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 752,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 768,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 784,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 800,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 816,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 832,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 848,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 864,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 880,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 896,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 912,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 928,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 944,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 960,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 976,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 992,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/water/surface",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/water/shallow",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 1008,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/water/deep",
+      "animated": true
+    },
+    {
+      "x": 0,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 16,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 32,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 48,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 64,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 80,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 96,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 112,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 128,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 144,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 160,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 176,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 192,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 208,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_03.png",
+      "animated": false
+    },
+    {
+      "x": 224,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_05.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 240,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 272,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_01.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 288,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_05.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 304,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 320,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_00.png",
+      "animated": false
+    },
+    {
+      "x": 336,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_02.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_03.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 240,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_04.png",
+      "animated": false
+    },
+    {
+      "x": 352,
+      "y": 256,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deep_01.png",
+      "animated": false
+    },
+    {
+      "x": 368,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_04.png",
+      "animated": false
+    },
+    {
+      "x": 368,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 368,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 368,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_05.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_02.png",
+      "animated": false
+    },
+    {
+      "x": 384,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_04.png",
+      "animated": false
+    },
+    {
+      "x": 400,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_00.png",
+      "animated": false
+    },
+    {
+      "x": 400,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 416,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 432,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 448,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 464,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 480,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 496,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 512,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 528,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 544,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_03.png",
+      "animated": false
+    },
+    {
+      "x": 560,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 576,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 592,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 608,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 624,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 640,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 656,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 672,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 688,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 704,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 720,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/top_02.png",
+      "animated": false
+    },
+    {
+      "x": 720,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/ground_01.png",
+      "animated": false
+    },
+    {
+      "x": 736,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    },
+    {
+      "x": 752,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_02.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 192,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 208,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 224,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/support_00.png",
+      "animated": false
+    },
+    {
+      "x": 768,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_00.png",
+      "animated": false
+    },
+    {
+      "x": 784,
+      "y": 176,
+      "asset": "assets/environments/banago_coast/enhanced/tiles/deck_01.png",
+      "animated": false
+    }
+  ],
+  "props": [
+    {
+      "x": 15,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/crane_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 382,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/crane_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 424,
+      "bottom": 200,
+      "asset": "assets/environments/banago_coast/enhanced/props/boat_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 336,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/cargo_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 742,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/beacon_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 490,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/palm_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 574,
+      "bottom": 253,
+      "asset": "assets/environments/banago_coast/enhanced/props/coral_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 666,
+      "bottom": 269,
+      "asset": "assets/environments/banago_coast/enhanced/props/coral_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 720,
+      "bottom": 251,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 805,
+      "bottom": 270,
+      "asset": "assets/environments/banago_coast/enhanced/props/coral_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 886,
+      "bottom": 268,
+      "asset": "assets/environments/banago_coast/enhanced/props/seaweed_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 605,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/lantern_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 248,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/buildings/rod_shop.png",
+      "layer": "back"
+    },
+    {
+      "x": 119,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/buildings/fish_stall_back.png",
+      "layer": "back"
+    },
+    {
+      "x": 119,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/buildings/fish_stall_counter.png",
+      "layer": "front"
+    },
+    {
+      "x": 560,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/marker_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 633,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/lantern_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 622,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/marker_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 708,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/lantern_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 704,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/marker_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 778,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/lantern_00.png",
+      "layer": "back"
+    },
+    {
+      "x": 8,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    },
+    {
+      "x": 568,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    },
+    {
+      "x": 728,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    },
+    {
+      "x": 372,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    },
+    {
+      "x": 532,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    },
+    {
+      "x": 692,
+      "bottom": 176,
+      "asset": "assets/environments/banago_coast/enhanced/props/rocks_01.png",
+      "layer": "back"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "harbor_guide",
+      "x": 75,
+      "y": 176,
+      "interaction": "guide"
+    },
+    {
+      "id": "rod_merchant",
+      "x": 304,
+      "y": 176,
+      "interaction": "rod_shop"
+    },
+    {
+      "id": "fish_merchant",
+      "x": 159,
+      "y": 161,
+      "interaction": "sell_fish"
+    }
+  ],
+  "fishing_zones": [
+    {
+      "id": "regular_spot",
+      "x_min": 584,
+      "x_max": 641,
+      "kind": "regular"
+    },
+    {
+      "id": "reef_spot",
+      "x_min": 646,
+      "x_max": 716,
+      "kind": "regular"
+    },
+    {
+      "id": "legendary_spot",
+      "x_min": 728,
+      "x_max": 786,
+      "kind": "legendary",
+      "requires": [
+        "regular_bestiary_complete",
+        "tidal_rod"
+      ]
+    }
+  ],
+  "sky": {
+    "morning": "assets/environments/banago_coast/enhanced/sky/morning.png",
+    "afternoon": "assets/environments/banago_coast/enhanced/sky/afternoon.png",
+    "sunset": "assets/environments/banago_coast/enhanced/sky/sunset.png",
+    "night": "assets/environments/banago_coast/enhanced/sky/night.png"
+  },
+  "default_phase": "morning",
+  "visual_revision": "regional_environment_v3"
+}

@@ -1,0 +1,23 @@
+{
+  "generator": "OpenAI built-in image_gen",
+  "mode": "generate",
+  "transparent_background": true,
+  "native_size": [
+    32,
+    16
+  ],
+  "entries": [
+    {
+      "id": "cennejay_ray",
+      "subject": "Cennejay Ray, a funny little lavender-blue stingray with broad rounded wing fins, a slightly oversized smiling face looking right, two tiny cream eye glints and a long curled tail extending left. A friendly whimsical fish, not a human and no accessories.",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-d9804476-ed85-4b58-8609-a9526efe3a84.png",
+      "prompt": "Create ONE production catch inventory sprite for the existing FIH fishing game. Subject: Cennejay Ray, a funny little lavender-blue stingray with broad rounded wing fins, a slightly oversized smiling face looking right, two tiny cream eye glints and a long curled tail extending left. A friendly whimsical fish, not a human and no accessories. Native art is a 32 by 16 logical pixel canvas with the entire object occupying at most 28 by 14 logical pixels and transparent margins. Display as a large uniform nearest-neighbor enlargement of that 32x16 pixel grid. Simple early Terraria inventory item pixel art matching FIH: one logical pixel dark charcoal-brown outline, flat muted colors, maximum 6 to 8 colors. Crisp square pixels and a strong readable silhouette at native size. Transparent background. No text, no labels, no letters, no scene, no floor, no shadows outside sprite, no gradients, no realism, no antialiasing, no shiny highlights, no complex texture, no sprite sheet. One sprite only."
+    },
+    {
+      "id": "brep_ni_raffy",
+      "subject": "A single pair of silly old underwater boxer underwear shorts. Muted faded teal-blue cloth, cream elastic waistband, two clearly separated short leg openings and one tiny ochre square patch. Front view of an empty clothing item, no body or person.",
+      "source": "C:\\Users\\Matt\\.codex\\generated_images\\01a21c98-8a98-7122-aa97-d2ea1b4c6382\\exec-b2d74b6a-2867-486d-b388-5439f0dae69f.png",
+      "prompt": "Create ONE production catch inventory sprite for the existing FIH fishing game. Subject: A single pair of silly old underwater boxer underwear shorts. Muted faded teal-blue cloth, cream elastic waistband, two clearly separated short leg openings and one tiny ochre square patch. Front view of an empty clothing item, no body or person. Native art is a 32 by 16 logical pixel canvas with the entire object occupying at most 28 by 14 logical pixels and transparent margins. Display as a large uniform nearest-neighbor enlargement of that 32x16 pixel grid. Simple early Terraria inventory item pixel art matching FIH: one logical pixel dark charcoal-brown outline, flat muted colors, maximum 6 to 8 colors. Crisp square pixels and a strong readable silhouette at native size. Transparent background. No text, no labels, no letters, no scene, no floor, no shadows outside sprite, no gradients, no realism, no antialiasing, no shiny highlights, no complex texture, no sprite sheet. One sprite only."
+    }
+  ]
+}
