@@ -120,8 +120,11 @@ class GameApp:
     def travel(self, region):
         if region not in self.progress.unlocked_regions:
             raise ValueError("This region is still locked.")
-        if region == "final_boss" and "abyssal_serpent" not in self.progress.captured_bosses and self.progress.equipped_rod != "abyssal_rod":
-            raise ValueError("Equip the Abyssal Rod before entering the final encounter.")
+        if region == "final_boss" and "abyssal_serpent" not in self.progress.captured_bosses:
+            from fih.fishing.rules import boss_rod_ready
+            boss = self.data.fish['abyssal_serpent']
+            if not boss_rod_ready(boss, self.data.rods.get(self.progress.equipped_rod)):
+                raise ValueError('Equip the Abyssal Rod or a stronger rod (2,500 kg+) before entering the final encounter.')
         world = self.get_world(region)
         old = (self.progress.current_region, self.progress.player_x)
         self.progress.current_region, self.progress.player_x = region, float(world.map["spawn"][0])

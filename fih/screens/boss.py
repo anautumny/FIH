@@ -184,7 +184,7 @@ class BossState(State):
             instruction = self.boss["instruction"] if self.boss_id != "abyssal_serpent" else ("Phase 1: dodge droplets and expanding rings." if e.phase == 1 else "Phase 2: watch for electricity, charges and coral tiles.")
             ui.label(surface, instruction, (12, 237), ui.small, width=456, color=(245, 230, 204))
         elif e.state == "reel":
-            self.panel.draw(surface, e.reeling, self.fish, position=(414, 82))
+            self.panel.draw(surface, e.reeling, self.fish, position=(432, 65))
             ui.label(surface, "Get ready..." if e.reeling.ready_remaining > 0 else "REEL! Follow the fish.", (86, 151), ui.heading, color=(245, 230, 204))
             ui.label(surface, "Hold Space to rise. Release to fall.", (86, 176), color=(245, 230, 204))
             ui.label(surface, "Fill the meter to reduce resistance.", (86, 195), color=(245, 230, 204))

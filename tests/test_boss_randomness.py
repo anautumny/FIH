@@ -44,17 +44,15 @@ class BossRandomnessTests(unittest.TestCase):
             self.assertEqual(cells[0], nearest_cell(encounter.x, encounter.y))
             for a, b in zip(cells, cells[1:]):
                 self.assertEqual(abs(a % 4 - b % 4) + abs(a // 4 - b // 4), 1)
-                # From the previous center, reaching inside the next safe tile
-                # takes at most 55px, within the 0.85s warning at 105px/s.
                 required = 55 if a // 4 == b // 4 else 19
-                self.assertLess(required, .85 * 105)
+                self.assertLess(required, min(encounter.attack_plan.beat_lengths) * .85 / 1.6 * 105)
 
     def test_serpent_grid_warning_reanchors_after_other_attacks(self):
         for seed in range(24):
             encounter = self.encounter(5, seed)
             encounter.resistance = 50
             beat = encounter.attack_plan.patterns.index('grid')
-            encounter.elapsed = beat * 1.6
+            encounter.elapsed = sum(encounter.attack_plan.beat_lengths[:beat])
             encounter.x, encounter.y = 420, 95
             encounter.tick(.01)
             safe = next(p for kind, p in encounter.hazards() if kind == 'safe')
@@ -71,15 +69,18 @@ class BossRandomnessTests(unittest.TestCase):
             rules = eel.attack_plan.electric_rules
             self.assertTrue(all(len(set(rules[i:i+3])) > 1 for i in range(2)))
             for beat in range(3):
-                warning = shark.hazards(beat * 1.6 + .1)[0]
-                active = shark.hazards(beat * 1.6 + 1.)[0]
+                start = sum(shark.attack_plan.beat_lengths[:beat])
+                active_time = start + shark.attack_plan.beat_lengths[beat] * .7
+                warning = shark.hazards(start + .1)[0]
+                active = shark.hazards(active_time)[0]
                 self.assertEqual((warning[0], active[0]), ('warn_rect', 'charge_rect'))
                 self.assertEqual(warning[1], active[1])
                 x, y, _, _ = active[1]
-                self.assertFalse(shark.is_dangerous(beat * 1.6 + .1, x+10, y+10, False))
-                self.assertTrue(shark.is_dangerous(beat * 1.6 + 1., x+10, y+10, False))
-                warning = eel.hazards(beat * 1.6 + .1)[0][0]
-                active = eel.hazards(beat * 1.6 + 1.)[0][0]
+                self.assertFalse(shark.is_dangerous(start + .1, x+10, y+10, False))
+                self.assertTrue(shark.is_dangerous(active_time, x+10, y+10, False))
+                start = sum(eel.attack_plan.beat_lengths[:beat])
+                warning = eel.hazards(start + .1)[0][0]
+                active = eel.hazards(start + eel.attack_plan.beat_lengths[beat] * .7)[0][0]
                 self.assertEqual(warning, 'warn_' + active)
 
     def test_serpent_order_varies_and_preserves_both_phases(self):
@@ -112,6 +113,58 @@ class BossRandomnessTests(unittest.TestCase):
             self.assertEqual(a.attack_plan, b.attack_plan)
             self.assertEqual(a.hazards(.9), b.hazards(.9))
         self.assertEqual(random.getstate(), global_state)
+
+    def test_rounds_change_timing_and_keep_warning_paths_reachable(self):
+        for index in range(len(BOSSES)):
+            encounter = self.encounter(index)
+            timings = set()
+            for turn in range(12):
+                encounter.round = turn
+                plan = encounter.attack_plan
+                timings.add(plan.beat_lengths)
+                for duration in plan.beat_lengths:
+                    self.assertGreater(duration * .85 / 1.6 * 105, 55)
+                self.assertTrue(all(90 <= speed <= 135 for speed in plan.pulse_speeds))
+                self.assertNotEqual(plan.beat_lengths, (1.6,) * 4)
+            self.assertEqual(len(timings), 12)
+
+    def test_rain_targets_idle_hook_but_an_active_dodge_can_survive(self):
+        # Compare actual attacks with identical seeds; neither pilot is granted
+        # immunity or health. Reeling successes are equal for this attack check.
+        from tools.playthrough import boss_input
+        counts = []
+        for active in (False, True):
+            captured = 0
+            for seed in range(20):
+                encounter = self.encounter(0, seed)
+                for _ in range(60 * 60):
+                    mx, my, held = boss_input(encounter) if active else (0, 0, False)
+                    if encounter.state == 'reel':
+                        reel = encounter.reeling
+                        reel.ready_remaining = 0
+                        reel.progress = 100
+                        reel.fish_y = reel.bar_y
+                        reel.target_y, reel.change_in = reel.fish_y, 100
+                    encounter.tick(1/60, mx, my, held)
+                    if encounter.state in ('captured', 'escaped'):
+                        break
+                captured += encounter.state == 'captured'
+            counts.append(captured)
+        self.assertLess(counts[0], 5)
+        self.assertGreater(counts[1], 15)
+
+    def test_aimed_shots_lock_at_spawn_and_do_not_follow_the_hook(self):
+        encounter = self.encounter(0)
+        rng = encounter.rng.getstate()
+        encounter.x = 400
+        encounter.tick(.01)
+        first = encounter.attack_plan.drops[0]
+        self.assertLess(abs(first[1]-400), 17)
+        encounter.x = 20
+        for _ in range(30):
+            encounter.tick(1/120)
+        self.assertEqual(encounter.attack_plan.drops[0], first)
+        self.assertEqual(encounter.rng.getstate(), rng)
 
 
 if __name__ == '__main__':

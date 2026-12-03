@@ -28,8 +28,7 @@ def boss_input(encounter):
     x, y = encounter.x, encounter.y
     target = (WIDTH / 2, HEIGHT / 2)
     hazards = encounter.hazards()
-    if pattern == "rain": target = (429, 54)
-    elif pattern == "grid":
+    if pattern == "grid":
         safe = next(p for kind, p in hazards if kind == "safe")
         target = (safe[0] + safe[2] / 2, safe[1] + safe[3] / 2)
     elif pattern == "pulse":
@@ -46,8 +45,8 @@ def boss_input(encounter):
             mx, my = option
             score = 0
             for future in (.05, .15, .3):
-                px = max(7, min(WIDTH - 7, x + mx * 75 * future))
-                py = max(8, min(HEIGHT - 8, y + my * 75 * future))
+                px = max(7, min(WIDTH - 7, x + mx * 105 * future))
+                py = max(8, min(HEIGHT - 8, y + my * 105 * future))
                 score += 1000 * encounter.is_dangerous(encounter.elapsed + future, px, py, bool(mx or my))
             return score + abs(x + mx * 10 - WIDTH / 2) * .01 + abs(y + my * 10 - HEIGHT / 2) * .01
         mx, my = min(options, key=risk)

@@ -54,7 +54,7 @@ class ReelPacingTests(unittest.TestCase):
             self.assertEqual(progress_speed_penalty(e.reeling.fish), self.data.fish[boss['id']]['progress_speed_penalty_pct'])
             self.assertEqual(e.reeling.ready_remaining, READY_SECONDS)
             for _ in range(4): e.tick(.25, held=True)
-            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 45))
+            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 30))
             self.assertEqual(e.resistance, 100)
         e.reeling.ready_remaining = READY_SECONDS
         e.reeling.tick(100, True)
@@ -216,7 +216,8 @@ class PacingInputTests(unittest.TestCase):
                 for facing in (-1, 1):
                     surface = pygame.Surface((480, 270), pygame.SRCALPHA)
                     bounds = renderer.draw(surface, reel, player_rect=player, facing=facing)
-                    self.assertEqual(bounds.width, 40 if label is None else 54)
+                    self.assertEqual(bounds.width, 30 if label is None else 42)
+                    self.assertEqual(bounds.height, 168)
                     self.assertTrue(pygame.Rect(0, 0, 480, 270).contains(bounds))
                     self.assertFalse(bounds.colliderect(player))
                     self.assertTrue(bounds.contains(surface.get_bounding_rect()))

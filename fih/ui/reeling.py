@@ -1,11 +1,14 @@
-"""Compact, single-meter renderer. Logical reeling physics stay at 124px."""
+"""Tall, slim fishing meter with cached markers and a separate progress rail."""
 from fih.core.config import ROOT
 import pygame as pg
 from fih.fishing.reeling import TRACK_HEIGHT, panel_position, progress_speed_penalty
 from fih.ui.rarity import rarity_color, tint_alert
 DIR=ROOT/'assets/fishing/minigame'
-PANEL_SIZE=(54,108)
-DISPLAY_TRACK=84
+CORE_SIZE=(30,168)
+LABEL_GUTTER=12
+PANEL_SIZE=(CORE_SIZE[0]+LABEL_GUTTER,CORE_SIZE[1])
+DISPLAY_TRACK=144
+TRACK_WIDTH=14
 class VerticalPanel:
     def __init__(self, assets=None):
         self.images={p.stem:(assets.image(p.relative_to(ROOT)) if assets else pg.image.load(str(p)).convert_alpha()) for p in DIR.glob('*.png')}
@@ -22,6 +25,9 @@ class VerticalPanel:
         self.marker = mask.to_surface(setcolor='#45332e', unsetcolor=(0,0,0,0))
         self.secret_markers = self.make_secret_markers()
         self.boss_markers = self.make_boss_markers()
+        self.marker = pg.transform.scale(self.marker, (TRACK_WIDTH, 9))
+        self.secret_markers = tuple(pg.transform.scale(frame, (TRACK_WIDTH, 9)) for frame in self.secret_markers)
+        self.boss_markers = tuple(pg.transform.scale(frame, (TRACK_WIDTH, 9)) for frame in self.boss_markers)
         self.secret_alerts = self.make_secret_alerts()
         self.alerts={}
         for rarity in ('common','uncommon','rare','epic','legendary','trash'):
@@ -99,33 +105,32 @@ class VerticalPanel:
             ('#342d34','#a47868','#ddd1c0','#9b9997','#838382','#a36e5d') if boss else
             ('#34251f','#e4bf88','#f5e6cc','#b7b09f','#a29d8d','#74966d'))
         label = self.penalty_label(reel)
-        size = PANEL_SIZE if label is not None else (40, 108)
+        size = PANEL_SIZE if label is not None else CORE_SIZE
         x,y=position if position is not None else panel_position(player_rect,facing,surface.get_size(),size)[:2]
-        x=max(0,min(surface.get_width()-size[0],x)); y=max(0,min(surface.get_height()-108,y))
+        x=max(0,min(surface.get_width()-size[0],x))
+        y=max(min(44, surface.get_height()-size[1]),min(surface.get_height()-size[1],y))
         bounds = pg.Rect(x, y, *size)
         label_left = player_rect is not None and position is None and bounds.centerx < pg.Rect(player_rect).centerx
         if label is not None:
-            surface.blit(label, label.get_rect(center=(x + (6 if label_left else 48), y + 54)))
-            if label_left: x += 14
+            surface.blit(label, label.get_rect(center=(x + (6 if label_left else CORE_SIZE[0]+6), y + CORE_SIZE[1]//2)))
+            if label_left: x += LABEL_GUTTER
         top=y+17; scale=DISPLAY_TRACK/TRACK_HEIGHT
-        # Same compact footprint and native palette; clear track and progress
-        # gutters replace the busy texture, while logical physics stay intact.
-        pg.draw.rect(surface, edge, (x,y,40,108))
-        pg.draw.rect(surface, trim, (x+1,y+1,38,106))
-        pg.draw.rect(surface, paper, (x+3,y+3,34,102))
-        pg.draw.line(surface, trim, (x+4,y+14),(x+35,y+14))
+        pg.draw.rect(surface, edge, (x,y,*CORE_SIZE))
+        pg.draw.rect(surface, trim, (x+1,y+1,CORE_SIZE[0]-2,CORE_SIZE[1]-2))
+        pg.draw.rect(surface, paper, (x+3,y+3,CORE_SIZE[0]-6,CORE_SIZE[1]-6))
+        pg.draw.line(surface, trim, (x+4,y+14),(x+CORE_SIZE[0]-5,y+14))
         if secret or boss:
-            for corner in (x+2,x+36):
+            for corner in (x+2,x+CORE_SIZE[0]-4):
                 pg.draw.rect(surface,edge,(corner,y+2,2,2))
-                pg.draw.rect(surface,edge,(corner,y+104,2,2))
-        track = pg.Rect(x+5,top,22,DISPLAY_TRACK)
+                pg.draw.rect(surface,edge,(corner,y+CORE_SIZE[1]-4,2,2))
+        track = pg.Rect(x+5,top,TRACK_WIDTH,DISPLAY_TRACK)
         pg.draw.rect(surface, '#463b33', track.inflate(2,2))
         pg.draw.rect(surface, track_color, track)
-        for offset in (21,42,63):
+        for offset in (DISPLAY_TRACK//4,DISPLAY_TRACK//2,DISPLAY_TRACK*3//4):
             pg.draw.line(surface,grid,(track.left,top+offset),(track.right-1,top+offset))
         h=max(1,round(reel.bar_height*scale)); by=max(0,min(DISPLAY_TRACK-h,round(reel.bar_y*scale-h/2)))
         if h not in self.zones:
-            zone=pg.Surface((22,h),pg.SRCALPHA)
+            zone=pg.Surface((TRACK_WIDTH,h),pg.SRCALPHA)
             zone.fill('#83a775');pg.draw.rect(zone,'#c0d2a0',zone.get_rect(),1)
             self.zones[h]=zone
         surface.blit(self.zones[h],(x+5,top+by))
@@ -136,14 +141,14 @@ class VerticalPanel:
                     self.boss_markers[int(elapsed*4)%4] if boss else self.marker)
         fy=max(4,min(DISPLAY_TRACK-4,round(reel.fish_y*scale)))
         clip=surface.get_clip();surface.set_clip(track.clip(clip))
-        surface.blit(fish_image,fish_image.get_rect(center=(x+16,top+fy)))
+        surface.blit(fish_image,fish_image.get_rect(center=(track.centerx,top+fy)))
         surface.set_clip(clip)
-        pg.draw.rect(surface,'#655547',(x+30,top-1,6,DISPLAY_TRACK+2))
-        pg.draw.rect(surface,'#b7b09f',(x+31,top,4,DISPLAY_TRACK))
+        pg.draw.rect(surface,'#655547',(x+23,top-1,4,DISPLAY_TRACK+2))
+        pg.draw.rect(surface,'#b7b09f',(x+24,top,2,DISPLAY_TRACK))
         fill=round(DISPLAY_TRACK*max(0,min(100,reel.progress))/100)
-        if fill: pg.draw.rect(surface,progress,(x+31,top+DISPLAY_TRACK-fill,4,fill))
+        if fill: pg.draw.rect(surface,progress,(x+24,top+DISPLAY_TRACK-fill,2,fill))
         percentage=round(reel.progress)
         if percentage not in self.percentages: self.percentages[percentage] = self.font.render(f'{percentage}%',False,'#34251f')
         text=self.ready_label if getattr(reel, 'ready_remaining', 0) > 0 else self.percentages[percentage]
-        surface.blit(text,text.get_rect(center=(x+20,y+8)))
+        surface.blit(text,text.get_rect(center=(x+CORE_SIZE[0]//2,y+8)))
         return bounds

@@ -143,14 +143,17 @@ def line_damage(base_damage, rod):
     return max(1, round(base_damage * (1 - rod['resilience_pct'] / 100)))
 
 
+def boss_rod_ready(boss, rod):
+    """Capacity determines eligibility; the named rod is a suggested minimum."""
+    return rod is not None and rod['max_kg'] >= boss['weight_max_kg']
+
+
 def regional_boss_ready(boss, fish, rod, discovered, level_id, spot_id, time):
     return (boss['kind'] == 'regional_boss' and boss['level_id'] == level_id
-            and rod['id'] == boss['required_rod_id']
-            and rod['max_kg'] >= boss['weight_max_kg']
+            and boss_rod_ready(boss, rod)
             and spot_id == boss['spot_id'])
 
 
 def final_boss_ready(boss, rod, completed_levels):
-    return (boss['kind'] == 'final_boss' and rod['id'] == boss['required_rod_id']
-            and rod['max_kg'] >= boss['weight_max_kg']
+    return (boss['kind'] == 'final_boss' and boss_rod_ready(boss, rod)
             and {f'level_{n:02}' for n in range(1, 6)}.issubset(completed_levels))

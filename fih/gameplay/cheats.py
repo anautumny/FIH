@@ -1,5 +1,6 @@
 """Pure progress changes for hidden commands; no display or file operations."""
 from copy import deepcopy
+from fih.fishing.rules import boss_rod_ready
 
 
 BOSS_CODES = {
@@ -59,9 +60,10 @@ def prepare_code(data, original, code, spawn_x):
         progress.unlocked_regions = order[:min(6, len(progress.completed_regions) + 1)]
         boss_id = data.levels[region]['boss_id']
         rod_id = data.fish[boss_id]['required_rod_id']
-        if rod_id not in progress.owned_rods:
-            progress.owned_rods.append(rod_id)
-        progress.equipped_rod = rod_id
+        if not boss_rod_ready(data.fish[boss_id], data.rods.get(progress.equipped_rod)):
+            if rod_id not in progress.owned_rods:
+                progress.owned_rods.append(rod_id)
+            progress.equipped_rod = rod_id
 
     progress.current_region = region
     progress.player_x = float(spawn_x)

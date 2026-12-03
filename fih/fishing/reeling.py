@@ -33,14 +33,14 @@ def turn_frequency_factor(rod, fish):
 
 
 def control_height(rod, track_height=TRACK_HEIGHT):
-    return min(track_height * .65, max(12, track_height * .25 * (1 + rod['control_pct']/100)))
+    return min(track_height * .55, max(12, track_height * .22 * (1 + rod['control_pct']/100)))
 
 
 def progress_loss(base, rod):
     return base * (1 - min(90, max(0, rod['resilience_pct'])) / 100)
 
 
-def panel_position(player_rect, facing, viewport=(480,270), size=(40,108)):
+def panel_position(player_rect, facing, viewport=(480,270), size=(30,168)):
     """Screen-space rect tuple, aligned beside player, clamped to viewport."""
     x,y,w,h = player_rect; pw,ph=size; vw,vh=viewport
     right=x+w+8; left=x-pw-8
@@ -65,9 +65,13 @@ class Reeling:
     ready_remaining: float = READY_SECONDS
     fish_velocity: float = 0.0
     control_acceleration: float = 0.0
+    movement_mode: str = 'cruise'
+    speed_multiplier: float = 1.0
+    response_multiplier: float = 1.0
 
     @property
-    def bar_height(self): return control_height(self.rod)
+    def bar_height(self):
+        return control_height(self.rod) * (.85 if self.fish.get('boss_encounter') else 1)
     @property
     def inside(self): return abs(self.fish_y-self.bar_y) <= self.bar_height/2
 
@@ -83,26 +87,49 @@ class Reeling:
             step=min(remaining,1/120); remaining-=step; self._step(step,held)
         return self.state
 
+    def choose_movement(self, difficulty, pattern, interval):
+        """Vary intent, tempo and distance per segment, without fixed alternation."""
+        modes = ('cruise', 'drift', 'burst', 'feint', 'pause')
+        self.movement_mode = self.rng.choices(modes,
+            (5, 3, .3 + difficulty * .25, max(0, difficulty - 2) * .3, 1))[0]
+        mode = self.movement_mode
+        self.speed_multiplier = self.rng.uniform(*{
+            'cruise': (.8, 1.15), 'drift': (.35, .65), 'burst': (1.2, 1.55),
+            'feint': (.65, 1.05), 'pause': (.1, .25)}[mode])
+        self.response_multiplier = self.rng.uniform(.75, 1.25)
+        self.change_in = max(.18, interval * self.rng.uniform(.55, 1.65) *
+                             (.55 if mode in ('burst', 'feint', 'pause') else 1))
+        if mode == 'pause':
+            target = self.fish_y + self.rng.uniform(-6, 6)
+        elif mode == 'feint':
+            direction = -1 if self.fish_velocity > 0 else 1
+            target = self.fish_y + direction * self.rng.uniform(8, 24)
+        elif (pattern == 'hover' and mode != 'burst') or mode == 'drift':
+            target = self.fish_y + self.rng.uniform(-32, 32)
+        elif pattern == 'sink' and self.rng.random() < .6:
+            target = self.rng.uniform(55, TRACK_HEIGHT - 6)
+        elif mode == 'burst' and self.rng.random() < .6:
+            target = self.rng.uniform(6, 38) if self.fish_y > TRACK_HEIGHT / 2 else self.rng.uniform(86, TRACK_HEIGHT - 6)
+        else:
+            target = self.rng.uniform(6, TRACK_HEIGHT - 6)
+        self.target_y = max(6, min(TRACK_HEIGHT - 6, target))
+
     def _step(self,dt,held):
         self.elapsed+=dt; self.change_in-=dt
         d=max(1,min(10,self.fish.get('difficulty',1)))
         activity = movement_factor(self.rod, self.fish)
-        speed=self.fish.get('swim_speed_px_s',20+6*d) * activity
+        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier)
         pattern=self.fish.get('movement_pattern','smooth')
         interval=self.fish.get('direction_change_seconds',max(.35,1.8-.12*d)) / turn_frequency_factor(self.rod, self.fish)
         if self.change_in<=0:
-            self.change_in=interval*self.rng.uniform(.75,1.25)
-            if pattern=='hover': self.target_y=max(6,min(118,self.fish_y+self.rng.uniform(-27,27)))
-            elif pattern=='sink': self.target_y=self.rng.uniform(55,118) if self.rng.random()<.65 else self.rng.uniform(6,55)
-            elif pattern=='dart': self.target_y=self.rng.uniform(6,32) if self.fish_y>62 else self.rng.uniform(92,118)
-            elif pattern=='zigzag': self.target_y=self.rng.uniform(6,54) if self.fish_y>62 else self.rng.uniform(70,118)
-            else: self.target_y=self.rng.uniform(6,118)
+            self.choose_movement(d, pattern, interval)
+            speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier)
         delta=self.target_y-self.fish_y
         response = {'smooth': 10, 'hover': 8, 'sink': 10, 'zigzag': 14, 'dart': 20}.get(pattern, 10)
+        response *= self.response_multiplier
         desired_velocity = max(-speed, min(speed, delta * 8))
         self.fish_velocity += (desired_velocity - self.fish_velocity) * (1 - math.exp(-response * dt))
         self.fish_y += self.fish_velocity * dt
-        if pattern=='hover': self.fish_y+=math.sin(self.elapsed*5)*dt*4 * activity
         if self.fish_y <= 6 or self.fish_y >= 118:
             self.fish_y = max(6, min(118, self.fish_y))
             self.fish_velocity = 0

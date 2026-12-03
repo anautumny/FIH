@@ -30,6 +30,7 @@ class FishingState(State):
         self.discovery_menu = Menu(app, [MenuItem('Continue', self.finish)], 194, 156, 92, 20)
         self.unlocked_next = None
         self.fish_image = None
+        self.reel_bounds = None
         self.shake_held_keys = set()
         self.shake_font = app.assets.font(16)
 
@@ -266,6 +267,7 @@ class FishingState(State):
         reel_rect = None
         if state == "reeling":
             reel_rect = self.panel.draw(surface, self.session.reel, self.fish_image, rect, player.facing)
+        self.reel_bounds = reel_rect
         if self.showing_catch:
             self.draw_catch_reveal(surface, rect, tip)
             self.harbor.draw_catch_summary(surface)
@@ -307,12 +309,6 @@ class FishingState(State):
             hint = 'No bite. Cast again.' if self.session.empty else 'The fish got away!'
         if hint:
             ceiling = alert_rect.top - 4 if state == "bite" else None
-            if reel_rect is not None:
-                side_width = reel_rect.left - 9 if reel_rect.centerx > rect.centerx else 471 - reel_rect.right
-                if side_width < 110:
-                    hint = "SPACE: hold / release"
-                    ceiling = reel_rect.top - 5
-                    reel_rect = None
             self.harbor.draw_player_text(surface, hint, avoid=reel_rect, ceiling=ceiling)
         self.harbor.draw_status_details(surface)
         if state not in ('caught', 'escaped'):

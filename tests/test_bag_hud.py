@@ -315,7 +315,7 @@ class BagHudTests(unittest.TestCase):
         self.press(pygame.K_SPACE)
         meter = fishing.panel.draw(self.app.canvas, fishing.session.reel, fishing.fish_image,
                                    self.shore.player.screen_rect(self.shore.camera), self.shore.player.facing)
-        self.assertFalse(meter.colliderect(self.shore.STATUS_TIP_RECT))
+        self.assertFalse(meter.colliderect(self.shore.status_tip_rect(meter)))
         self.press(pygame.K_h)
         self.app.render()
         self.assertIs(self.app.states.current, fishing)

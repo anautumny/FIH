@@ -102,11 +102,10 @@ class HarborState(State):
         head_top = rect.y + self.player.sprite.get_bounding_rect().top
         bounds = pygame.Rect(4, 47, 472, 158)
         if avoid is not None:
-            if avoid.centerx > rect.centerx:
-                bounds.width = avoid.left - 5 - bounds.left
-            else:
-                bounds.left = avoid.right + 5
-                bounds.width = 476 - bounds.left
+            left = pygame.Rect(4, 47, max(0, avoid.left - 9), 158)
+            right = pygame.Rect(avoid.right + 5, 47, max(0, 471 - avoid.right), 158)
+            preferred = left if avoid.centerx > rect.centerx else right
+            bounds = preferred if preferred.width >= 110 else max((left, right), key=lambda area: area.width)
         if ceiling is not None:
             bounds.height = min(bounds.bottom, ceiling) - bounds.top
         return self.app.ui.world_text(surface, message, (rect.centerx, head_top - 8), bounds)
@@ -266,7 +265,7 @@ class HarborState(State):
                 boss = self.app.data.fish[region["boss_id"]]
                 messages = {
                     "guide": ("Harbor guide", f"Catch all {sum(f['kind']=='regular' for f in self.app.data.regional_fish(region['id']))} indexed regular fish.\n"
-                              f"Use {self.app.data.rods[boss['required_rod_id']]['name']}.\nCast at the legendary spot.\n"
+                              f"Use {self.app.data.rods[boss['required_rod_id']]['name']} or stronger.\nCast at the legendary spot.\n"
                               "The legend can bite before your index is full.\n"
                               "Hook a legendary bite to start the fight.\nB: clues. Preferences boost chances."),
                     "rod_shop": ("Rod merchant", "Stronger rods support heavier catches. Control enlarges the green bar. Resilience calms fish movement and protects progress and the line. Choose rods or optional bait below."),
@@ -411,6 +410,12 @@ class HarborState(State):
                 (self.TIME_ICON_RECT, time_icon)):
             surface.blit(icon, icon.get_rect(center=rect.center))
 
+    def status_tip_rect(self, avoid=None):
+        rect = self.STATUS_TIP_RECT.copy()
+        if avoid is not None and rect.colliderect(avoid):
+            rect.left = 7
+        return rect
+
     def draw_status_details(self, surface):
         active = self.app.states.current
         if active is not self:
@@ -423,7 +428,8 @@ class HarborState(State):
         elif pos and self.WEATHER_ICON_RECT.collidepoint(pos): mode = 2
         elif pos and self.SEASON_ICON_RECT.collidepoint(pos): mode = 3
         if not mode: return
-        ui, p, rect = self.app.ui, self.app.progress, self.STATUS_TIP_RECT
+        ui, p = self.app.ui, self.app.progress
+        rect = self.status_tip_rect(getattr(active, 'reel_bounds', None))
         panel(surface, rect)
         if mode == 1:
             hour, minute = divmod(int(p.time_minutes), 60)
@@ -439,9 +445,9 @@ class HarborState(State):
             days, minutes = divmod(ceil(self.time.season_minutes_remaining), 1440)
             hours, minutes = divmod(minutes, 60)
             lines = (f'Next: {self.time.next_season.title()}', f'In {days}d {hours}h {minutes}m (game time)')
-        ui.label(surface, title, (292, 184), ui.small, width=160)
-        ui.label(surface, 'H', (459, 185), ui.caption)
-        for index, line in enumerate(lines): ui.label(surface, line, (292, 202 + index * 13), ui.caption, width=171)
+        ui.label(surface, title, (rect.left+10, rect.top+7), ui.small, width=160)
+        ui.label(surface, 'H', (rect.right-14, rect.top+8), ui.caption)
+        for index, line in enumerate(lines): ui.label(surface, line, (rect.left+10, rect.top+25 + index * 13), ui.caption, width=171)
 
     @staticmethod
     def _timer(seconds):

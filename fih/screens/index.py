@@ -54,7 +54,7 @@ class FishIndexState(EconomyState):
             secret=f['kind']=='secret'
             novelty=f['kind'] in ('secret','trash')
             bait = 'Any' if novelty else data.baits[f["preferred_bait"]]["name"] if f["preferred_bait"] else "Not needed"
-            rod = data.rods[f["required_rod_id"]]["name"] if f["required_rod_id"] else "Any owned rod"
+            rod = data.rods[f["required_rod_id"]]["name"] + ' or stronger' if f["required_rod_id"] else "Any owned rod"
             capacity = .01 if novelty else f["weight_min_kg"] if f['kind']=='regular' else f["weight_max_kg"]
             if f['kind'] in ('regular','secret','trash'):
                 hint = ('Preferences boost selection weight, never availability. Bonuses stack: '
@@ -71,8 +71,8 @@ class FishIndexState(EconomyState):
                 plain = boss_bite_chance(f, required_rod)
                 gate = ("Complete all five regional indices. Enter the Abyss through the Sea Chart." if f['kind'] == 'final_boss' else
                         'Can bite before the index is complete, and can be caught again.')
-                hint = (gate + ' Equip the required rod and cast here. Hook a legendary bite to start the fight.\n'
-                        f'Base bite chance with required rod: {plain:.0%}.\n'
+                hint = (gate + f" Use a rod with at least {capacity:,} kg capacity and cast here. Hook a legendary bite to start the fight.\n"
+                        f"Example bite chance with {required_rod['name']}: {plain:.0%}.\n"
                         'Bait x3, season x2, time x1.5 and weather x1.5 multiply bite weight. '
                         'Preferences are bonuses; each cast is a new roll.')
             summary = f"{f['rarity'].title()} | {f['fixed_bite_chance']:.2%} fixed" if novelty else f"{f['rarity'].title()}  |  Catches: {count}"
