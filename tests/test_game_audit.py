@@ -11,9 +11,9 @@ os.environ['SDL_AUDIODRIVER']='dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 from fih.app import GameApp
-from fih.config import Config
-from fih.save import Progress
-from fih.settings import SoundSettings
+from fih.core.config import Config
+from fih.core.save import Progress
+from fih.core.settings import SoundSettings
 from fih.screens.harbor import HarborState
 from fih.screens.character import CharacterSelectState
 from fih.screens.main_menu import MainMenuState

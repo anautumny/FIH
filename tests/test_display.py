@@ -11,9 +11,9 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 from fih.app import GameApp
-from fih.config import Config, fit_window_size, viewport
+from fih.core.config import Config, fit_window_size, viewport
 from fih.screens.overlays import DisplayState, PauseState
-from fih.settings import DisplaySettings
+from fih.core.settings import DisplaySettings
 
 
 class DisplayTests(unittest.TestCase):
@@ -122,7 +122,7 @@ class DisplayTests(unittest.TestCase):
             self.assertTrue(settings.error)
         settings = DisplaySettings(path)
         self.assertTrue(settings.save(True))
-        with patch('fih.settings.os.replace', side_effect=OSError('Read only')):
+        with patch('fih.core.settings.os.replace', side_effect=OSError('Read only')):
             self.assertFalse(settings.save(False))
         self.assertEqual(json.loads(path.read_text()), {'fullscreen': True})
         self.assertEqual(list(path.parent.glob('display-*.tmp')), [])

@@ -11,7 +11,7 @@ os.environ['SDL_AUDIODRIVER']='dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 from fih.app import GameApp
-from fih.config import Config,viewport
+from fih.core.config import Config,viewport
 
 
 class RenderOptimizationTests(unittest.TestCase):

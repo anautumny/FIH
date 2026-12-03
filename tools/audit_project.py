@@ -1,4 +1,4 @@
-"""Validate the original library without importing or launching preview scripts.
+"""Validate game catalogs, maps, manifests and bundled assets.
 
 Run: python tools/audit_project.py [--decode] [--output path.json]
 Only --decode requires Pygame; all reference and database checks use stdlib.
@@ -21,7 +21,7 @@ def audit(root=ROOT, decode=False):
     errors, warnings = [], []
     references = set()
     documents = {}
-    sources = sorted(root.glob("*.json")) + sorted((root / "data").glob("*.json"))
+    sources = sorted((root / "data").rglob("*.json"))
     for path in sources:
         try:
             documents[path.relative_to(root).as_posix()] = json.loads(path.read_text(encoding="utf-8"))
@@ -29,7 +29,7 @@ def audit(root=ROOT, decode=False):
             errors.append(f"{path.name}: {exc}")
 
     def check_reference(value, source):
-        if not value.startswith(("assets/", "data/", "previews/")):
+        if not value.startswith(("assets/", "data/")):
             return
         references.add(value)
         if not (root / value).exists():
@@ -51,8 +51,7 @@ def audit(root=ROOT, decode=False):
 
     sizes = {}
     pngs = sorted((root / "assets").rglob("*.png"))
-    previews = sorted((root / "previews").rglob("*.png"))
-    for path in pngs + previews:
+    for path in pngs:
         try:
             with path.open("rb") as stream:
                 header = stream.read(24)
@@ -83,11 +82,11 @@ def audit(root=ROOT, decode=False):
     for source, document in documents.items():
         dimensions(document, source)
 
-    fish = documents.get("data/fish.json", [])
-    rods = documents.get("data/rods.json", [])
-    baits = documents.get("data/baits.json", [])
-    bosses = documents.get("data/bosses.json", [])
-    levels = documents.get("data/levels.json", [])
+    fish = documents.get('data/catalogs/fish.json', [])
+    rods = documents.get('data/catalogs/rods.json', [])
+    baits = documents.get('data/catalogs/baits.json', [])
+    bosses = documents.get('data/catalogs/bosses.json', [])
+    levels = documents.get('data/catalogs/levels.json', [])
     for name, records, expected in (("fish", fish, 63), ("rods", rods, 16),
                                      ("baits", baits, 14), ("bosses", bosses, 6),
                                      ("levels", levels, 6)):
@@ -106,7 +105,7 @@ def audit(root=ROOT, decode=False):
                 or any(f.get(key)!='any' for key in ('preferred_bait','preferred_season','preferred_time','preferred_weather'))
                 or f['weight_min_kg']>f['weight_max_kg'] or not f['discovery_hint'].strip()):
             errors.append(f"{f['id']}: invalid global novelty profile")
-    if documents.get('data/global_catches.json')!=global_catches:
+    if documents.get('data/catalogs/global_catches.json')!=global_catches:
         errors.append('Global catch source profiles differ from the production catalog')
     for level in levels:
         map_data = documents.get(level["map"], {})
@@ -116,7 +115,6 @@ def audit(root=ROOT, decode=False):
             errors.append(f"{level['id']}: incorrect index size")
         for tile in map_data.get("tiles", []):
             base = tile["asset"]
-            # demo_map uses paths relative to shared; production maps use root paths.
             for index in range(3) if tile.get("animated") else (None,):
                 check_reference(base + (f"/{index:02}.png" if index is not None else ""), level["map"])
         for f in local_fish:
@@ -151,13 +149,6 @@ def audit(root=ROOT, decode=False):
             if npc["y"] != map_data.get("ground_y"):
                 warnings.append(f"{level['map']}: {npc['id']} feet y={npc['y']}, player ground={map_data['ground_y']}; preserve stall anchoring")
 
-    # The earliest sample map resolves assets from the shared environment directory.
-    demo = documents.get("demo_map.json", {})
-    for entry in demo.get("tiles", []) + demo.get("props", []):
-        base = "assets/environments/shared/" + entry["asset"]
-        for frame in range(3) if entry.get("animated") else (None,):
-            check_reference(base + (f"/{frame:02}.png" if frame is not None else ""), "demo_map.json")
-
     audio = sorted((root / "assets/audio").rglob("*.ogg")) + sorted((root / "assets/audio").rglob("*.wav"))
     decoded = {"images": 0, "audio": 0}
     if decode:
@@ -167,7 +158,7 @@ def audit(root=ROOT, decode=False):
         import pygame
         pygame.init()
         try:
-            for path in pngs + previews:
+            for path in pngs:
                 try:
                     pygame.image.load(str(path))
                     decoded["images"] += 1
@@ -182,7 +173,7 @@ def audit(root=ROOT, decode=False):
         finally:
             pygame.quit()
     return {
-        "counts": {"asset_pngs": len(pngs), "preview_pngs": len(previews),
+        "counts": {"asset_pngs": len(pngs),
                    "audio_files": len(audio), "json_files": len(documents),
                    "references": len(references), "fish": len(fish), "rods": len(rods),
                    "baits": len(baits), "bosses": len(bosses),

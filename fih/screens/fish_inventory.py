@@ -1,11 +1,11 @@
 """Caught-fish storage expands upward from the square hotbar."""
 import pygame
-from fishing_rules import sale_value
-from ..inventory import fish_bag_usage,stack_label
-from ..state import State
-from ..ui import panel, slot, button
-from ..economy import Economy
-from ..rarity import rarity_color, rarity_strip
+from fih.fishing.rules import sale_value
+from fih.gameplay.inventory import fish_bag_usage,stack_label
+from fih.core.state import State
+from fih.ui.widgets import panel, slot, button
+from fih.gameplay.economy import Economy
+from fih.ui.rarity import rarity_color, rarity_strip
 
 
 class FishInventoryState(State):

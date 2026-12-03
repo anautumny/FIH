@@ -2,14 +2,14 @@
 import pygame
 from math import ceil
 
-from ..state import State
-from ..ui import panel, slot, button
-from ..player import Player
-from .dialogue import DialogueState
-from .overlays import PauseState
-from ..time import WorldClock
-from ..inventory import fish_bag_full, full_bag_message,stack_label
-from ..rarity import rarity_color, rarity_strip
+from fih.core.state import State
+from fih.ui.widgets import panel, slot, button
+from fih.world.player import Player
+from fih.screens.dialogue import DialogueState
+from fih.screens.overlays import PauseState
+from fih.world.clock import WorldClock
+from fih.gameplay.inventory import fish_bag_full, full_bag_message,stack_label
+from fih.ui.rarity import rarity_color, rarity_strip
 
 
 class HarborState(State):
@@ -112,15 +112,15 @@ class HarborState(State):
         return self.app.ui.world_text(surface, message, (rect.centerx, head_top - 8), bounds)
 
     def open_inventory(self):
-        from .fish_inventory import FishInventoryState
+        from fih.screens.fish_inventory import FishInventoryState
         self.app.states.push(FishInventoryState(self.app, self))
 
     def open_bag(self):
-        from .bag import BagState
+        from fih.screens.bag import BagState
         self.app.states.push(BagState(self.app))
 
     def open_index(self):
-        from .index import FishIndexState
+        from fih.screens.index import FishIndexState
         self.app.states.push(FishIndexState(self.app))
 
     @property
@@ -257,7 +257,7 @@ class HarborState(State):
         if event.key == pygame.K_ESCAPE:
             self.app.states.push(PauseState(self.app))
         elif event.key == pygame.K_m:
-            from .sea_chart import SeaChartState
+            from fih.screens.sea_chart import SeaChartState
             self.app.states.push(SeaChartState(self.app))
         elif event.key == pygame.K_e:
             npc = self.app.world.nearest_npc(self.player.x)
@@ -288,7 +288,7 @@ class HarborState(State):
                 return
             zone = self.app.world.fishing_zone(self.player.x)
             if zone:
-                from .fishing import FishingState
+                from fih.screens.fishing import FishingState
                 try:
                     self.app.states.push(FishingState(self.app, self, zone["id"]))
                 except ValueError as exc:
@@ -346,7 +346,7 @@ class HarborState(State):
             elif not self.using_rod:
                 hint = '1: Hold rod' if self.app.progress.equipped_rod else '2: Bag - equip a rod'
             elif zone["kind"] == "legendary":
-                from ..progression import Progression
+                from fih.gameplay.progression import Progression
                 boss = self.app.data.fish[self.app.data.levels[self.app.progress.current_region]['boss_id']]
                 if Progression(self.app.data, self.app.progress, self.app.saves.save).boss_ready(boss['id'], zone['id'], self.time.period):
                     hint = "F: Cast\nSomething powerful stirs here\nB: Fish clues"
@@ -354,7 +354,7 @@ class HarborState(State):
                     hint = "F: Cast"
             else:
                 hint = "F: Cast"
-                from ..progression import Progression
+                from fih.gameplay.progression import Progression
                 boss = self.app.data.fish[self.app.data.levels[self.app.progress.current_region]['boss_id']]
                 if Progression(self.app.data, self.app.progress, self.app.saves.save).boss_ready(boss['id'], boss['spot_id'], self.time.period):
                     boss_zone = next((z for z in self.app.world.map['fishing_zones'] if z['id'] == boss['spot_id']), None)

@@ -14,21 +14,21 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
 
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
-from fih.fishing import FishingSession
-from fih.save import Progress
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
+from fih.fishing.session import FishingSession
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
 from fih.screens.fishing import FishingState
-from fih.time import WorldClock
-from tools.fishing_pilot import shake_input, shake_session_input
-from fih.economy import Economy
+from fih.world.clock import WorldClock
+from tests.helpers.fishing_pilot import shake_input, shake_session_input
+from fih.gameplay.economy import Economy
 from fih.screens.economy import EconomyState
-from fih.progression import Progression
+from fih.gameplay.progression import Progression
 from fih.screens.boss import BossState
-from boss_rules import Encounter, geometry, danger
-from fishing_rules import bite_distribution, roll_bite, sale_value
+from fih.bosses.encounter import Encounter, geometry, danger
+from fih.fishing.rules import bite_distribution, roll_bite, sale_value
 
 
 class RuleIntegrationTests(unittest.TestCase):

@@ -13,12 +13,12 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.fishing import FishingSession
-from fih.save import Progress
+from fih.core.config import Config
+from fih.fishing.session import FishingSession
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
 from fih.screens.fishing import FishingState
-from tools.fishing_pilot import shake_input, shake_session_input
+from tests.helpers.fishing_pilot import shake_input, shake_session_input
 
 
 class CastRetrievalTests(unittest.TestCase):

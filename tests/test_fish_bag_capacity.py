@@ -13,17 +13,17 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.fishing import FishingSession
-from fih.inventory import fish_bag_full
-from fih.save import Progress
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.fishing.session import FishingSession
+from fih.gameplay.inventory import fish_bag_full
+from fih.core.save import Progress
 from fih.screens.bag import BagState
 from fih.screens.economy import EconomyState
 from fih.screens.fishing import FishingState
 from fih.screens.harbor import HarborState
-from tools.fishing_pilot import shake_input
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_input
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class FishBagCapacityTests(unittest.TestCase):

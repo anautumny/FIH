@@ -8,14 +8,14 @@ import unittest
 
 os.environ['SDL_VIDEODRIVER']='dummy';os.environ['SDL_AUDIODRIVER']='dummy';os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.fishing import FishingSession
-from fih.progression import Progression
-from fih.save import Progress
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.fishing.session import FishingSession
+from fih.gameplay.progression import Progression
+from fih.core.save import Progress
 from fih.screens.index import FishIndexState
-from tools.legendary_fixture import prepared_progress
-from tools.global_catch_fixture import prepare_optional_roll
+from tests.helpers.legendary_fixture import prepared_progress
+from tests.helpers.global_catch_fixture import prepare_optional_roll
 
 GLOBAL_IDS=('cennejay_ray','brep_ni_raffy')
 

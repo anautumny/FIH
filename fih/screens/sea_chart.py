@@ -2,9 +2,9 @@
 import math
 import pygame
 
-from ..state import State
-from ..ui import button, panel, wrap_lines, CREAM
-from ui_navigation import move_selection
+from fih.core.state import State
+from fih.ui.widgets import button, panel, wrap_lines, CREAM
+from fih.ui.navigation import move_selection
 
 
 class SeaChartState(State):

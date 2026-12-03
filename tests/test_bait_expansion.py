@@ -10,13 +10,13 @@ os.environ['SDL_VIDEODRIVER']='dummy'
 os.environ['SDL_AUDIODRIVER']='dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
-from fishing_rules import SECRET_BITE_CHANCE,secret_bite_chance,preference_multiplier,boss_bite_chance
+from fih.fishing.rules import SECRET_BITE_CHANCE,secret_bite_chance,preference_multiplier,boss_bite_chance
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.fishing import FishingSession
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.fishing.session import FishingSession
 from fih.screens.index import FishIndexState
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.legendary_fixture import prepared_progress
 
 NEW_BAITS=('rice_grain','crab_meat','seaweed','sand_flea','caddis_larva','deep_chum')
 

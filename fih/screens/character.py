@@ -1,9 +1,9 @@
 """Two characters share the same mechanics; selection creates the first save."""
 import pygame
 
-from ..save import Progress
-from ..state import State
-from ..ui import button, panel, slot
+from fih.core.save import Progress
+from fih.core.state import State
+from fih.ui.widgets import button, panel, slot
 
 
 class CharacterSelectState(State):
@@ -18,8 +18,8 @@ class CharacterSelectState(State):
                           for who in self.characters]
 
     def start(self):
-        from .harbor import HarborState
-        from .overlays import SaveErrorState
+        from fih.screens.harbor import HarborState
+        from fih.screens.overlays import SaveErrorState
         progress = Progress(character=self.characters[self.selected])
         if not self.app.saves.save(progress):
             self.app.states.push(SaveErrorState(self.app))
@@ -36,7 +36,7 @@ class CharacterSelectState(State):
             elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                 self.start()
             elif event.key == pygame.K_ESCAPE:
-                from .main_menu import MainMenuState
+                from fih.screens.main_menu import MainMenuState
                 self.app.states.replace(MainMenuState(self.app))
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             pos = self.app.logical_mouse(event.pos)

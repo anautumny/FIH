@@ -12,9 +12,9 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.cheats import BOSS_CODES, apply_code
-from fih.config import Config, ROOT
-from fih.save import Progress
+from fih.gameplay.cheats import BOSS_CODES
+from fih.core.config import Config, ROOT
+from fih.core.save import Progress
 from fih.screens.abyss import VictoryState
 from fih.screens.boss import BossState
 from fih.screens.cheats import CheatState
@@ -93,7 +93,7 @@ class CheatTests(unittest.TestCase):
         self.assertEqual(p.equipped_rod, 'leviathan_rod')
         self.assertEqual(self.app.saves.load(), p)
         self.app.render()
-        apply_code(self.app, 'BALIKPASSION')
+        self.app.apply_cheat('BALIKPASSION')
         self.assertEqual(self.app.progress.gold, 2_000_037)
         self.assertEqual(len([c for c in self.app.progress.inventory_fish
                               if c['fish_id'] in self.app.data.bosses]), 6)
@@ -107,7 +107,7 @@ class CheatTests(unittest.TestCase):
         for code, region in BOSS_CODES.items():
             with self.subTest(code=code):
                 self.start()
-                apply_code(self.app, code)
+                self.app.apply_cheat(code)
                 fight = self.app.states.current
                 self.assertIsInstance(fight, BossState)
                 self.assertEqual(self.app.progress.current_region, region)
@@ -125,10 +125,10 @@ class CheatTests(unittest.TestCase):
 
     def test_boss_without_suffix_uses_current_island_and_can_be_cancelled(self):
         self.start()
-        apply_code(self.app, 'BOSSPATAG')
+        self.app.apply_cheat('BOSSPATAG')
         self.press(pygame.K_q)
         self.assertIsInstance(self.app.states.current, HarborState)
-        apply_code(self.app, 'BOSS')
+        self.app.apply_cheat('BOSS')
         self.assertEqual(self.app.states.current.boss_id, 'thunder_eel')
         self.press(pygame.K_q)
         self.assertEqual(self.app.progress.current_region, 'level_04')
@@ -154,7 +154,7 @@ class CheatTests(unittest.TestCase):
         original = deepcopy(self.app.progress.to_dict())
         with patch.object(self.app.saves, 'save', side_effect=[True, False]):
             with self.assertRaisesRegex(ValueError, 'Code was not applied'):
-                apply_code(self.app, 'BALIKPASSION')
+                self.app.apply_cheat('BALIKPASSION')
         self.assertEqual(self.app.progress.to_dict(), original)
         self.assertIsInstance(self.app.states.current, HarborState)
 

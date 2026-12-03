@@ -12,9 +12,9 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.save import Progress
-from fih.player import Player
+from fih.core.config import Config
+from fih.core.save import Progress
+from fih.world.player import Player
 from fih.screens.harbor import HarborState
 from fih.screens.bag import BagState
 from fih.screens.index import FishIndexState

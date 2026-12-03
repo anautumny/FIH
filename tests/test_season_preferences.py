@@ -13,22 +13,22 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
-from fishing_rules import bite_distribution, boss_bite_chance, preference_multiplier, roll_bite
+from fih.fishing.rules import bite_distribution, boss_bite_chance, preference_multiplier, roll_bite
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
-from fih.economy import Economy
-from fih.fishing import FishingSession
-from fih.progression import Progression
-from fih.save import Progress
-from fih.time import SEASONS, WorldClock
-from fih.weather import WEATHER_TYPES
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
+from fih.gameplay.economy import Economy
+from fih.fishing.session import FishingSession
+from fih.gameplay.progression import Progression
+from fih.core.save import Progress
+from fih.world.clock import SEASONS, WorldClock
+from fih.world.weather import WEATHER_TYPES
 from fih.screens.harbor import HarborState
 from fih.screens.index import FishIndexState
 from fih.screens.economy import EconomyState
-from tools.fishing_pilot import shake_session_input
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_session_input
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class PreferenceRuleTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class PreferenceRuleTests(unittest.TestCase):
         p = Progress(day=6, time_minutes=480, weather_seed=123)
         before = [f['base_bite_weight'] for f in self.data.fish.values()]
         session = FishingSession(self.data, p, 'harbor_pier', 'day', random.Random(2))
-        with patch('fih.fishing.roll_bite', wraps=roll_bite) as roll:
+        with patch('fih.fishing.session.roll_bite', wraps=roll_bite) as roll:
             for _ in range(2000):
                 shake_session_input(session)
                 session.tick(1 / 60, False, 'day')

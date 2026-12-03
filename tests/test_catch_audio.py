@@ -7,7 +7,7 @@ from unittest.mock import patch
 os.environ["SDL_AUDIODRIVER"] = "dummy"
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
-from audio_manager import AudioManager
+from fih.audio.manager import AudioManager
 
 
 class CatchAudioTests(unittest.TestCase):

@@ -15,21 +15,21 @@ os.environ['SDL_AUDIODRIVER']='dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 
-from audio_manager import AudioManager
-from fishing_rules import optional_weight_bounds, sale_value
+from fih.audio.manager import AudioManager
+from fih.fishing.rules import optional_weight_bounds, sale_value
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
-from fih.fishing import FishingSession
-from fih.progression import Progression
-from fih.save import SaveManager
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
+from fih.fishing.session import FishingSession
+from fih.gameplay.progression import Progression
+from fih.core.save import SaveManager
 from fih.screens.abyss import AbyssState
 from fih.screens.boss import BossState
 from fih.screens.fishing import FishingState
 from fih.screens.harbor import HarborState
 from fih.screens.overlays import RegionUnlockedState
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class CatchFlowRulesTests(unittest.TestCase):

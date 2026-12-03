@@ -4,9 +4,9 @@ from pathlib import Path
 import random
 import unittest
 
-from boss_rules import Encounter, danger, nearest_cell
+from fih.bosses.encounter import Encounter, danger, nearest_cell
 
-BOSSES = json.loads((Path(__file__).resolve().parents[1] / 'data/bosses.json').read_text())
+BOSSES = json.loads((Path(__file__).resolve().parents[1] / 'data/catalogs/bosses.json').read_text())
 
 
 class BossRandomnessTests(unittest.TestCase):

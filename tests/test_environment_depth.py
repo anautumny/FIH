@@ -12,10 +12,10 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config,ROOT
-from fih.save import Progress
+from fih.core.config import Config,ROOT
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
-from tests.environment_helpers import natural,footprint,INVARIANTS
+from tests.helpers.environment import natural,footprint,INVARIANTS
 
 
 class EnvironmentDepthTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class EnvironmentDepthTests(unittest.TestCase):
                 self.assertEqual(world.depth.surfaces.top.get(world.map['spawn'][0]//16),'dock')
 
     def test_plants_and_shore_rocks_root_in_soil_and_boats_have_no_support_below(self):
-        details=self.app.assets.json('data/island_details.json')
+        details=self.app.assets.json('data/catalogs/island_details.json')
         for region in self.app.data.levels:
             world=self.app.get_world(region)
             for prop in world.map['props']+details[region]:

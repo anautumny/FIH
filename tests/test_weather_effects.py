@@ -13,12 +13,12 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.environment import WeatherRenderer
-from fih.save import Progress
+from fih.core.config import Config
+from fih.world.environment import WeatherRenderer
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
-from fih.time import WorldClock, weather_for_slot
-from fih.weather import WEATHER_TYPES, WEATHER_LABELS, RAIN, WET, strength, lightning
+from fih.world.clock import WorldClock, weather_for_slot
+from fih.world.weather import WEATHER_TYPES, WEATHER_LABELS, RAIN, WET, strength, lightning
 
 
 class WeatherEffectTests(unittest.TestCase):
@@ -93,7 +93,7 @@ class WeatherEffectTests(unittest.TestCase):
         expected = None
         with patch.object(WorldClock, 'weather_blend', new_callable=PropertyMock) as blend, \
              patch.object(WorldClock, 'weather', new_callable=PropertyMock) as current, \
-             patch('fih.environment.lightning', return_value=(1., 180)), \
+             patch('fih.world.environment.lightning', return_value=(1., 180)), \
              patch('pygame.mouse.get_pos', return_value=(0, 0)), \
              patch('pygame.image.load', side_effect=AssertionError('Per-frame load')):
             for weather in WEATHER_TYPES:

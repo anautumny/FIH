@@ -1,0 +1,50 @@
+[
+  {
+    "id": "level_01",
+    "name": "Balaring Harbor",
+    "map": "data/maps/level_01_balaring_harbor.json",
+    "boss_id": "ancient_catfish",
+    "requires_previous": false,
+    "mechanic": "Basic fishing"
+  },
+  {
+    "id": "level_02",
+    "name": "Banago Coast",
+    "map": "data/maps/level_02_banago_coast.json",
+    "boss_id": "coral_guardian",
+    "requires_previous": true,
+    "mechanic": "Fishing spot selection"
+  },
+  {
+    "id": "level_03",
+    "name": "Sipalay Shores",
+    "map": "data/maps/level_03_sipalay_shores.json",
+    "boss_id": "moonlight_jellyfish",
+    "requires_previous": true,
+    "mechanic": "Day/night fish"
+  },
+  {
+    "id": "level_04",
+    "name": "Patag Highlands",
+    "map": "data/maps/level_04_patag_highlands.json",
+    "boss_id": "thunder_eel",
+    "requires_previous": true,
+    "mechanic": "Advanced reeling"
+  },
+  {
+    "id": "level_05",
+    "name": "Mambulac Depths",
+    "map": "data/maps/level_05_mambulac_depths.json",
+    "boss_id": "phantom_shark",
+    "requires_previous": true,
+    "mechanic": "Multi-stage fishing"
+  },
+  {
+    "id": "final_boss",
+    "name": "The Abyss",
+    "map": "data/maps/final_boss_the_abyss.json",
+    "boss_id": "abyssal_serpent",
+    "requires_previous": true,
+    "mechanic": "Two-phase final encounter"
+  }
+]

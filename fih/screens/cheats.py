@@ -1,9 +1,8 @@
 """Secret text entry; the adventure stays paused until the overlay closes."""
 import pygame
 
-from ..cheats import apply_code
-from ..state import State
-from ..ui import ScrollText, panel
+from fih.core.state import State
+from fih.ui.widgets import ScrollText, panel
 
 
 class CheatState(State):
@@ -37,7 +36,7 @@ class CheatState(State):
                 self.code = self.code[:-1]
             elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                 try:
-                    apply_code(self.app, self.code)
+                    self.app.apply_cheat(self.code)
                 except ValueError as exc:
                     self.notice = str(exc)
 

@@ -1,8 +1,8 @@
 """Pause, information and confirmation screens isolate input from the world."""
 import pygame
 
-from ..state import State
-from ..ui import Menu, MenuItem, ScrollText, button, panel
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, ScrollText, button, panel
 
 
 class MessageState(State):
@@ -98,7 +98,7 @@ class PauseState(State):
         ], 151, 71, 178, 19, 4)
 
     def islands(self):
-        from .sea_chart import SeaChartState
+        from fih.screens.sea_chart import SeaChartState
         self.app.states.push(SeaChartState(self.app, on_select=self.select_island))
 
     def select_island(self, region):
@@ -118,7 +118,7 @@ class PauseState(State):
         self.app.states.push(ControlsState(self.app))
 
     def to_menu(self):
-        from .main_menu import MainMenuState
+        from fih.screens.main_menu import MainMenuState
         if self.app.save_progress():
             self.app.states.reset(MainMenuState(self.app))
 

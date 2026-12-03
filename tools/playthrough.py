@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 def boss_input(encounter):
     """A test pilot: observe hazards and issue movement/Space inputs only."""
-    from boss_rules import WIDTH, HEIGHT
+    from fih.bosses.encounter import WIDTH, HEIGHT
     if encounter.state == "reel":
         reel = encounter.reeling
         return (0, 0, reel.bar_y + reel.velocity * .2 > reel.fish_y)
@@ -70,11 +70,11 @@ def main():
         os.environ["SDL_AUDIODRIVER"] = "dummy"
     import pygame
     from fih.app import GameApp
-    from fih.config import Config
+    from fih.core.config import Config
     from fih.screens.fishing import FishingState
     from fih.screens.boss import BossState
-    from tools.legendary_encounter import fish_for_boss
-    from tools.fishing_pilot import shake_input
+    from tests.helpers.legendary_encounter import fish_for_boss
+    from tests.helpers.fishing_pilot import shake_input
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         app = GameApp(Config(save_path=Path(directory) / "progress.json"))
@@ -148,7 +148,7 @@ def main():
                         if target["time"] != "any" and harbor.time.period != target["time"]: press(pygame.K_t)
                         zone = next(z for z in app.world.map["fishing_zones"] if z["id"] == target["spot_id"])
                         walk((zone["x_min"] + zone["x_max"]) / 2)
-                        from tools.fishing_pilot import hold_rod
+                        from tests.helpers.fishing_pilot import hold_rod
                         hold_rod(app)
                         press(pygame.K_f)
                         fishing = app.states.current

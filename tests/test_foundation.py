@@ -13,18 +13,18 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 import pygame
 
-from audio_manager import AudioManager
+from fih.audio.manager import AudioManager
 from fih.app import GameApp
-from fih.assets import AssetError, AssetManager
-from fih.config import Config, ROOT, viewport
-from fih.data import GameData
-from fih.save import Progress, SaveManager
+from fih.core.assets import AssetError, AssetManager
+from fih.core.config import Config, ROOT, viewport
+from fih.core.data import GameData
+from fih.core.save import Progress, SaveManager
 from fih.screens.character import CharacterSelectState
 from fih.screens.harbor import HarborState
 from fih.screens.main_menu import MainMenuState
 from fih.screens.overlays import ConfirmState, MessageState, PauseState
 from fih.screens.sea_chart import SeaChartState
-from fih.state import State, StateManager
+from fih.core.state import State, StateManager
 from tools.audit_project import audit
 
 
@@ -90,7 +90,7 @@ class SaveTests(unittest.TestCase):
     def test_atomic_write_failure_preserves_previous_save(self):
         self.assertTrue(self.manager.save(Progress(gold=50)))
         original = self.path.read_bytes()
-        with patch("fih.save.os.replace", side_effect=OSError("simulated disk failure")):
+        with patch('fih.core.save.os.replace', side_effect=OSError("simulated disk failure")):
             self.assertFalse(self.manager.save(Progress(gold=100)))
         self.assertEqual(self.path.read_bytes(), original)
         self.assertEqual(list(self.path.parent.glob("*.tmp")), [])
@@ -271,7 +271,7 @@ class AppTests(unittest.TestCase):
     def test_audio_silent_fallback_and_track_idempotence(self):
         pygame.mixer.quit()
         with patch("pygame.mixer.init", side_effect=pygame.error("No device")):
-            with self.assertLogs("audio_manager", level="WARNING"):
+            with self.assertLogs('fih.audio.manager', level="WARNING"):
                 audio = AudioManager(enabled=True)
         self.assertFalse(audio.enabled)
         audio.play_music("main_menu")

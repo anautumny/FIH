@@ -1,12 +1,12 @@
 """Scrollable inventory, rod shop, separate bait shop and fish-selling interface."""
 import pygame
 
-from fishing_rules import sale_value
-from ..economy import Economy
-from ..state import State
-from ..ui import ScrollText, button, panel
-from ..inventory import fish_bag_usage
-from ..rarity import rarity_color
+from fih.fishing.rules import sale_value
+from fih.gameplay.economy import Economy
+from fih.core.state import State
+from fih.ui.widgets import ScrollText, button, panel
+from fih.gameplay.inventory import fish_bag_usage
+from fih.ui.rarity import rarity_color
 
 
 class EconomyState(State):
@@ -119,7 +119,7 @@ class EconomyState(State):
                 if hasattr(state,'refresh_hotbar'):state.refresh_hotbar()
 
     def request_sell_all(self):
-        from .sale_confirmation import SellAllConfirmState
+        from fih.screens.sale_confirmation import SellAllConfirmState
         try:
             quote=self.service.sell_quote()
         except ValueError as exc:

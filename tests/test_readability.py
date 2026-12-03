@@ -13,18 +13,18 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.save import Progress
+from fih.core.config import Config
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
 from fih.screens.economy import EconomyState
 from fih.screens.index import FishIndexState
 from fih.screens.dialogue import DialogueState
 from fih.screens.overlays import ControlsState, SoundState, CreditsState, MessageState
 from fih.screens.sea_chart import SeaChartState
-from fih.ui import ScrollText, INK
-from tools.fishing_pilot import shake_input
-from tools.legendary_fixture import prepared_progress
-from ui_components import text
+from fih.ui.widgets import ScrollText, INK
+from tests.helpers.fishing_pilot import shake_input
+from tests.helpers.legendary_fixture import prepared_progress
+from fih.ui.components import text
 
 
 class ReadabilityTests(unittest.TestCase):
@@ -114,7 +114,7 @@ class ReadabilityTests(unittest.TestCase):
         self.assertEqual(p.gold,300)
         self.assertEqual(len(p.inventory_fish),2)
         self.click(self.app.states.current.menu.rects[1])
-        from fishing_rules import sale_value
+        from fih.fishing.rules import sale_value
         self.assertEqual(p.gold,300+2*sale_value(self.app.data.fish['sardine'],.3))
         self.assertEqual(p.discoveries, {"sardine": 2})
         self.assertFalse(p.inventory_fish)

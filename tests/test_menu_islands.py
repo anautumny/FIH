@@ -12,13 +12,13 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
+from fih.core.config import Config
 from fih.screens.main_menu import MainMenuState
 from fih.screens.character import CharacterSelectState
 from fih.screens.harbor import HarborState
 from fih.screens.sea_chart import SeaChartState
 from fih.screens.overlays import PauseState
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class MenuIslandTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 """Regional fish index: real discoveries and actionable undiscovered hints."""
 import pygame
-from fishing_rules import boss_bite_chance
-from .economy import EconomyState
-from ..ui import button
-from ..weather import WEATHER_LABELS
+from fih.fishing.rules import boss_bite_chance
+from fih.screens.economy import EconomyState
+from fih.ui.widgets import button
+from fih.world.weather import WEATHER_LABELS
 
 
 class FishIndexState(EconomyState):

@@ -12,12 +12,12 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.save import Progress
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
 from fih.screens.economy import EconomyState
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class RodOrderTests(unittest.TestCase):

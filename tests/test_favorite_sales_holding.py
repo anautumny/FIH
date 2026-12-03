@@ -8,12 +8,12 @@ from unittest.mock import patch
 
 os.environ['SDL_VIDEODRIVER']='dummy';os.environ['SDL_AUDIODRIVER']='dummy';os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
-from fishing_rules import sale_value
+from fih.fishing.rules import sale_value
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.player import Player
-from fih.save import Progress
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.world.player import Player
+from fih.core.save import Progress
 from fih.screens.economy import EconomyState
 from fih.screens.fish_inventory import FishInventoryState
 from fih.screens.harbor import HarborState

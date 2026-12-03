@@ -9,11 +9,11 @@ from unittest.mock import patch
 os.environ['SDL_VIDEODRIVER']='dummy';os.environ['SDL_AUDIODRIVER']='dummy';os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 
-from audio_manager import AudioManager
+from fih.audio.manager import AudioManager
 from fih.app import GameApp
-from fih.config import Config
-from fih.rarity import COLORS, rarity_color
-from fih.save import Progress
+from fih.core.config import Config
+from fih.ui.rarity import COLORS, rarity_color
+from fih.core.save import Progress
 from fih.screens.fish_inventory import FishInventoryState
 from fih.screens.fishing import FishingState
 from fih.screens.harbor import HarborState

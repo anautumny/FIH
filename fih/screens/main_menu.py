@@ -1,6 +1,6 @@
 """Clean title and text-only actions, with Continue only for a valid save."""
-from ..state import State
-from ..ui import Menu, MenuItem, CREAM
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, CREAM
 
 
 class TitleMenu(Menu):
@@ -40,8 +40,8 @@ class MainMenuState(State):
                               width=196, row_height=18, gap=3)
 
     def islands(self):
-        from .sea_chart import SeaChartState
-        from ..save import Progress
+        from fih.screens.sea_chart import SeaChartState
+        from fih.core.save import Progress
         notice = ('Choose Balaring Harbor to select your angler.' if self.saved is None else
                   'Choose an unlocked island to continue your adventure.')
         self.app.states.push(SeaChartState(self.app, progress=self.saved or Progress(),
@@ -49,7 +49,7 @@ class MainMenuState(State):
 
     def select_island(self, region):
         if self.saved is None:
-            from .character import CharacterSelectState
+            from fih.screens.character import CharacterSelectState
             self.app.states.reset(CharacterSelectState(self.app))
         elif region == self.saved.current_region and not (region=='final_boss' and 'abyssal_serpent' in self.saved.captured_bosses):
             self.continue_game()
@@ -63,16 +63,16 @@ class MainMenuState(State):
                 raise
 
     def sound(self):
-        from .overlays import SoundState
+        from fih.screens.overlays import SoundState
         self.app.states.push(SoundState(self.app))
 
     def display(self):
-        from .overlays import DisplayState
+        from fih.screens.overlays import DisplayState
         self.app.states.push(DisplayState(self.app))
 
     def new_game(self):
-        from .character import CharacterSelectState
-        from .overlays import ConfirmState
+        from fih.screens.character import CharacterSelectState
+        from fih.screens.overlays import ConfirmState
         if self.saved is not None:
             self.app.states.push(ConfirmState(self.app, "Start a new adventure?",
                 "Your current saved adventure will be replaced when you enter the harbor.",
@@ -81,19 +81,19 @@ class MainMenuState(State):
             self.app.states.replace(CharacterSelectState(self.app))
 
     def continue_game(self):
-        from .harbor import HarborState
+        from fih.screens.harbor import HarborState
         self.app.progress = self.saved
         self.app.world = self.app.get_world(self.saved.current_region)
-        from .abyss import AbyssState, VictoryState
+        from fih.screens.abyss import AbyssState, VictoryState
         state = (VictoryState(self.app) if 'abyssal_serpent' in self.saved.captured_bosses else AbyssState(self.app)) if self.saved.current_region == 'final_boss' else HarborState(self.app)
         self.app.states.reset(state)
 
     def controls(self):
-        from .overlays import ControlsState
+        from fih.screens.overlays import ControlsState
         self.app.states.push(ControlsState(self.app))
 
     def credits(self):
-        from .overlays import CreditsState
+        from fih.screens.overlays import CreditsState
         self.app.states.push(CreditsState(self.app))
 
     def handle_event(self, event):

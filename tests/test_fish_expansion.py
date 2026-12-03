@@ -11,20 +11,20 @@ from unittest.mock import patch
 
 os.environ['SDL_VIDEODRIVER']='dummy';os.environ['SDL_AUDIODRIVER']='dummy';os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
-from fishing_rules import sale_value,bite_distribution,boss_bite_chance,secret_bite_chance
+from fih.fishing.rules import sale_value,bite_distribution,boss_bite_chance,secret_bite_chance
 from fih.app import GameApp
-from fih.config import Config
-from fih.economy import Economy
-from fih.fishing import FishingSession
-from fih.progression import Progression
-from fih.save import Progress
+from fih.core.config import Config
+from fih.gameplay.economy import Economy
+from fih.fishing.session import FishingSession
+from fih.gameplay.progression import Progression
+from fih.core.save import Progress
 from fih.screens.bag import BagState
 from fih.screens.economy import EconomyState
 from fih.screens.index import FishIndexState
 from fih.screens.fishing import FishingState
 from fih.screens.harbor import HarborState
 from fih.screens.overlays import CreditsState
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class FishExpansionTests(unittest.TestCase):

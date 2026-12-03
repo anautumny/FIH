@@ -1,8 +1,8 @@
 """NPC dialogue uses existing portraits, wrapped content and optional scrolling."""
 import pygame
 
-from ..ui import Menu, MenuItem, ScrollText, panel, slot
-from .overlays import MessageState
+from fih.ui.widgets import Menu, MenuItem, ScrollText, panel, slot
+from fih.screens.overlays import MessageState
 
 
 class DialogueState(MessageState):
@@ -19,7 +19,7 @@ class DialogueState(MessageState):
                 rect.topleft = (64 + index * 122, 198)
 
     def shop(self, mode):
-        from .economy import EconomyState
+        from fih.screens.economy import EconomyState
         self.app.states.push(EconomyState(self.app, mode))
 
     def handle_event(self, event):

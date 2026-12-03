@@ -21,8 +21,8 @@ def main():
         os.environ["SDL_AUDIODRIVER"] = "dummy"
     try:
         from fih.app import GameApp
-        from fih.assets import AssetError
-        from fih.config import Config, INTERNAL_SIZE
+        from fih.core.assets import AssetError
+        from fih.core.config import Config, INTERNAL_SIZE
     except ModuleNotFoundError as exc:
         if exc.name != "pygame":
             raise
@@ -41,7 +41,7 @@ def main():
             app.close()
         else:
             import pygame
-            from ui_components import set_image_loader
+            from fih.ui.components import set_image_loader
             set_image_loader()
             pygame.quit()
 

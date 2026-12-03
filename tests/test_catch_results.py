@@ -12,15 +12,15 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
-from fishing_rules import bite_distribution, boss_bite_chance, secret_bite_chance
+from fih.fishing.rules import bite_distribution, boss_bite_chance, secret_bite_chance
 from fih.app import GameApp
-from fih.config import Config
-from fih.fishing import FishingSession
-from fih.save import Progress
+from fih.core.config import Config
+from fih.fishing.session import FishingSession
+from fih.core.save import Progress
 from fih.screens.fishing import FishingState
 from fih.screens.harbor import HarborState
-from tools.fishing_pilot import shake_input, shake_session_input
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_input, shake_session_input
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class CatchResultsTests(unittest.TestCase):

@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT','1')
 import pygame
-from fih.config import Config,ROOT,default_save_path
+from fih.core.config import Config,ROOT,default_save_path
 
 
 class ExecutablePackagingTests(unittest.TestCase):

@@ -9,8 +9,8 @@ os.environ['SDL_AUDIODRIVER']='dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 from fih.app import GameApp
-from fih.config import Config
-from tests.environment_helpers import footprint
+from fih.core.config import Config
+from tests.helpers.environment import footprint
 
 
 class SceneryCleanupTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class SceneryCleanupTests(unittest.TestCase):
         self.app.close();self.directory.cleanup()
 
     def test_ground_prop_feet_have_soil_or_deck_support(self):
-        details=self.app.assets.json('data/island_details.json')
+        details=self.app.assets.json('data/catalogs/island_details.json')
         for region in self.app.data.levels:
             world=self.app.get_world(region);ground=world.map['ground_y']
             for prop in world.map['props']+details[region]:
@@ -34,7 +34,7 @@ class SceneryCleanupTests(unittest.TestCase):
     def test_harbor_lifebuoy_is_mounted_on_existing_railing(self):
         world=self.app.get_world('level_01')
         rails=[p for p in world.map['props'] if 'bamboo_rail' in p['asset']]
-        rings=[p for p in self.app.assets.json('data/island_details.json')['level_01'] if 'lifebuoy' in p['asset']]
+        rings=[p for p in self.app.assets.json('data/catalogs/island_details.json')['level_01'] if 'lifebuoy' in p['asset']]
         self.assertTrue(rings)
         for ring in rings:
             image=self.app.assets.image(ring['asset']);mask=pygame.mask.from_surface(image)
@@ -43,7 +43,7 @@ class SceneryCleanupTests(unittest.TestCase):
                 for rail in rails))
 
     def test_floaters_meet_waterline_and_buoys_clear_support_columns(self):
-        details=self.app.assets.json('data/island_details.json')
+        details=self.app.assets.json('data/catalogs/island_details.json')
         for region in self.app.data.levels:
             world=self.app.get_world(region)
             for prop in world.map['props']+details[region]:

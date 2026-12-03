@@ -1,9 +1,9 @@
 """Cast from the fixed final shore to hook the Serpent; permanent Victory."""
 import pygame
 
-from ..state import State
-from ..ui import Menu, MenuItem, panel
-from .harbor import HarborState
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, panel
+from fih.screens.harbor import HarborState
 
 
 class AbyssState(HarborState):
@@ -33,11 +33,11 @@ class VictoryState(State):
         self.app.audio.play_music("victory")
 
     def chart(self):
-        from .sea_chart import SeaChartState
+        from fih.screens.sea_chart import SeaChartState
         self.app.states.push(SeaChartState(self.app))
 
     def main_menu(self):
-        from .main_menu import MainMenuState
+        from fih.screens.main_menu import MainMenuState
         self.app.states.reset(MainMenuState(self.app))
 
     def handle_event(self, event):

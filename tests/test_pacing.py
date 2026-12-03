@@ -12,18 +12,18 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
-from vertical_reeling import Reeling, progress_gain, progress_speed_penalty, movement_factor, READY_SECONDS
-from boss_rules import Encounter
+from fih.fishing.reeling import Reeling, progress_gain, progress_speed_penalty, movement_factor, READY_SECONDS
+from fih.bosses.encounter import Encounter
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
 from fih.screens.harbor import HarborState
 from fih.screens.boss import BossState
 from fih.screens.fishing import FishingState
 from fih.screens.overlays import ControlsState, RegionUnlockedState
-from tools.legendary_fixture import prepared_progress
-from tools.fishing_pilot import shake_input
+from tests.helpers.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_input
 
 
 class ReelPacingTests(unittest.TestCase):
@@ -81,17 +81,17 @@ class ReelPacingTests(unittest.TestCase):
     def test_invalid_species_penalties_and_mismatched_boss_profiles_are_rejected(self):
         for value in (None, -1, 91, True, 12.5):
             assets = AssetManager()
-            fish = copy.deepcopy(assets.json('data/fish.json'))
+            fish = copy.deepcopy(assets.json('data/catalogs/fish.json'))
             fish[0]['progress_speed_penalty_pct'] = value
             original = assets.json
-            with patch.object(assets, 'json', side_effect=lambda path: fish if path == 'data/fish.json' else original(path)):
+            with patch.object(assets, 'json', side_effect=lambda path: fish if path == 'data/catalogs/fish.json' else original(path)):
                 with self.assertRaisesRegex(ValueError, 'progress-speed penalty'):
                     GameData(assets)
         assets = AssetManager()
-        bosses = copy.deepcopy(assets.json('data/bosses.json'))
+        bosses = copy.deepcopy(assets.json('data/catalogs/bosses.json'))
         bosses[0]['progress_speed_penalty_pct'] += 1
         original = assets.json
-        with patch.object(assets, 'json', side_effect=lambda path: bosses if path == 'data/bosses.json' else original(path)):
+        with patch.object(assets, 'json', side_effect=lambda path: bosses if path == 'data/catalogs/bosses.json' else original(path)):
             with self.assertRaisesRegex(ValueError, 'differs from its fish profile'):
                 GameData(assets)
 

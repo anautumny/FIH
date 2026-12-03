@@ -13,14 +13,14 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.player import Player
-from fih.save import Progress
+from fih.core.config import Config
+from fih.world.player import Player
+from fih.core.save import Progress
 from fih.screens.dialogue import DialogueState
 from fih.screens.harbor import HarborState
 from fih.screens.overlays import MessageState, PauseState
 from fih.screens.sea_chart import SeaChartState
-from fih.ui import ScrollText
+from fih.ui.widgets import ScrollText
 
 
 class WorldPlayerTests(unittest.TestCase):

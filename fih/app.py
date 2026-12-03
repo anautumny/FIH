@@ -6,16 +6,16 @@ from pathlib import Path
 
 import pygame
 
-from audio_manager import AudioManager
-from ui_components import set_image_loader
-from .assets import AssetManager
-from .config import Config, FPS, INTERNAL_SIZE, MAX_FRAME_SECONDS, TITLE, viewport, fit_window_size
-from .data import GameData
-from .save import SaveManager
-from .state import StateManager
-from .ui import UI
-from .settings import SoundSettings, DisplaySettings
-from .world import HarborWorld
+from fih.audio.manager import AudioManager
+from fih.ui.components import set_image_loader
+from fih.core.assets import AssetManager
+from fih.core.config import Config, FPS, INTERNAL_SIZE, MAX_FRAME_SECONDS, TITLE, viewport, fit_window_size
+from fih.core.data import GameData
+from fih.core.save import SaveManager
+from fih.core.state import StateManager
+from fih.ui.widgets import UI
+from fih.core.settings import SoundSettings, DisplaySettings
+from fih.world.harbor import HarborWorld
 
 REPEAT_NAVIGATION_KEYS = frozenset((pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT,
     pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_HOME, pygame.K_END,
@@ -43,9 +43,9 @@ class GameApp:
         self.data = GameData(self.assets)
         set_image_loader(self.assets.image)
         self.ui = UI(self.assets)
-        from .menu_background import MenuBackground
+        from fih.ui.menu_background import MenuBackground
         self.menu_background = MenuBackground(self.assets)
-        from vertical_ui import VerticalPanel
+        from fih.ui.reeling import VerticalPanel
         self.reeling_panel = VerticalPanel(self.assets)
         self.sound_settings = SoundSettings(Path(self.config.save_path).parent / 'sound-settings.json')
         self.audio = AudioManager(self.config.root, enabled=self.config.audio_enabled,
@@ -57,7 +57,7 @@ class GameApp:
         self.progress = None
         self.states = StateManager()
         self.running = True
-        from .screens.main_menu import MainMenuState
+        from fih.screens.main_menu import MainMenuState
         self.states.push(MainMenuState(self))
 
     def set_fullscreen(self, fullscreen, save=True):
@@ -88,6 +88,30 @@ class GameApp:
     def toggle_fullscreen(self):
         self.set_fullscreen(not self.fullscreen)
 
+    def apply_cheat(self, code):
+        from fih.gameplay.cheats import code_region, prepare_code
+        if self.progress is None:
+            raise ValueError('Start an adventure first.')
+        region = code_region(code, self.progress.current_region)
+        world = self.get_world(region)
+        # Commit any earned catch before replacing the active screen.
+        if not self.save_progress():
+            raise ValueError('Could not save. Code was not applied.')
+        progress = prepare_code(self.data, self.progress, code, world.map['spawn'][0])
+        if not self.saves.save(progress):
+            raise ValueError('Could not save. Code was not applied.')
+        self.progress, self.world = progress, world
+        if code.strip().upper() == 'BALIKPASSION':
+            from fih.screens.abyss import VictoryState
+            self.states.reset(VictoryState(self))
+        else:
+            from fih.screens.harbor import HarborState
+            from fih.screens.abyss import AbyssState
+            from fih.screens.boss import BossState
+            shore = AbyssState(self) if region == 'final_boss' else HarborState(self)
+            self.states.reset(shore)
+            self.states.push(BossState(self, shore, self.data.levels[region]['boss_id']))
+
     def get_world(self, region):
         if region not in self.worlds:
             self.worlds[region] = HarborWorld(self.assets, region)
@@ -105,8 +129,8 @@ class GameApp:
             self.progress.current_region, self.progress.player_x = old
             raise ValueError("Travel could not be saved. Please try again.")
         self.world = world
-        from .screens.harbor import HarborState
-        from .screens.abyss import AbyssState
+        from fih.screens.harbor import HarborState
+        from fih.screens.abyss import AbyssState
         self.states.reset(AbyssState(self) if region == "final_boss" else HarborState(self))
 
     def logical_mouse(self, position):
@@ -122,7 +146,7 @@ class GameApp:
         ready = all(state.prepare_save() for state in tuple(self.states.stack))
         if ready and self.saves.save(self.progress):
             return True
-        from .screens.overlays import SaveErrorState
+        from fih.screens.overlays import SaveErrorState
         logging.getLogger(__name__).error(self.saves.error)
         if not any(isinstance(state, SaveErrorState) for state in self.states.stack):
             self.states.push(SaveErrorState(self))
@@ -150,7 +174,7 @@ class GameApp:
                     self._present_target = self._present_window = None
                     self.window = pygame.display.set_mode(self.windowed_size, pygame.RESIZABLE)
             elif event.type == pygame.WINDOWFOCUSLOST:
-                from .screens.overlays import PauseState
+                from fih.screens.overlays import PauseState
                 if getattr(self.states.current, "pausable", False):
                     self.states.push(PauseState(self))
             elif not transitioned:
@@ -158,13 +182,13 @@ class GameApp:
                         (event.key == pygame.K_RETURN and getattr(event, 'mod', 0) & pygame.KMOD_ALT)):
                     self.toggle_fullscreen()
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_F2 and self.progress is not None:
-                    from .screens.cheats import CheatState
+                    from fih.screens.cheats import CheatState
                     if isinstance(self.states.current, CheatState):
                         self.states.pop()
                     else:
                         self.states.push(CheatState(self))
                 elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
-                    from .screens.overlays import ControlsState
+                    from fih.screens.overlays import ControlsState
                     if isinstance(self.states.current, ControlsState):
                         self.states.pop()
                     else:

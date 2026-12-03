@@ -11,10 +11,10 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 
 from fih.app import GameApp
-from fih.config import Config
-from fih.save import Progress
+from fih.core.config import Config
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
-from fih.scenery import light_anchor
+from fih.world.scenery import light_anchor
 
 
 class PlacementFixTests(unittest.TestCase):
@@ -29,7 +29,7 @@ class PlacementFixTests(unittest.TestCase):
     def test_menu_uses_local_hour_and_cached_scenery_without_touching_game_time(self):
         before=self.app.progress.to_dict()
         background=self.app.menu_background
-        with patch('fih.menu_background.datetime') as clock,patch('pygame.image.load',side_effect=AssertionError('Frame load')):
+        with patch('fih.ui.menu_background.datetime') as clock,patch('pygame.image.load',side_effect=AssertionError('Frame load')):
             for hour,phase in ((0,'night'),(5,'night'),(6,'morning'),(11,'morning'),(12,'afternoon'),(16,'afternoon'),(17,'sunset'),(18,'sunset'),(19,'night'),(23,'night')):
                 clock.now.return_value.hour=hour
                 surface=pygame.Surface((480,270));background.draw(surface)
@@ -46,7 +46,7 @@ class PlacementFixTests(unittest.TestCase):
             def __init__(self):super().__init__((480,270))
             def blit(self,image,dest,*args,**kwargs):
                 calls.append((image,dest));return super().blit(image,dest,*args,**kwargs)
-        from fih.time import WorldClock
+        from fih.world.clock import WorldClock
         from unittest.mock import PropertyMock
         with patch.object(WorldClock,'weather',new_callable=PropertyMock,return_value='clear'):
             self.app.progress.time_minutes=1260

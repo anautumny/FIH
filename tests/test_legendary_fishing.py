@@ -11,18 +11,18 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
-from fishing_rules import boss_bite_chance
+from fih.fishing.rules import boss_bite_chance
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
-from fih.fishing import FishingSession
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
+from fih.fishing.session import FishingSession
 from fih.screens.harbor import HarborState
 from fih.screens.abyss import AbyssState
 from fih.screens.fishing import FishingState
 from fih.screens.boss import BossState
-from tools.legendary_fixture import prepared_progress
-from tools.fishing_pilot import shake_input, shake_session_input
+from tests.helpers.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_input, shake_session_input
 
 
 class LegendaryRulesTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class LegendaryRulesTests(unittest.TestCase):
                 self.assertEqual(event, 'bite')
                 catches += session.species['kind'] in ('regional_boss','final_boss')
             rate = catches / 2000
-            from fih.time import WorldClock
+            from fih.world.clock import WorldClock
             clock = WorldClock(p)
             expected = boss_bite_chance(self.data.fish['ancient_catfish'], self.data.rods[p.equipped_rod],
                 self.data.baits['worm'] if equipped else None, time=clock.period, season=clock.season, weather=clock.weather)

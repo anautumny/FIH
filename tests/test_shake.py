@@ -11,16 +11,16 @@ os.environ['SDL_AUDIODRIVER'] = 'dummy'
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame
 
-from fishing_rules import shake_hits_required
+from fih.fishing.rules import shake_hits_required
 from fih.app import GameApp
-from fih.assets import AssetManager
-from fih.config import Config
-from fih.data import GameData
-from fih.fishing import FishingSession
-from fih.save import Progress
-from fih.shake import ShakeSequence
+from fih.core.assets import AssetManager
+from fih.core.config import Config
+from fih.core.data import GameData
+from fih.fishing.session import FishingSession
+from fih.core.save import Progress
+from fih.fishing.shake import ShakeSequence
 from fih.screens.harbor import HarborState
-from tools.fishing_pilot import shake_input, shake_session_input
+from tests.helpers.fishing_pilot import shake_input, shake_session_input
 
 
 class ShakeRulesTests(unittest.TestCase):

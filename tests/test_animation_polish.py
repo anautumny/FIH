@@ -9,16 +9,16 @@ from unittest.mock import patch
 os.environ['SDL_VIDEODRIVER']='dummy';os.environ['SDL_AUDIODRIVER']='dummy';os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 from fih.app import GameApp
-from fih.config import Config
-from fih.fishing import FishingSession
-from fih.motion import cast_flight,line_points
-from fih.save import Progress
+from fih.core.config import Config
+from fih.fishing.session import FishingSession
+from fih.world.motion import cast_flight,line_points
+from fih.core.save import Progress
 from fih.screens.harbor import HarborState
 from fih.screens.fishing import FishingState
 from fih.screens.boss import BossState
 from fih.screens.overlays import PauseState
-from tools.fishing_pilot import shake_input
-from tools.legendary_fixture import prepared_progress
+from tests.helpers.fishing_pilot import shake_input
+from tests.helpers.legendary_fixture import prepared_progress
 
 
 class AnimationPolishTests(unittest.TestCase):

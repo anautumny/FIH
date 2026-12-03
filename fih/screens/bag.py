@@ -1,7 +1,7 @@
 """Owned rods and bait, separate from the expanded fish inventory."""
 import pygame
-from .economy import EconomyState
-from ..ui import button
+from fih.screens.economy import EconomyState
+from fih.ui.widgets import button
 
 
 class BagState(EconomyState):
@@ -40,7 +40,7 @@ class BagState(EconomyState):
         self.refresh_description()
 
     def refresh_description(self):
-        from ..ui import ScrollText
+        from fih.ui.widgets import ScrollText
         if self.rows:
             row = self.rows[self.selected]
             label = row['description']

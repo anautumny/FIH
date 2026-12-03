@@ -2,12 +2,12 @@
 import pygame
 import math
 
-from ..fishing import FishingSession
-from ..state import State
-from ..ui import Menu, MenuItem, panel
-from .overlays import PauseState, RegionUnlockedState
-from ..motion import ease, line_points, cast_flight
-from ..rarity import rarity_color
+from fih.fishing.session import FishingSession
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, panel
+from fih.screens.overlays import PauseState, RegionUnlockedState
+from fih.world.motion import ease, line_points, cast_flight
+from fih.ui.rarity import rarity_color
 
 
 class FishingState(State):
@@ -135,7 +135,7 @@ class FishingState(State):
             elif event.key == pygame.K_SPACE and self.session.hook():
                 self.app.audio.play_sfx("reel")
                 if self.session.state == "boss_hooked":
-                    from .boss import BossState
+                    from fih.screens.boss import BossState
                     self.app.states.replace(BossState(self.app, self.harbor, self.session.species['id'],
                         catch_probability=self.session.catch_probability))
                 else:

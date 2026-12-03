@@ -1,7 +1,7 @@
 """Review a fixed Sell All quote; only an explicit confirmation sells catches."""
 import pygame
-from ..state import State
-from ..ui import Menu, MenuItem, panel
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, panel
 
 
 class SellAllConfirmState(State):

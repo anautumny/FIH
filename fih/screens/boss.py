@@ -1,13 +1,13 @@
 """Legendary encounters with original artwork and the shared battle rules."""
 import pygame
 
-from boss_rules import Encounter, WIDTH, HEIGHT
-from ..progression import Progression
-from ..state import State
-from ..ui import Menu, MenuItem, panel
-from ui_components import progress
-from .overlays import PauseState, RegionUnlockedState
-from ..rarity import rarity_color
+from fih.bosses.encounter import Encounter, WIDTH, HEIGHT
+from fih.gameplay.progression import Progression
+from fih.core.state import State
+from fih.ui.widgets import Menu, MenuItem, panel
+from fih.ui.components import progress
+from fih.screens.overlays import PauseState, RegionUnlockedState
+from fih.ui.rarity import rarity_color
 
 
 class BossState(State):
@@ -22,7 +22,7 @@ class BossState(State):
         self.progression = Progression(app.data, app.progress, app.saves.save)
         self.panel = app.reeling_panel
         self.fish = app.assets.image(app.data.fish[boss_id]["sprite"])
-        manifest = app.assets.json("boss_manifest.json")
+        manifest = app.assets.json('data/manifests/boss_manifest.json')
         self.hook = app.assets.image(manifest["shared"]["hook"])
         self.arena = app.assets.image(manifest["shared"]["arena"])
         self.animations = [{state: tuple(app.assets.image(path) for path in frames)
@@ -80,7 +80,7 @@ class BossState(State):
                 self.award()
                 if not self.rewarded: return
             if self.boss_id == "abyssal_serpent":
-                from .abyss import VictoryState
+                from fih.screens.abyss import VictoryState
                 self.app.states.reset(VictoryState(self.app))
                 return
             self.app.states.pop()
