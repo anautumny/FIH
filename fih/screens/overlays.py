@@ -93,8 +93,9 @@ class PauseState(State):
             MenuItem("Save & Main Menu", self.to_menu),
             MenuItem("Save & Quit", self.app.request_quit),
             MenuItem("Sound", self.sound),
+            MenuItem("Display", self.display),
             MenuItem('Islands', self.islands, self.can_travel),
-        ], 151, 71, 178, 22, 4)
+        ], 151, 71, 178, 19, 4)
 
     def islands(self):
         from .sea_chart import SeaChartState
@@ -109,6 +110,9 @@ class PauseState(State):
 
     def sound(self):
         self.app.states.push(SoundState(self.app))
+
+    def display(self):
+        self.app.states.push(DisplayState(self.app))
 
     def controls(self):
         self.app.states.push(ControlsState(self.app))
@@ -163,6 +167,7 @@ class ControlsState(MessageState):
              ("3 / B", "Fish index and hints"), ("` (backtick)", "Inventory: F star, Enter hold"),
              ("M / T", "Sea Chart / skip day-night"),
              ("N / H", "Next phase / status details"),
+             ("F11 / Alt+Enter", "Toggle fullscreen"),
              ("Esc / F1", "Pause / quick help")],
             [("F", "Cast / pull before a bite"), ("Q / W / E / R", "Time tap as shake rings meet"),
              ("Space on bite", "Hook the fish"),
@@ -179,13 +184,28 @@ class ControlsState(MessageState):
         ]
         rows = pages[self.page]
         for index, (keys, action) in enumerate(rows):
-            ui.label(surface, keys, (61, 58 + index * 16), ui.small, width=136)
-            ui.label(surface, action, (204, 58 + index * 16), ui.small, width=213)
+            ui.label(surface, keys, (61, 58 + index * 15), ui.small, width=136)
+            ui.label(surface, action, (204, 58 + index * 15), ui.small, width=213)
         ui.label(surface, "Tab or Left/Right: change page", (240, 211),
                  ui.small, center=True, width=356)
         button(surface, self.prev_rect, "< Prev", font=ui.body)
         button(surface, self.next_rect, "Next >", font=ui.body)
         self.menu.draw(surface)
+
+
+class DisplayState(MessageState):
+    def __init__(self, app):
+        super().__init__(app, 'Display', '')
+        self.content = ScrollText('F11 or Alt+Enter switches modes.\nYour choice is saved automatically.\n'
+                                  'Windowed mode fits your screen.', (64, 76, 352, 44), app.ui.small)
+        self.menu = Menu(app, [MenuItem('', app.toggle_fullscreen),
+                               MenuItem('Back', app.states.pop)], 132, 126, 216, 26, 12)
+
+    def draw(self, surface):
+        self.menu.items[0].label = 'Fullscreen: ' + ('On' if self.app.fullscreen else 'Off')
+        super().draw(surface)
+        self.app.ui.label(surface, self.app.display_settings.error, (240, 207),
+                          self.app.ui.small, center=True, width=352)
 
 
 class SoundState(MessageState):
@@ -285,7 +305,8 @@ class CreditsState(MessageState):
             "The existing FIH asset library and credits are preserved.\n\n"
             "Pixel font: Spleen by Frederic Cambus, BSD 2-Clause.\n\n"
             "Small HUD font: X.Org Misc Fixed 4x6, public domain.\n\n"
-            "Built with Python and Pygame. Full asset attribution: CREDITS_MASTER.txt and the individual credit files.",
+            "Built with Python and Pygame. Full credits: README.md. "
+            "Font license: assets/fonts/spleen/LICENSE.",
             (72, 68, 336, 131), app.ui.small)
 
     def draw(self, surface):

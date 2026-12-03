@@ -1,1 +1,0 @@
-FIH Pack 08: original AI-assisted procedural pixel artwork derived from FIH Pack 05; animation and reference code generated for the project. No third-party art files included. Confirm instructor permission for AI-assisted assets. Pygame is a separately installed dependency.

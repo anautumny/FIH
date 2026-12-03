@@ -13,7 +13,7 @@ if (-not (Test-Path -LiteralPath $fihPython)) {
 if (-not (Test-Path -LiteralPath $fihPython)) {
     $fihCommand = Get-Command python -ErrorAction SilentlyContinue
     if (-not $fihCommand) {
-        throw 'Install Python 3.12 and Pygame (see README_GAME.md).'
+        throw 'Install Python 3.12 and Pygame (see README.md).'
     }
     $fihPython = $fihCommand.Source
 }

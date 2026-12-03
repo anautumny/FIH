@@ -15,7 +15,7 @@ from fih.app import GameApp
 from fih.config import Config,ROOT
 from fih.save import Progress
 from fih.screens.harbor import HarborState
-from tools.build_environment_depth import natural,footprint,INVARIANTS
+from tests.environment_helpers import natural,footprint,INVARIANTS
 
 
 class EnvironmentDepthTests(unittest.TestCase):
@@ -31,7 +31,7 @@ class EnvironmentDepthTests(unittest.TestCase):
     def test_all_regions_preserve_walkway_npcs_spawn_and_exact_fishing_zones(self):
         for region in self.app.data.levels:
             world=self.app.get_world(region)
-            original=self.app.assets.json('artwork/source/maps_before_depth/'+Path(self.app.data.levels[region]['map']).name)
+            original=self.app.assets.json('tests/fixtures/maps/'+Path(self.app.data.levels[region]['map']).name)
             for key in INVARIANTS:self.assertEqual(world.map.get(key),original.get(key),(region,key))
             if region!='final_boss':
                 for x in range(*world.map['walk_bounds']):

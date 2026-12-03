@@ -13,7 +13,7 @@ def main():
     if importlib.util.find_spec('PyInstaller') is None:
         raise SystemExit('Install build tools first: python -m pip install -r requirements-build.txt')
     for name in ('assets/app/fih.ico','assets/app/fih-icon.png'):
-        if not (ROOT/name).is_file():raise SystemExit('Run python tools/prepare_app_icon.py first.')
+        if not (ROOT/name).is_file():raise SystemExit(f'Missing required game asset: {name}. Restore it from Git.')
     build=ROOT/'build';dist=ROOT/'dist'
     result=subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm',
         '--distpath',str(dist),'--workpath',str(build),str(ROOT/'FIH.spec')],cwd=ROOT)

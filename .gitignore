@@ -54,7 +54,3 @@ Desktop.ini
 *.swp
 *.swo
 *~
-
-# Intentionally included: assets/, data/, artwork/, previews/, docs/, tests/,
-# tools/, all source scripts, manifests, requirements, launchers and credits.
-# Do not ignore PNG/WAV/OGG/font/JSON files globally: the game needs them.

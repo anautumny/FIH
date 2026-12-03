@@ -1,5 +1,0 @@
-FIH game text: Spleen 2.2.0 by Frederic Cambus.
-Copyright (c) 2018-2026, Frederic Cambus.
-Distributed under the BSD 2-Clause license.
-Source: https://github.com/fcambus/spleen/tree/2.2.0
-Unmodified font sources and the full license are included in assets/fonts/spleen/.

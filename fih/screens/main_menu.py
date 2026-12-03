@@ -32,11 +32,12 @@ class MainMenuState(State):
             MenuItem('Islands', self.islands),
             MenuItem("Controls", self.controls),
             MenuItem("Sound", self.sound),
+            MenuItem("Display", self.display),
             MenuItem("Credits", self.credits),
             MenuItem("Quit", self.app.request_quit),
         ])
         self.menu = TitleMenu(self.app, items, 142, 94 if self.saved is not None else 106,
-                              width=196, row_height=20, gap=4)
+                              width=196, row_height=18, gap=3)
 
     def islands(self):
         from .sea_chart import SeaChartState
@@ -64,6 +65,10 @@ class MainMenuState(State):
     def sound(self):
         from .overlays import SoundState
         self.app.states.push(SoundState(self.app))
+
+    def display(self):
+        from .overlays import DisplayState
+        self.app.states.push(DisplayState(self.app))
 
     def new_game(self):
         from .character import CharacterSelectState

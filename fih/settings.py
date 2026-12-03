@@ -1,4 +1,4 @@
-"""Small atomic audio preferences, separate from adventures and their schema."""
+"""Atomic player preferences, separate from adventures and their schema."""
 import json
 import math
 import os
@@ -6,6 +6,47 @@ from pathlib import Path
 import tempfile
 
 from audio_manager import AudioManager
+
+
+class DisplaySettings:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.fullscreen = False
+        self.error = ''
+        try:
+            document = json.loads(self.path.read_text(encoding='utf-8'))
+            if not isinstance(document, dict) or type(document.get('fullscreen')) is not bool:
+                raise ValueError('Invalid display settings')
+            self.fullscreen = document['fullscreen']
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, TypeError, RecursionError):
+            self.error = 'Could not load display settings; using windowed mode.'
+
+    def save(self, fullscreen):
+        temporary = None
+        self.fullscreen = fullscreen
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=self.path.parent,
+                                             prefix='display-', suffix='.tmp', delete=False) as stream:
+                temporary = Path(stream.name)
+                json.dump({'fullscreen': fullscreen}, stream)
+                stream.write('\n')
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, self.path)
+            self.error = ''
+            return True
+        except OSError:
+            self.error = 'Could not save display preference.'
+            return False
+        finally:
+            if temporary is not None:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
 
 class SoundSettings:

@@ -10,7 +10,7 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT']='1'
 import pygame
 from fih.app import GameApp
 from fih.config import Config
-from tools.build_environment_depth import footprint
+from tests.environment_helpers import footprint
 
 
 class SceneryCleanupTests(unittest.TestCase):

@@ -1,50 +1,85 @@
 # FIH — Fish, Index, Hunt
 
-A pixel-art fishing adventure by **RAFFISHING**, with five islands, legendary
-bosses, secret catches, a fish collection and vertical reeling.
+A pixel-art fishing adventure by **RAFFISHING**. Explore five islands, collect
+fish, upgrade your rods and bait, and face legendary catches on your way to
+the Abyss. Time your shake prompts and control the vertical reeling bar to land
+your catch. Sell fish to fund better equipment, star your favorites, and fill
+your fish index to unlock new shores.
 
 **[Download FIH.exe for Windows 64-bit](https://github.com/anautumny/FIH/releases/latest/download/FIH.exe)**
 
-Download the executable and double-click it to play. Python is included;
-no separate installation is required. [View releases and checksums](https://github.com/anautumny/FIH/releases).
+Download and double-click `FIH.exe` to play; Python is bundled.
+[Releases and checksums](https://github.com/anautumny/FIH/releases).
 
-![FIH fish mascot](assets/app/fih-icon.png)
+![FIH mascot](assets/app/fih-icon.png)
 
-**Integrated application:** see [README_GAME.md](README_GAME.md) to run the
-completed eight-phase game with `main.py` or `launch.cmd`. The historical pack
-documentation below is preserved.
+## Display and controls
 
-For repository contents, ignore rules and manual GitHub setup, see
-[Preparing FIH for GitHub](docs/GITHUB_SETUP.md).
+The game opens in a resizable window that fits your screen. Open **Display**
+from the title or pause menu to turn fullscreen on or off. **F11** or
+**Alt+Enter** also switches modes. Your fullscreen preference is saved.
+The whole game stays visible when resizing; black borders preserve its shape.
 
-Developers: double-click `build-exe.cmd` to create `dist/FIH.exe` locally.
-See [Windows build and icon instructions](docs/WINDOWS_BUILD.md).
+| Keys | Action |
+| --- | --- |
+| A / D or Left / Right | Walk |
+| E | Talk to merchants and guides |
+| 1 | Hold or stow your rod |
+| F | Cast or pull back your line |
+| Q / W / E / R | Time the shake prompts |
+| Space | Hook a bite; hold/release to control reeling |
+| 2 / I | Equipment bag |
+| 3 / B | Fish index |
+| Backtick | Fish inventory |
+| M | Sea chart |
+| Esc / F1 | Pause / full controls |
 
-## Original environment pack notes
+The Windows download keeps progress and preferences in `%LOCALAPPDATA%\FIH\saves`.
+Replacing the executable preserves your adventure. The source version uses
+the local `saves/` folder.
 
-A starter art pack for Fish, Index, Hunt, using a low-detail cinnamon coastal palette and a side-view perspective. All source sprites are native-resolution RGBA PNG files. Terrain and water fill tiles are intentionally opaque; scenery sprites have transparent backgrounds. Use nearest-neighbor scaling (`pygame.transform.scale`, not `smoothscale`).
+## Run from source
 
-## Run the preview
+Use Python 3.12 with Pygame:
 
-```sh
-python -m pip install pygame
-python preview.py
+```powershell
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-A/D or arrow keys scroll the sample landscape. Press 1–4 to switch morning, afternoon, sunset and night; Esc exits. The water loops at 3 frames per second. The scene is an environment test, not a playable level. Python and Pygame are the only preview dependencies.
+On Windows, `launch.cmd` also starts the game. Optional launch arguments include
+`--scale 1` through `--scale 4` and `--no-audio`; the window still fits the screen.
 
-## Contents
+## Build and check
 
-- `assets/environments/shared/tiles/`: 16x16 repeating terrain, grass and sand surface tiles, slope decorations.
-- `water/`: 16x16 surface, shallow, deep and transparent ripple animation frames (00–02).
-- `docks/`: 16x16 modular platform planks, end pieces, supports and ladder.
-- `decorations/vegetation/`: trees (48x64), palm, bush, flowers and tufts.
-- `decorations/props/`: rock, crate, barrel, fence, lamp and shell.
-- `sky/`: four 480x270 background PNGs.
-- `demo_map.json`: example pixel positions and render order; props are bottom-anchored. No collision data; the game must define walkable ground, platforms and fishing positions separately.
-- `asset_manifest.json`: every asset's exact dimensions and format.
-- `previews/`: static sample images and a labeled catalog; for reference, not gameplay sprites. The night/sunset static samples show the sky change; the live preview also applies a tint to foreground art.
+```powershell
+python -m pip install -r requirements-build.txt
+python -m unittest discover -s tests
+python -m unittest test_vertical_reeling
+python tools/audit_project.py --decode
+python tools/build_exe.py
+```
 
-Copy `assets/` into the FIH project root. The island-specific buildings, character animations, fish, rods, boss assets, UI and audio belong to subsequent packs. These images are original programmatically drawn starter assets, not extracted from a commercial game. Confirm with your professor that AI-assisted programmatic art is permitted before submitting.
+Build on Windows, or use `build-exe.cmd`, to create `dist/FIH.exe`.
+The build includes game assets, data and this README. Local saves, test output,
+Python installations and build folders are ignored by Git and excluded from
+the download. Tests and their original-data fixtures support future fixes.
 
-The preview script has been syntax-checked; Pygame was unavailable in the asset creation environment, so it has not been executed here.
+## Credits
+
+**RAFFISHING** — Matt Daniel Delotavo, Gerald Orillo, Raffy Ramos,
+and Karl John Troy Cuello.
+
+Created as a college fishing adventure project with ChatGPT assistance for
+code, original procedural pixel art, synthesized music and sound effects.
+OpenAI image generation also assisted with the mascot, expanded fish and bait
+sprites, novelty catches, inventory icons and rod-shop detail. Production
+art uses the game's native pixel sizes and palette. No third-party game
+sprites, recordings or sample libraries were intentionally incorporated.
+
+- **Pygame** provides rendering, input and audio.
+- **Spleen 2.2.0**, by Frederic Cambus, copyright 2018–2026, supplies the main
+  bitmap fonts under BSD 2-Clause. Its full license and source fonts are in
+  [assets/fonts/spleen](assets/fonts/spleen/LICENSE).
+- **X.Org Misc Fixed 4×6** supplies compact labels. Its original copyright
+  notices are preserved in [assets/fonts/misc-fixed](assets/fonts/misc-fixed/COPYING).

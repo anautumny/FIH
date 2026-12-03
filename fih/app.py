@@ -9,12 +9,12 @@ import pygame
 from audio_manager import AudioManager
 from ui_components import set_image_loader
 from .assets import AssetManager
-from .config import Config, FPS, INTERNAL_SIZE, MAX_FRAME_SECONDS, TITLE, viewport
+from .config import Config, FPS, INTERNAL_SIZE, MAX_FRAME_SECONDS, TITLE, viewport, fit_window_size
 from .data import GameData
 from .save import SaveManager
 from .state import StateManager
 from .ui import UI
-from .settings import SoundSettings
+from .settings import SoundSettings, DisplaySettings
 from .world import HarborWorld
 
 REPEAT_NAVIGATION_KEYS = frozenset((pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT,
@@ -27,9 +27,14 @@ class GameApp:
         self.config = config or Config()
         pygame.display.init()
         pygame.font.init()
-        self.window = pygame.display.set_mode(self.config.window_size, pygame.RESIZABLE)
         self._present_target = self._present_window = None
         self._present_window_size = None
+        self.display_settings = DisplaySettings(Path(self.config.save_path).parent / 'display-settings.json')
+        self.fullscreen = False
+        self.windowed_size = fit_window_size(self.config.window_size, pygame.display.get_desktop_sizes()[0])
+        self.window = pygame.display.set_mode(self.windowed_size, pygame.RESIZABLE)
+        if self.display_settings.fullscreen:
+            self.set_fullscreen(True, save=False)
         pygame.display.set_caption(TITLE)
         self.canvas = pygame.Surface(INTERNAL_SIZE).convert()
         self.clock = pygame.time.Clock()
@@ -54,6 +59,34 @@ class GameApp:
         self.running = True
         from .screens.main_menu import MainMenuState
         self.states.push(MainMenuState(self))
+
+    def set_fullscreen(self, fullscreen, save=True):
+        if fullscreen == self.fullscreen:
+            return
+        if not self.fullscreen:
+            self.windowed_size = self.window.get_size()
+        # SDL replaces the display storage; release any subsurface first.
+        self._present_target = self._present_window = None
+        size = ((0, 0) if fullscreen else
+                fit_window_size(self.windowed_size, pygame.display.get_desktop_sizes()[0]))
+        try:
+            self.window = pygame.display.set_mode(size, pygame.FULLSCREEN if fullscreen else pygame.RESIZABLE)
+            if not fullscreen and self.window.get_size() != size:
+                # Some SDL backends keep the fullscreen dimensions on exit.
+                from pygame._sdl2.video import Window
+                Window.from_display_module().size = size
+                self.window = pygame.display.get_surface()
+        except pygame.error:
+            self.window = pygame.display.set_mode((0, 0) if self.fullscreen else self.windowed_size,
+                                                 pygame.FULLSCREEN if self.fullscreen else pygame.RESIZABLE)
+            self.display_settings.error = 'Display mode unavailable. Try again.'
+            return
+        self.fullscreen = fullscreen
+        if save:
+            self.display_settings.save(fullscreen)
+
+    def toggle_fullscreen(self):
+        self.set_fullscreen(not self.fullscreen)
 
     def get_world(self, region):
         if region not in self.worlds:
@@ -112,16 +145,25 @@ class GameApp:
             if event.type == pygame.QUIT:
                 self.request_quit()
             elif event.type == pygame.VIDEORESIZE:
-                size = (max(INTERNAL_SIZE[0], event.w), max(INTERNAL_SIZE[1], event.h))
-                # Release the old window view before SDL replaces its storage.
-                self._present_target = self._present_window = None
-                self.window = pygame.display.set_mode(size, pygame.RESIZABLE)
+                if not self.fullscreen:
+                    self.windowed_size = (max(1, event.w), max(1, event.h))
+                    self._present_target = self._present_window = None
+                    self.window = pygame.display.set_mode(self.windowed_size, pygame.RESIZABLE)
             elif event.type == pygame.WINDOWFOCUSLOST:
                 from .screens.overlays import PauseState
                 if getattr(self.states.current, "pausable", False):
                     self.states.push(PauseState(self))
             elif not transitioned:
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+                if event.type == pygame.KEYDOWN and (event.key == pygame.K_F11 or
+                        (event.key == pygame.K_RETURN and getattr(event, 'mod', 0) & pygame.KMOD_ALT)):
+                    self.toggle_fullscreen()
+                elif event.type == pygame.KEYDOWN and event.key == pygame.K_F2 and self.progress is not None:
+                    from .screens.cheats import CheatState
+                    if isinstance(self.states.current, CheatState):
+                        self.states.pop()
+                    else:
+                        self.states.push(CheatState(self))
+                elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
                     from .screens.overlays import ControlsState
                     if isinstance(self.states.current, ControlsState):
                         self.states.pop()
@@ -148,8 +190,7 @@ class GameApp:
             self._present_direct = bounds.contains(view)
             self._present_target = (self.window.subsurface(view) if self._present_direct
                                     else pygame.Surface(view.size).convert())
-            # Standard game windows scale straight into their viewport. Keep a
-            # reusable buffer only for an explicitly undersized initial window.
+            # Cache the scale destination until the window or mode changes.
             self._present_borders = tuple(rect for rect in (
                 pygame.Rect(0, 0, bounds.width, max(0, view.top)),
                 pygame.Rect(0, view.bottom, bounds.width, max(0, bounds.bottom-view.bottom)),

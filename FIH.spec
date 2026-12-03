@@ -3,9 +3,9 @@ from pathlib import Path
 
 root=Path(SPECPATH)
 datas=[(str(root/'assets'),'assets'),(str(root/'data'),'data')]
-datas.extend((str(path),'.') for path in sorted(root.glob('*.json')))
-datas.extend((str(path),'.') for path in sorted(root.glob('CREDITS*.txt')))
-datas.append((str(root/'README_GAME.md'),'.'))
+datas.extend((str(root/name),'.') for name in (
+    'audio_manifest.json','boss_manifest.json','character_manifest.json','fishing_manifest.json'))
+datas.append((str(root/'README.md'),'.'))
 
 a=Analysis([str(root/'main.py')],pathex=[str(root)],binaries=[],datas=datas,
     hiddenimports=[],hookspath=[],hooksconfig={},runtime_hooks=[],excludes=[],

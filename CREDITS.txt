@@ -1,9 +1,0 @@
-FIH: Fish, Index, Hunt — Shared environment pack
-
-All PNGs under assets/environments/shared/: original AI-assisted programmatic pixel artwork created for this project with Pillow by ChatGPT. No third-party game sprites or textures incorporated.
-Preview images: composites of the same original sprites.
-Game text: Spleen 2.2.0 by Frederic Cambus, BSD 2-Clause. Font sources and full
-license: assets/fonts/spleen/. See CREDITS_fonts.txt and CREDITS_MASTER.txt.
-preview.py: generated Python/Pygame example code.
-
-Academic submission: confirm whether AI-assisted assets are allowed by the course instructor. Do not misrepresent these as manually drawn student work. Add credits and license details for any additional third-party assets used in the final game.

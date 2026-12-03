@@ -147,7 +147,7 @@ class FishExpansionTests(unittest.TestCase):
             self.assertIn(name,text)
 
     def test_all_new_sprites_are_native_transparent_distinct_and_use_original_palette(self):
-        originals=self.app.assets.json('artwork/source/fish_expansion/fish_before_expansion.json')
+        originals=self.app.assets.json('tests/fixtures/fish_original.json')
         palette=set()
         for f in originals:
             image=self.app.assets.image(f['sprite'])

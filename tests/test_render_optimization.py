@@ -22,15 +22,9 @@ class RenderOptimizationTests(unittest.TestCase):
     def tearDown(self):
         self.app.close();self.directory.cleanup()
 
-    def test_presentation_matches_original_scaling_after_resize_and_cropping(self):
+    def test_presentation_matches_fitted_scaling_after_resize(self):
         for size in ((480,270),(1000,600),(1920,1080),(481,271),(320,180),(620,200),(400,400),(1440,810)):
-            if size[0]<480 or size[1]<270:
-                # The API accepts an undersized initial window; normal resize
-                # events enforce the existing minimum instead.
-                self.app._present_target=None
-                self.app.window=pygame.display.set_mode(size,pygame.RESIZABLE)
-            else:
-                self.app.handle_events([pygame.event.Event(pygame.VIDEORESIZE,w=size[0],h=size[1])])
+            self.app.handle_events([pygame.event.Event(pygame.VIDEORESIZE,w=size[0],h=size[1])])
             self.app.window.fill((255,0,255))
             self.app.render()
             x,y,width,height=viewport(size)

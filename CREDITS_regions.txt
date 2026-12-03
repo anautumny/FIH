@@ -1,1 +1,0 @@
-FIH Pack 10 — original AI-assisted procedural pixel art and map layouts created for the project. Reuses FIH Packs 01, 02 and 04 sprites; retain their credit files. Region names supplied by user. No external art downloaded. Confirm instructor acceptance of AI-assisted assets before submission.
