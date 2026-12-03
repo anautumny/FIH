@@ -81,9 +81,10 @@ class RodOrderTests(unittest.TestCase):
         self.assertEqual(p,before)
         self.assertIn('Copper Rod',service.rod_purchase_issue('harbor_master_rod'))
         service.save=lambda _:True
-        p.gold=499
+        cost=self.app.data.rods['copper_rod']['price_gold']
+        p.gold=cost-1
         before=copy.deepcopy(p)
-        with self.assertRaisesRegex(ValueError,'Need 500 G'):service.buy_rod('copper_rod')
+        with self.assertRaisesRegex(ValueError,f'Need {cost:,} G'):service.buy_rod('copper_rod')
         self.assertEqual(p,before)
 
     def test_shop_blocks_keyboard_and_mouse_then_unlocks_next_tier_after_saved_purchase(self):

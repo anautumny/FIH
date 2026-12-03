@@ -6,6 +6,11 @@ class GameData:
         self.baits = {b["id"]: b for b in assets.json('data/catalogs/baits.json')}
         self.bosses = {b["id"]: b for b in assets.json('data/catalogs/bosses.json')}
         self.levels = {r["id"]: r for r in assets.json('data/catalogs/levels.json')}
+        for bait in self.baits.values():
+            for key, limit in (('resilience_bonus_pct', 30), ('control_bonus_pct', 15)):
+                bonus = bait.get(key, 0)
+                if type(bonus) is not int or not 0 <= bonus <= limit:
+                    raise ValueError(f"Invalid bait handling bonus: {bait['id']}")
         from fih.world.clock import SEASONS
         from fih.world.weather import WEATHER_TYPES
         for fish in self.fish.values():

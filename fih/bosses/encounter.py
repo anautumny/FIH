@@ -6,6 +6,7 @@ import random
 from fih.fishing.reeling import Reeling
 
 WIDTH, HEIGHT = 436, 108
+ATTACK_BEATS = 6
 
 
 @dataclass(frozen=True)
@@ -16,8 +17,8 @@ class AttackPlan:
     electric_rules: tuple
     charge_lanes: tuple
     patterns: tuple
-    beat_lengths: tuple = (1.6, 1.6, 1.6, 1.6)
-    pulse_speeds: tuple = (100, 100, 100, 100)
+    beat_lengths: tuple = (1.6,) * ATTACK_BEATS
+    pulse_speeds: tuple = (100,) * ATTACK_BEATS
     rain_speed: float = 100
     aim_offsets: tuple = ()
 
@@ -78,7 +79,7 @@ class Encounter:
             return self._plan
         previous = self._plan
         safe = [nearest_cell(self.x, self.y)]
-        for _ in range(3):
+        for _ in range(ATTACK_BEATS-1):
             cell = safe[-1]
             neighbors = [candidate for candidate in range(12)
                          if abs(candidate % 4 - cell % 4) + abs(candidate // 4 - cell // 4) == 1]
@@ -96,43 +97,48 @@ class Encounter:
             else:
                 from itertools import permutations
                 choices = list(permutations(('electric', 'charge', 'grid')))
-                if previous and len(previous.patterns) == 3:
-                    choices = [p for p in choices if p != previous.patterns and p[0] != previous.patterns[-1]]
-                patterns = self.rng.choice(choices)
+                if previous and len(previous.patterns) >= 3:
+                    choices = [p for p in choices if p != previous.patterns[:3] and p[0] != previous.patterns[-1]]
+                first = self.rng.choice(choices)
+                second = self.rng.choice([order for order in permutations(('electric', 'charge', 'grid'))
+                                          if order[0] != first[-1] and order != first])
+                patterns = first + second
         else:
             patterns = ({'ancient_catfish':'rain','coral_guardian':'grid','moonlight_jellyfish':'pulse','thunder_eel':'electric','phantom_shark':'charge'}[i],)
         centers = []
-        for _ in range(4):
+        for _ in range(ATTACK_BEATS):
             choices = [(x, y) for x in (109, 218, 327) for y in (36, 54, 72)
                        if not centers or (x, y) != centers[-1]]
             centers.append(self.rng.choice(choices))
         lanes = [min(2, int(self.y / 36))]
-        for _ in range(3):
+        for _ in range(ATTACK_BEATS-1):
             lanes.append(self.rng.choice([lane for lane in range(3) if lane != lanes[-1]]))
         # Telegraphs vary in length but always leave enough time to reach an
         # adjacent safe cell. Later rounds increase pressure within that floor.
         pressure = min(.16, .02 * max(0, self.boss.get('reeling_difficulty', 5) - 5)
                        + .02 * self.round + (.04 if self.phase == 2 else 0))
-        beats = tuple(max(1.24, self.rng.uniform(1.4, 1.85) - pressure) for _ in range(4))
+        beats = tuple(max(1.24, self.rng.uniform(1.4, 1.85) - pressure) for _ in range(ATTACK_BEATS))
         drops = []
         aim_offsets = []
         start = 0.0
         difficulty = self.boss.get('reeling_difficulty', 5)
-        count = 18 + min(4, max(0, difficulty - 5) * 2)
-        aimed_every = 4 if difficulty <= 6 else 3
+        count = 30 + min(6, max(0, difficulty - 5) * 2)
+        aimed_every = 6 if difficulty <= 6 else 5
         for index in range(count):
             offset = self.rng.uniform(-16, 16)
             x = (max(8, min(WIDTH-8, self.x + offset))
                  if index % aimed_every == 0 else self.rng.randint(8, WIDTH-8))
             if index % aimed_every == 0:
                 aim_offsets.append((index, offset))
+            start = index * (sum(beats)-.65) / (count-1)
+            if index:
+                start += self.rng.uniform(-.03, .03)
             drops.append((start, round(x)))
-            start += self.rng.uniform(.13, .23)
         self._plan = AttackPlan(
             tuple(drops),
-            tuple(safe), tuple(centers), varied_choices(self.rng, ('stop', 'move'), 4),
+            tuple(safe), tuple(centers), varied_choices(self.rng, ('stop', 'move'), ATTACK_BEATS),
             tuple(lanes), patterns, beats,
-            tuple(self.rng.uniform(90, 135) for _ in range(4)), self.rng.uniform(110, 140), tuple(aim_offsets))
+            tuple(self.rng.uniform(90, 135) for _ in range(ATTACK_BEATS)), self.rng.uniform(110, 140), tuple(aim_offsets))
         self._plan_key = key
         return self._plan
 
@@ -153,7 +159,7 @@ class Encounter:
         return danger(self.pattern_at(t), t, self.round, x, y, moving, self.phase, self.attack_plan)
 
     @property
-    def duration(self): return sum(self.attack_plan.beat_lengths[:3]) + .25
+    def duration(self): return sum(self.attack_plan.beat_lengths)
 
 
     def damage(self):
@@ -232,17 +238,17 @@ def geometry(pattern,t,round,phase=1,plan=None):
     if pattern=='grid':
         # Adjacent cells form a closed path. The old stride could require crossing
         # the entire arena during a 0.85s warning, which was impossible at 105px/s.
-        safe=plan.safe_cells[min(3, beat)] if plan else (5,9,8,4,0,1,2,3,7,11,10,6)[(beat+round*3)%12]
+        safe=plan.safe_cells[min(len(plan.safe_cells)-1, beat)] if plan else (5,9,8,4,0,1,2,3,7,11,10,6)[(beat+round*3)%12]
         return [('safe' if i==safe else ('warn_rect' if warning else 'spike_rect'),(i%4*109,i//4*36,109,36)) for i in range(12)]
     if pattern=='pulse':
-        cx,cy=plan.pulse_centers[min(3, beat)] if plan else (109+(beat%2)*218,54)
-        radius=8+max(0,q-.55)*(plan.pulse_speeds[min(3,beat)] if plan else 100)
+        cx,cy=plan.pulse_centers[min(len(plan.pulse_centers)-1, beat)] if plan else (109+(beat%2)*218,54)
+        radius=8+max(0,q-.55)*(plan.pulse_speeds[min(len(plan.pulse_speeds)-1,beat)] if plan else 100)
         return [('pulse_warn' if q<.55 else 'ring',(cx,cy,radius))]
     if pattern=='electric':
-        rule=plan.electric_rules[min(3, beat)] if plan else ('stop' if (beat+round)%2==0 else 'move')
+        rule=plan.electric_rules[min(len(plan.electric_rules)-1, beat)] if plan else ('stop' if (beat+round)%2==0 else 'move')
         return [('warn_'+rule if warning else rule,())]
     if pattern=='charge':
-        lane=plan.charge_lanes[min(3, beat)] if plan else (beat+round)%3
+        lane=plan.charge_lanes[min(len(plan.charge_lanes)-1, beat)] if plan else (beat+round)%3
         return [('warn_rect' if warning else 'charge_rect',(0,lane*36,WIDTH,36))]
     if pattern=='wave':
         return [('wave',(WIDTH-(t*130+i*145)%520,(i*36+round*36)%108)) for i in range(4)]

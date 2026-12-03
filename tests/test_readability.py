@@ -170,7 +170,8 @@ class ReadabilityTests(unittest.TestCase):
         self.assertFalse(screen.rows[screen.selected]['locked'])
         self.assertTrue(screen.action_buttons()[2][-1])
         self.click(screen.action_buttons()[2][0])
-        self.assertEqual((p.gold, p.bait_quantities['mystic_bait']), (666, 5))
+        self.assertEqual((p.gold, p.bait_quantities['mystic_bait']),
+                         (1266-5*self.app.data.baits['mystic_bait']['price_gold'], 5))
         self.click(screen.action_buttons()[1][0])
         self.assertEqual(self.app.saves.load().equipped_bait, 'mystic_bait')
         before = copy.deepcopy(p.to_dict())
@@ -183,19 +184,20 @@ class ReadabilityTests(unittest.TestCase):
 
     def test_bait_shop_distinguishes_insufficient_gold_from_level_lock(self):
         p = self.app.progress = prepared_progress(self.app.data, 'level_04')
-        p.gold = 119
+        price = self.app.data.baits['mystic_bait']['price_gold']
+        p.gold = price-1
         self.app.states.reset(HarborState(self.app))
         screen = EconomyState(self.app, 'bait')
         self.app.states.push(screen)
         self.press(pygame.K_END)
-        self.assertIn('Need 120 G', screen.footer_text())
+        self.assertIn(f'Need {price} G', screen.footer_text())
         self.assertNotIn('Level', screen.footer_text())
         self.click(screen.action_buttons()[0][0])
-        self.assertEqual(screen.notice, 'Need 120 G for 1 Mystic Bait; you have 119 G.')
-        p.gold = 599
+        self.assertEqual(screen.notice, f'Need {price} G for 1 Mystic Bait; you have {price-1} G.')
+        p.gold = price*5-1
         self.click(screen.action_buttons()[2][0])
-        self.assertEqual(screen.notice, 'Need 600 G for 5 Mystic Bait; you have 599 G.')
-        self.assertEqual(p.gold, 599)
+        self.assertEqual(screen.notice, f'Need {price*5} G for 5 Mystic Bait; you have {price*5-1} G.')
+        self.assertEqual(p.gold, price*5-1)
         self.assertEqual(p.bait_quantities.get('mystic_bait', 0), 0)
 
     def test_detail_wheel_and_scrollbar_do_not_change_selected_item(self):

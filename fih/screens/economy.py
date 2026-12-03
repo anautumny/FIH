@@ -62,11 +62,16 @@ class EconomyState(State):
                 attraction = f"Attracts: {attracted}\n" if attracted else ""
                 count = p.bait_quantities.get(bait["id"], 0)
                 equipped = " [equipped]" if p.equipped_bait == bait["id"] else ""
-                availability = "Available in this shop"
                 rows.append({"kind": "bait", "id": bait["id"], "name": bait["name"], "sprite": bait["sprite"],
                              "status": f"{bait['price_gold']} G  |  Owned {count}{equipped}",
                              "locked": False,
-                             "description": f"{bait['name']}{equipped}\n{availability}\n" + attraction + f"Price: {bait['price_gold']} G each\nOwned: {count}\nLure bonus: {bait['lure_speed_bonus_pct']}%\nLuck bonus: {bait['universal_luck_bonus_pct']}%\nPreferred fish: 3x weight\nSecret odds stay fixed."})
+                             "description": f"{bait['name']}{equipped}\nPrice: {bait['price_gold']} G | Owned: {count}\n" +
+                                            (f"Resilience aid: {bait['resilience_bonus_pct']}%\n" if bait.get('resilience_bonus_pct') else '') +
+                                            (f"Control: +{bait['control_bonus_pct']} points\n" if bait.get('control_bonus_pct') else '') +
+                                            f"Lure bonus: {bait['lure_speed_bonus_pct']}%\nLuck bonus: {bait['universal_luck_bonus_pct']}%\n" +
+                                            ("Calmer fish; less progress/line loss.\n" if bait.get('resilience_bonus_pct') else '') +
+                                            ("Wider green control bar.\n" if bait.get('control_bonus_pct') else '') +
+                                            attraction + "Preferred fish: 3x weight\nConsumed once per bite.\nSecret odds stay fixed."})
         self.rows = rows
         self.selected = min(self.selected, max(0, len(rows) - 1))
         for row in rows:

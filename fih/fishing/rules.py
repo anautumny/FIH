@@ -13,6 +13,19 @@ SECRET_BITE_CHANCE = .0012
 TRASH_BITE_CHANCE = .005
 
 
+def baited_rod(rod, bait=None):
+    """Temporary handling aid; bait improves remaining resilience, never capacity."""
+    resilience = bait.get('resilience_bonus_pct', 0) if bait else 0
+    control = bait.get('control_bonus_pct', 0) if bait else 0
+    if not resilience and not control:
+        return rod
+    effective = dict(rod)
+    base = max(0, min(90, rod['resilience_pct']))
+    effective['resilience_pct'] = min(90, base + (100-base) * resilience / 100)
+    effective['control_pct'] = min(100, rod['control_pct'] + control)
+    return effective
+
+
 def preference_multiplier(fish, bait=None, time=None, season=None, weather=None):
     """Matching preferences multiply selection weight; mismatches never penalize."""
     if fish.get('kind') in ('secret','trash'):

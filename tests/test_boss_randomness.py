@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import random
 import unittest
+from unittest.mock import patch
 
 from fih.bosses.encounter import Encounter, danger, nearest_cell
 
@@ -165,6 +166,20 @@ class BossRandomnessTests(unittest.TestCase):
             encounter.tick(1/120)
         self.assertEqual(encounter.attack_plan.drops[0], first)
         self.assertEqual(encounter.rng.getstate(), rng)
+
+    def test_attack_phase_lasts_longer_and_keeps_late_warnings_active(self):
+        for index in range(len(BOSSES)):
+            for seed in range(10):
+                encounter=self.encounter(index,seed)
+                self.assertTrue(7.4 <= encounter.duration <= 11.2)
+                self.assertEqual(len(encounter.attack_plan.beat_lengths),6)
+                self.assertTrue(encounter.hazards(encounter.duration*.85))
+                with patch.object(encounter,'is_dangerous',return_value=False):
+                    for _ in range(55):encounter.tick(.1)
+                self.assertEqual(encounter.state,'attack')
+                encounter.elapsed=encounter.duration
+                encounter.tick(.01)
+                self.assertEqual(encounter.state,'reel')
 
 
 if __name__ == '__main__':

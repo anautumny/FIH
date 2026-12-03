@@ -10,7 +10,7 @@
     "required_rod_max_kg": 30,
     "resilience_pct": 25,
     "control_pct": 30,
-    "base_damage": 18,
+    "base_damage": 14,
     "resistance_max": 100,
     "line_max": 100,
     "attempts": 3,
@@ -45,7 +45,7 @@
         }
       }
     ],
-    "reward_gold": 300,
+    "reward_gold": 450,
     "reward_rod_id": null,
     "time": "any",
     "projectiles": {
@@ -103,7 +103,7 @@
         }
       }
     ],
-    "reward_gold": 1000,
+    "reward_gold": 1400,
     "reward_rod_id": null,
     "time": "any",
     "projectiles": {
@@ -127,7 +127,7 @@
     "required_rod_max_kg": 300,
     "resilience_pct": 40,
     "control_pct": 45,
-    "base_damage": 25,
+    "base_damage": 22,
     "resistance_max": 100,
     "line_max": 100,
     "attempts": 3,
@@ -162,7 +162,7 @@
         }
       }
     ],
-    "reward_gold": 3000,
+    "reward_gold": 4000,
     "reward_rod_id": null,
     "time": "night",
     "projectiles": {
@@ -221,7 +221,7 @@
         }
       }
     ],
-    "reward_gold": 8000,
+    "reward_gold": 10000,
     "reward_rod_id": null,
     "time": "any",
     "projectiles": {
@@ -280,7 +280,7 @@
         }
       }
     ],
-    "reward_gold": 20000,
+    "reward_gold": 24000,
     "reward_rod_id": null,
     "time": "any",
     "projectiles": {

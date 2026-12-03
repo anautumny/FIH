@@ -1,5 +1,6 @@
 """Legendary encounters with original artwork and the shared battle rules."""
 import pygame
+import math
 
 from fih.bosses.encounter import Encounter, WIDTH, HEIGHT
 from fih.gameplay.progression import Progression
@@ -8,17 +9,18 @@ from fih.ui.widgets import Menu, MenuItem, panel
 from fih.ui.components import progress
 from fih.screens.overlays import PauseState, RegionUnlockedState
 from fih.ui.rarity import rarity_color
+from fih.fishing.rules import baited_rod
 
 
 class BossState(State):
     pausable = True
 
-    def __init__(self, app, harbor, boss_id, *, catch_probability=None):
+    def __init__(self, app, harbor, boss_id, *, catch_probability=None, bait=None):
         super().__init__(app)
         self.harbor, self.boss_id = harbor, boss_id
         self.catch_probability = catch_probability
         self.boss = app.data.bosses[boss_id]
-        self.encounter = Encounter(self.boss, rod=app.data.rods[app.progress.equipped_rod])
+        self.encounter = Encounter(self.boss, rod=baited_rod(app.data.rods[app.progress.equipped_rod], bait))
         self.progression = Progression(app.data, app.progress, app.saves.save)
         self.panel = app.reeling_panel
         self.fish = app.assets.image(app.data.fish[boss_id]["sprite"])
@@ -143,7 +145,10 @@ class BossState(State):
         surface.blit(ui.shade, (0, 0))
         panel(surface, (7, 7, 466, 48))
         ui.label(surface, self.boss["name"], (16, 13), ui.body, width=294)
-        ui.label(surface, f"Phase {e.phase}", (318, 17), ui.small, width=145)
+        phase = f'Phase {e.phase}'
+        if e.state == 'attack':
+            phase += f' | Dodge {max(0, math.ceil(e.duration-e.elapsed))}s'
+        ui.label(surface, phase, (318, 17), ui.small, width=145)
         ui.label(surface, f"Resistance {round(e.resistance)}%", (16, 33), ui.small)
         ui.label(surface, f"Line durability {round(e.line)}%", (302, 33), ui.small)
         progress(surface, (16, 44, 165, 7), e.resistance / self.boss["resistance_max"], "resistance")

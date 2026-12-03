@@ -34,7 +34,10 @@ class BaitExpansionTests(unittest.TestCase):
     def test_six_new_baits_are_distinct_native_assets_with_local_fish_preferences(self):
         self.assertEqual(len(self.data.baits),14)
         original=self.app.assets.json('tests/fixtures/baits_original.json')
-        for bait in original:self.assertEqual(self.data.baits[bait['id']],bait)
+        for bait in original:
+            for key, value in bait.items():
+                if key != 'price_gold':
+                    self.assertEqual(self.data.baits[bait['id']][key], value)
         signatures=set()
         for id in NEW_BAITS:
             bait=self.data.baits[id];image=self.app.assets.image(bait['sprite'])

@@ -31,8 +31,13 @@ class BagState(EconomyState):
                 self.rows.append({'kind': 'bait', 'id': bait_id, 'name': bait['name'],
                     'image': self.app.assets.icon(bait['sprite'], (34, 24)),
                     'status': f'Owned {count}' + (' / Equipped' if p.equipped_bait == bait_id else ''),
-                    'description': f"{bait['name']}\nOwned: {count}\nLure bonus: {bait['lure_speed_bonus_pct']}%\n"
-                                   f"Luck bonus: {bait['universal_luck_bonus_pct']}%\nConsumed once on a bite.\nSecret odds stay fixed."})
+                    'description': f"{bait['name']}\nOwned: {count}\n" +
+                                   (f"Resilience aid: {bait['resilience_bonus_pct']}%\n" if bait.get('resilience_bonus_pct') else '') +
+                                   (f"Control: +{bait['control_bonus_pct']} points\n" if bait.get('control_bonus_pct') else '') +
+                                   f"Lure bonus: {bait['lure_speed_bonus_pct']}%\nLuck bonus: {bait['universal_luck_bonus_pct']}%\n" +
+                                   ("Calmer fish; less progress/line loss.\n" if bait.get('resilience_bonus_pct') else '') +
+                                   ("Wider green control bar.\n" if bait.get('control_bonus_pct') else '') +
+                                   "Consumed once on a bite.\nSecret odds stay fixed."})
         else:
             super().rebuild()
             self.rows = [row for row in self.rows if row['kind'] == 'rod']

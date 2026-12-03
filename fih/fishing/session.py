@@ -1,7 +1,7 @@
 """Casting, lure-based shake prompts and regular/legendary bite lifecycle."""
 import random
 
-from fih.fishing.rules import bite_distribution, shake_hits_required, roll_bite, boss_bite_chance, optional_bite_chance, optional_weight_bounds
+from fih.fishing.rules import bite_distribution, shake_hits_required, roll_bite, boss_bite_chance, optional_bite_chance, optional_weight_bounds, baited_rod
 from fih.fishing.reeling import Reeling
 from fih.gameplay.progression import Progression
 from fih.fishing.shake import ShakeSequence
@@ -21,6 +21,7 @@ class FishingSession:
         self.clock = WorldClock(progress)
         self.rod = data.rods[progress.equipped_rod]
         self.bait = data.baits.get(progress.equipped_bait) if progress.bait_quantities.get(progress.equipped_bait, 0) else None
+        self.reeling_rod = baited_rod(self.rod, self.bait)
         self.boss = data.fish[data.levels[progress.current_region]['boss_id']]
         self.rules = Progression(data, progress, lambda _: True)
         # Legendary waters also contain the region's ordinary fish. Existing
@@ -61,7 +62,7 @@ class FishingSession:
             if self.species['kind'] in ('regional_boss','final_boss'):
                 self.state, self.timer = "boss_hooked", 0.0
                 return True
-            self.reel = Reeling(self.rod, self.species, rng=self.rng)
+            self.reel = Reeling(self.reeling_rod, self.species, rng=self.rng)
             self.state, self.timer = "reeling", 0.0
             return True
         return False

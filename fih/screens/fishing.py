@@ -138,7 +138,7 @@ class FishingState(State):
                 if self.session.state == "boss_hooked":
                     from fih.screens.boss import BossState
                     self.app.states.replace(BossState(self.app, self.harbor, self.session.species['id'],
-                        catch_probability=self.session.catch_probability))
+                        catch_probability=self.session.catch_probability, bait=self.session.bait))
                 else:
                     self.harbor.player.set_action("reeling")
 

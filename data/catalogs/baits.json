@@ -24,24 +24,26 @@
   {
     "id": "bread",
     "name": "Bread",
-    "price_gold": 8,
+    "price_gold": 10,
     "lure_speed_bonus_pct": 10,
     "universal_luck_bonus_pct": 0,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 1,
     "sprite": "assets/baits/bread.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "control_bonus_pct": 4
   },
   {
     "id": "shrimp",
     "name": "Shrimp",
-    "price_gold": 15,
+    "price_gold": 18,
     "lure_speed_bonus_pct": 5,
     "universal_luck_bonus_pct": 5,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 1,
     "sprite": "assets/baits/shrimp.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "control_bonus_pct": 3
   },
   {
     "id": "insect",
@@ -68,24 +70,27 @@
   {
     "id": "seaweed",
     "name": "Seaweed",
-    "price_gold": 18,
+    "price_gold": 26,
     "lure_speed_bonus_pct": 3,
     "universal_luck_bonus_pct": 2,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 2,
     "sprite": "assets/baits/seaweed.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "resilience_bonus_pct": 8
   },
   {
     "id": "crab_meat",
     "name": "Crab Meat",
-    "price_gold": 30,
+    "price_gold": 42,
     "lure_speed_bonus_pct": 5,
     "universal_luck_bonus_pct": 10,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 2,
     "sprite": "assets/baits/crab_meat.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "resilience_bonus_pct": 6,
+    "control_bonus_pct": 4
   },
   {
     "id": "squid",
@@ -101,40 +106,43 @@
   {
     "id": "sand_flea",
     "name": "Sand Flea",
-    "price_gold": 42,
+    "price_gold": 55,
     "lure_speed_bonus_pct": 8,
     "universal_luck_bonus_pct": 10,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 3,
     "sprite": "assets/baits/sand_flea.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "control_bonus_pct": 8
   },
   {
     "id": "glow_worm",
     "name": "Glow Worm",
-    "price_gold": 75,
+    "price_gold": 95,
     "lure_speed_bonus_pct": 15,
     "universal_luck_bonus_pct": 20,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 3,
     "sprite": "assets/baits/glow_worm.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "control_bonus_pct": 12
   },
   {
     "id": "caddis_larva",
     "name": "Caddis Larva",
-    "price_gold": 65,
+    "price_gold": 100,
     "lure_speed_bonus_pct": 10,
     "universal_luck_bonus_pct": 12,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 4,
     "sprite": "assets/baits/caddis_larva.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "resilience_bonus_pct": 15
   },
   {
     "id": "mystic_bait",
     "name": "Mystic Bait",
-    "price_gold": 120,
+    "price_gold": 140,
     "lure_speed_bonus_pct": 0,
     "universal_luck_bonus_pct": 35,
     "preferred_luck_bonus_pct": 200,
@@ -145,12 +153,13 @@
   {
     "id": "deep_chum",
     "name": "Deep Chum",
-    "price_gold": 110,
+    "price_gold": 220,
     "lure_speed_bonus_pct": 5,
     "universal_luck_bonus_pct": 22,
     "preferred_luck_bonus_pct": 200,
     "available_from_level": 5,
     "sprite": "assets/baits/deep_chum.png",
-    "consumption": "on_bite"
+    "consumption": "on_bite",
+    "resilience_bonus_pct": 25
   }
 ]
