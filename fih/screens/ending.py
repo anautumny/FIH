@@ -7,7 +7,7 @@ from fih.ui.widgets import wrap_lines
 
 class EndingState(State):
     pausable = True
-    SCROLL_SPEED = 17
+    SCROLL_SPEED = 8
 
     def __init__(self, app):
         super().__init__(app)
@@ -15,6 +15,7 @@ class EndingState(State):
         self.scroll = 0.0
         self.elapsed = 0.0
         self.finished = False
+        self.fast_forward_ready = False
         self.lines = []
         y = 0
         def add(text, font, color=(245,230,204), gap=14):
@@ -51,7 +52,10 @@ class EndingState(State):
 
     def update(self, dt):
         self.elapsed += dt
-        speed = self.SCROLL_SPEED * (4 if pygame.key.get_pressed()[pygame.K_SPACE] else 1)
+        held = pygame.key.get_pressed()[pygame.K_SPACE]
+        if not held:
+            self.fast_forward_ready = True
+        speed = self.SCROLL_SPEED * (4 if held and self.fast_forward_ready else 1)
         self.scroll += dt*speed
         if self.scroll > self.total_height+280:
             self.finish()

@@ -32,7 +32,7 @@ class BagState(EconomyState):
                     'image': self.app.assets.icon(bait['sprite'], (34, 24)),
                     'status': f'Owned {count}' + (' / Equipped' if p.equipped_bait == bait_id else ''),
                     'description': f"{bait['name']}\nOwned: {count}\n" +
-                                   (f"Resilience aid: {bait['resilience_bonus_pct']}%\n" if bait.get('resilience_bonus_pct') else '') +
+                                   (f"Resilience: +{bait['resilience_bonus_pct']} points\n" if bait.get('resilience_bonus_pct') else '') +
                                    (f"Control: +{bait['control_bonus_pct']} points\n" if bait.get('control_bonus_pct') else '') +
                                    f"Lure bonus: {bait['lure_speed_bonus_pct']}%\nLuck bonus: {bait['universal_luck_bonus_pct']}%\n" +
                                    ("Calmer fish; less progress/line loss.\n" if bait.get('resilience_bonus_pct') else '') +

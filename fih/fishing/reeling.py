@@ -17,19 +17,25 @@ def progress_speed_penalty(fish):
     return max(0, min(90, fish.get('progress_speed_penalty_pct', 0)))
 
 
-def progress_gain(fish):
+def net_progress_speed(fish, rod=None):
+    bonus = max(0, min(30, (rod or {}).get('progress_speed_bonus_pct', 0)))
+    return bonus - progress_speed_penalty(fish)
+
+
+def progress_gain(fish, rod=None):
     difficulty = max(1, min(10, fish.get('difficulty', 1)))
-    return max(12, 24 - .9 * difficulty) * (1 - progress_speed_penalty(fish) / 100)
+    return max(12, 24 - .9 * difficulty) * (1 + net_progress_speed(fish, rod) / 100)
 
 
-def resilience_factor(rod, fish, strength=.7):
-    """Equipment calms motion; resilient fish resist part of that calming."""
-    resilience = min(90, max(0, rod.get('movement_resilience_pct', rod['resilience_pct'])))
-    bait = min(30, max(0, rod.get('bait_calm_pct', 0)))
-    fish_resilience = min(90, max(0, fish.get('resilience_pct', 0)))
-    calmability = 1 - .6 * fish_resilience / 100
-    return max(.35, (1 - strength * resilience / 100 * calmability) *
-               (1 - bait / 100 * calmability))
+def remaining_resilience(rod, fish):
+    """A fixed fish stat minus the combined rod and bait resilience points."""
+    fish_resilience = min(90, max(0, fish.get('resilience_pct', 50)))
+    return max(0, fish_resilience - min(100, max(0, rod['resilience_pct'])))
+
+
+def resilience_factor(rod, fish):
+    # Even a fully calmed fish can make tiny movements between long pauses.
+    return .02 + .98 * remaining_resilience(rod, fish) / 100
 
 
 def movement_factor(rod, fish):
@@ -37,7 +43,9 @@ def movement_factor(rod, fish):
 
 
 def turn_frequency_factor(rod, fish):
-    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod, fish, .55)
+    remaining = remaining_resilience(rod, fish) / 100
+    return (RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) *
+            (.15 + .85 * remaining))
 
 
 def control_height(rod, track_height=TRACK_HEIGHT):
@@ -99,17 +107,23 @@ class Reeling:
     def choose_movement(self, difficulty, pattern, interval):
         """Vary intent, tempo and distance per segment, without fixed alternation."""
         modes = ('cruise', 'drift', 'burst', 'feint', 'pause')
+        pressure = remaining_resilience(self.rod, self.fish) / 90
+        calmness = max(0, 1 - remaining_resilience(self.rod, self.fish) / 40)
+        pause_weight = 0 if self.movement_mode == 'pause' else 1 + 24 * calmness**2
         self.movement_mode = self.rng.choices(modes,
-            (5, 3, .3 + difficulty * .25, max(0, difficulty - 2) * .3, 1))[0]
+            (5, 3, .3 + difficulty * .25 * pressure,
+             max(0, difficulty - 2) * .3 * pressure, pause_weight))[0]
         mode = self.movement_mode
         self.speed_multiplier = self.rng.uniform(*{
             'cruise': (.8, 1.15), 'drift': (.35, .65), 'burst': (1.2, 1.55),
-            'feint': (.65, 1.05), 'pause': (.1, .25)}[mode])
+            'feint': (.65, 1.05), 'pause': (0, 0)}[mode])
         self.response_multiplier = self.rng.uniform(.75, 1.25)
         self.change_in = max(.18, interval * self.rng.uniform(.55, 1.65) *
                              (.55 if mode in ('burst', 'feint', 'pause') else 1))
         if mode == 'pause':
-            target = self.fish_y + self.rng.uniform(-6, 6)
+            self.change_in = self.rng.uniform(1.4, 3.0) * (1 + 1.5 * calmness)
+            self.fish_velocity = 0
+            target = self.fish_y
         elif mode == 'feint':
             direction = -1 if self.fish_velocity > 0 else 1
             target = self.fish_y + direction * self.rng.uniform(8, 24)
@@ -121,6 +135,8 @@ class Reeling:
             target = self.rng.uniform(6, 38) if self.fish_y > TRACK_HEIGHT / 2 else self.rng.uniform(86, TRACK_HEIGHT - 6)
         else:
             target = self.rng.uniform(6, TRACK_HEIGHT - 6)
+        distance = 3 + remaining_resilience(self.rod, self.fish) * 2
+        target = max(self.fish_y-distance, min(self.fish_y+distance, target))
         self.target_y = max(6, min(TRACK_HEIGHT - 6, target))
 
     def _step(self,dt,held):
@@ -128,12 +144,13 @@ class Reeling:
         d=max(1,min(10,self.fish.get('difficulty',1)))
         activity = RARITY_ACTIVITY.get(self.fish.get('rarity', 'common'), 1.0)
         pattern=self.fish.get('movement_pattern','smooth')
+        motion = resilience_factor(self.rod, self.fish)
         interval=self.fish.get('direction_change_seconds',max(.35,1.8-.12*d)) / turn_frequency_factor(self.rod, self.fish)
         if self.change_in<=0:
             self.choose_movement(d, pattern, interval)
         # Cap the unmodified burst first so resilience always slows it, even
         # when a difficult fish would otherwise saturate the speed limit.
-        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier) * resilience_factor(self.rod, self.fish)
+        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier) * motion
         delta=self.target_y-self.fish_y
         response = {'smooth': 10, 'hover': 8, 'sink': 10, 'zigzag': 14, 'dart': 20}.get(pattern, 10)
         response *= self.response_multiplier
@@ -153,7 +170,7 @@ class Reeling:
         self.bar_y+=self.velocity*dt
         if self.bar_y<=half: self.bar_y=half; self.velocity=max(0,self.velocity)
         if self.bar_y>=TRACK_HEIGHT-half: self.bar_y=TRACK_HEIGHT-half; self.velocity=min(0,self.velocity)
-        gain=progress_gain(self.fish)
+        gain=progress_gain(self.fish,self.rod)
         loss=progress_loss(15+1.1*d,self.rod)
         self.progress=max(0,min(100,self.progress+(gain if self.inside else -loss)*dt))
         if self.progress>=100:self.state='caught'

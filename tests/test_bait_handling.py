@@ -60,7 +60,8 @@ class BaitHandlingTests(unittest.TestCase):
         self.assertEqual(rod,before)
         self.assertEqual(effective['max_kg'],rod['max_kg'])
         self.assertEqual(effective['luck_pct'],rod['luck_pct'])
-        self.assertAlmostEqual(progress_loss(20,effective),progress_loss(20,rod)*.75)
+        self.assertEqual(effective['resilience_pct'],rod['resilience_pct']+25)
+        self.assertAlmostEqual(progress_loss(20,effective),20*(1-effective['resilience_pct']/100))
         self.assertLess(movement_factor(effective,self.data.fish['abyssal_serpent']),
                         movement_factor(rod,self.data.fish['abyssal_serpent']))
         self.assertEqual(control_height(effective),control_height(rod))
@@ -103,7 +104,7 @@ class BaitHandlingTests(unittest.TestCase):
         base=self.data.rods[p.equipped_rod]
         self.assertGreater(effective['resilience_pct'],base['resilience_pct'])
         fight.encounter.damage()
-        self.assertAlmostEqual(100-fight.encounter.line,self.data.bosses['abyssal_serpent']['base_damage']*(1-base['resilience_pct']/100)*.75)
+        self.assertAlmostEqual(100-fight.encounter.line,self.data.bosses['abyssal_serpent']['base_damage']*(1-(base['resilience_pct']+25)/100))
         for _ in range(3):
             fight.encounter.elapsed=fight.encounter.duration
             fight.encounter.tick(.01)
@@ -126,10 +127,10 @@ class BaitHandlingTests(unittest.TestCase):
         self.assertEqual(loaded.bait_quantities['crab_meat'],5)
         shop=EconomyState(self.app,'bait')
         row=next(row for row in shop.rows if row['id']=='crab_meat')
-        self.assertIn('Resilience aid: 6%',row['description'])
+        self.assertIn('Resilience: +6 points',row['description'])
         self.assertIn('Control: +4 points',row['description'])
         bag=BagState(self.app);bag.switch_tab('bait')
-        self.assertIn('Resilience aid: 6%',bag.rows[0]['description'])
+        self.assertIn('Resilience: +6 points',bag.rows[0]['description'])
         self.app.states.push(shop)
         self.app.render()
 

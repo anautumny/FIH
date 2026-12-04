@@ -203,6 +203,8 @@ class CaptureEndingTests(unittest.TestCase):
         self.shore('final_boss');self.win();self.dismiss_capture()
         ending=self.app.states.current
         before=deepcopy(self.app.progress.to_dict())
+        with patch('pygame.key.get_pressed',return_value={pygame.K_SPACE:False}):
+            ending.update(0)
         keys={pygame.K_SPACE:True}
         with patch('pygame.key.get_pressed',return_value=keys):
             ending.update(1)
@@ -211,6 +213,19 @@ class CaptureEndingTests(unittest.TestCase):
         ending.update(.01)
         self.assertIsInstance(self.app.states.current,VictoryState)
         self.assertEqual(self.app.progress.to_dict(),before)
+
+    def test_credits_are_slower_and_do_not_accelerate_from_a_carried_reeling_key(self):
+        self.shore('final_boss');self.win();self.dismiss_capture()
+        ending=self.app.states.current
+        self.assertLessEqual(ending.SCROLL_SPEED,8)
+        with patch('pygame.key.get_pressed',return_value={pygame.K_SPACE:True}):
+            ending.update(2)
+        self.assertEqual(ending.scroll,2*ending.SCROLL_SPEED)
+        with patch('pygame.key.get_pressed',return_value={pygame.K_SPACE:False}):
+            ending.update(0)
+        with patch('pygame.key.get_pressed',return_value={pygame.K_SPACE:True}):
+            ending.update(1)
+        self.assertEqual(ending.scroll,6*ending.SCROLL_SPEED)
 
     def test_animation_off_leaves_a_static_catch_popup(self):
         self.shore()

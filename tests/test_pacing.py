@@ -101,14 +101,15 @@ class ReelPacingTests(unittest.TestCase):
             turns = []
             for rarity in ('common', 'uncommon', 'rare', 'epic', 'legendary'):
                 rod = dict(self.data.rods['wooden_rod'], resilience_pct=resilience)
-                fish = dict(self.data.fish['mackerel'], rarity=rarity)
-                reel = Reeling(rod, fish, rng=random.Random(21), ready_remaining=0)
+                fish = dict(self.data.fish['mackerel'], rarity=rarity, resilience_pct=90)
                 changes = 0
-                for _ in range(3600):
-                    before = reel.target_y
-                    reel.tick(1 / 120, False)
-                    changes += before != reel.target_y
-                    reel.progress = 50  # Isolate fish motion from catch/escape transitions.
+                for seed in range(6):
+                    reel = Reeling(rod, fish, rng=random.Random(seed), ready_remaining=0)
+                    for _ in range(7200):
+                        before = reel.change_in
+                        reel.tick(1 / 120, False)
+                        changes += reel.change_in > before
+                        reel.progress = 50  # Isolate fish motion from catch/escape transitions.
                 turns.append(changes)
             self.assertTrue(all(a < b for a, b in zip(turns, turns[1:])))
             turns_by_rod.append(turns)
@@ -223,6 +224,28 @@ class PacingInputTests(unittest.TestCase):
                     self.assertTrue(pygame.Rect(0, 0, 480, 270).contains(bounds))
                     self.assertFalse(bounds.colliderect(player))
                     self.assertTrue(bounds.contains(surface.get_bounding_rect()))
+
+    def test_meter_shows_net_progress_and_equipment_lists_the_rod_bonus(self):
+        from fih.screens.economy import EconomyState
+        from fih.screens.bag import BagState
+        renderer=self.app.reeling_panel
+        renderer.penalty_labels.clear()
+        rod=self.app.data.rods['ancient_rod']
+        fish=self.app.data.fish['abyssal_serpent']
+        with patch.object(renderer,'penalty_font',wraps=renderer.penalty_font) as font:
+            renderer.penalty_label(Reeling(rod,fish))
+            self.assertEqual(font.render.call_args_list[0].args[0],'-50% progress speed')
+            renderer.penalty_label(Reeling(rod,self.app.data.fish['sardine']))
+            self.assertEqual(font.render.call_args_list[-1].args[0],'+15% progress speed')
+        self.app.progress=prepared_progress(self.app.data,'level_05')
+        shop=EconomyState(self.app,'rods')
+        row=next(row for row in shop.rows if row['id']=='ancient_rod')
+        self.assertIn('Progress speed: +15%',row['description'])
+        if 'ancient_rod' not in self.app.progress.owned_rods:
+            self.app.progress.owned_rods.append('ancient_rod')
+        bag=BagState(self.app)
+        row=next(row for row in bag.rows if row['id']=='ancient_rod')
+        self.assertIn('Progress speed: +15%',row['description'])
 
     def test_losing_boss_returns_to_fishing_and_requires_a_fresh_hook_every_time(self):
         shore = self.app.states.current

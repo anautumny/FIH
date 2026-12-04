@@ -1,7 +1,7 @@
 """Tall, slim fishing meter with cached markers and a separate progress rail."""
 from fih.core.config import ROOT
 import pygame as pg
-from fih.fishing.reeling import TRACK_HEIGHT, panel_position, progress_speed_penalty
+from fih.fishing.reeling import TRACK_HEIGHT, panel_position, net_progress_speed
 from fih.ui.rarity import rarity_color, tint_alert
 DIR=ROOT/'assets/fishing/minigame'
 CORE_SIZE=(30,168)
@@ -82,11 +82,11 @@ class VerticalPanel:
         return self.secret_alerts[int(elapsed * 8) % len(self.secret_alerts)]
 
     def penalty_label(self, reel):
-        penalty = progress_speed_penalty(getattr(reel, 'fish', {}))
+        penalty = -net_progress_speed(getattr(reel, 'fish', {}), getattr(reel, 'rod', None))
         if penalty == 0:
             return None
         if penalty not in self.penalty_labels:
-            label = f'-{penalty}% progress speed'
+            label = f'{-penalty:+g}% progress speed'
             ink = self.penalty_font.render(label, False, '#1a1512')
             lettering = self.penalty_font.render(label, False, '#f5e6cc')
             outlined = pg.Surface((ink.get_width() + 2, ink.get_height() + 2), pg.SRCALPHA)

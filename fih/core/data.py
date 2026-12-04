@@ -6,6 +6,10 @@ class GameData:
         self.baits = {b["id"]: b for b in assets.json('data/catalogs/baits.json')}
         self.bosses = {b["id"]: b for b in assets.json('data/catalogs/bosses.json')}
         self.levels = {r["id"]: r for r in assets.json('data/catalogs/levels.json')}
+        for rod in self.rods.values():
+            bonus = rod.get('progress_speed_bonus_pct')
+            if type(bonus) is not int or not 0 <= bonus <= 30:
+                raise ValueError(f"Invalid rod progress-speed bonus: {rod['id']}")
         for bait in self.baits.values():
             for key, limit in (('resilience_bonus_pct', 30), ('control_bonus_pct', 15)):
                 bonus = bait.get(key, 0)

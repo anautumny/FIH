@@ -94,6 +94,10 @@ def audit(root=ROOT, decode=False):
         if len(records) != expected or len(set(ids)) != len(ids):
             errors.append(f"{name}: expected {expected} unique records, got {len(records)}")
     rod_by_id = {r["id"]: r for r in rods}
+    for rod in rods:
+        bonus = rod.get('progress_speed_bonus_pct')
+        if type(bonus) is not int or not 0 <= bonus <= 30:
+            errors.append(f"{rod['id']}: invalid rod progress-speed bonus")
     bait_ids = {b["id"] for b in baits}
     boss_by_id = {b["id"]: b for b in bosses}
     for f in fish:

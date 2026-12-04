@@ -19,7 +19,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 0
   },
   {
     "id": "copper_rod",
@@ -41,7 +42,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 2
   },
   {
     "id": "harbor_master_rod",
@@ -63,7 +65,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 4
   },
   {
     "id": "reef_rod",
@@ -85,7 +88,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 5
   },
   {
     "id": "coral_rod",
@@ -107,7 +111,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 6
   },
   {
     "id": "tidal_rod",
@@ -129,7 +134,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 7
   },
   {
     "id": "lunar_rod",
@@ -151,7 +157,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 8
   },
   {
     "id": "silvermoon_rod",
@@ -173,7 +180,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 9
   },
   {
     "id": "eclipse_rod",
@@ -195,7 +203,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 10
   },
   {
     "id": "amethyst_rod",
@@ -217,7 +226,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 11
   },
   {
     "id": "crystal_rod",
@@ -239,7 +249,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 12
   },
   {
     "id": "astral_rod",
@@ -261,7 +272,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 13
   },
   {
     "id": "phantom_rod",
@@ -283,7 +295,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 14
   },
   {
     "id": "ancient_rod",
@@ -305,7 +318,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 15
   },
   {
     "id": "abyssal_rod",
@@ -327,7 +341,8 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 18
   },
   {
     "id": "leviathan_rod",
@@ -349,6 +364,7 @@
     "tip_px": [
       27,
       3
-    ]
+    ],
+    "progress_speed_bonus_pct": 22
   }
 ]

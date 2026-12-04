@@ -41,6 +41,7 @@ class EconomyState(State):
                 description = (f"{rod['name']}\n" + requirement + f"Max capacity: {rod['max_kg']:,} kg\n"
                                f"Lure speed: {rod['lure_speed_pct']}% (shorter shake)\nLuck: {rod['luck_pct']}%\n"
                                f"Control: {rod['control_pct']}%\nResilience: {rod['resilience_pct']}%\n"
+                               f"Progress speed: +{rod['progress_speed_bonus_pct']}%\n"
                                "Resilience calms fish and protects progress/line.")
                 rows.append({"kind": "rod", "id": rod["id"], "name": rod["name"], "sprite": rod["sprite"], "status": status, "description": description, "locked": bool(missing)})
         if self.mode in ("inventory", "sell") and not self.EQUIPMENT_ONLY:
@@ -66,7 +67,7 @@ class EconomyState(State):
                              "status": f"{bait['price_gold']} G  |  Owned {count}{equipped}",
                              "locked": False,
                              "description": f"{bait['name']}{equipped}\nPrice: {bait['price_gold']} G | Owned: {count}\n" +
-                                            (f"Resilience aid: {bait['resilience_bonus_pct']}%\n" if bait.get('resilience_bonus_pct') else '') +
+                                            (f"Resilience: +{bait['resilience_bonus_pct']} points\n" if bait.get('resilience_bonus_pct') else '') +
                                             (f"Control: +{bait['control_bonus_pct']} points\n" if bait.get('control_bonus_pct') else '') +
                                             f"Lure bonus: {bait['lure_speed_bonus_pct']}%\nLuck bonus: {bait['universal_luck_bonus_pct']}%\n" +
                                             ("Calmer fish; less progress/line loss.\n" if bait.get('resilience_bonus_pct') else '') +

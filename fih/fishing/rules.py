@@ -14,16 +14,14 @@ TRASH_BITE_CHANCE = .005
 
 
 def baited_rod(rod, bait=None):
-    """Temporary handling aid; bait improves remaining resilience, never capacity."""
+    """Temporary additive handling stats; bait never changes rod capacity."""
     resilience = bait.get('resilience_bonus_pct', 0) if bait else 0
     control = bait.get('control_bonus_pct', 0) if bait else 0
     if not resilience and not control:
         return rod
     effective = dict(rod)
-    base = max(0, min(90, rod['resilience_pct']))
-    effective['movement_resilience_pct'] = rod['resilience_pct']
-    effective['bait_calm_pct'] = resilience
-    effective['resilience_pct'] = min(90, base + (100-base) * resilience / 100)
+    base = max(0, min(100, rod['resilience_pct']))
+    effective['resilience_pct'] = min(100, base + resilience)
     effective['control_pct'] = min(100, rod['control_pct'] + control)
     return effective
 

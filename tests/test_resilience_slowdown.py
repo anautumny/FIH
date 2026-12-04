@@ -4,7 +4,7 @@ import random
 import unittest
 from unittest.mock import patch
 
-from fih.fishing.reeling import Reeling, resilience_factor, turn_frequency_factor, TRACK_HEIGHT
+from fih.fishing.reeling import Reeling, remaining_resilience, resilience_factor, turn_frequency_factor, TRACK_HEIGHT
 from fih.fishing.rules import baited_rod
 from fih.bosses.encounter import Encounter
 from fih.core.assets import AssetManager
@@ -12,7 +12,7 @@ from fih.core.data import GameData
 
 
 class ResilienceSlowdownTests(unittest.TestCase):
-    def burst(self, rod, fish_resilience=0):
+    def burst(self, rod, fish_resilience=90):
         fish={'rarity':'legendary','difficulty':10,'movement_pattern':'dart','swim_speed_px_s':300,
               'resilience_pct':fish_resilience}
         reel=Reeling(rod,fish,rng=random.Random(5),ready_remaining=0,fish_y=6,
@@ -26,8 +26,8 @@ class ResilienceSlowdownTests(unittest.TestCase):
             rod={'resilience_pct':value,'control_pct':40}
             distance,velocity=self.burst(rod)
             samples.append(distance)
-            self.assertAlmostEqual(distance/samples[0],resilience_factor(rod,{}),places=6)
-            self.assertLessEqual(velocity,130*resilience_factor(rod,{}))
+            self.assertAlmostEqual(distance/samples[0],(.02+.98*(90-value)/100)/.902,places=6)
+            self.assertLessEqual(velocity,130*resilience_factor(rod,{'resilience_pct':90}))
         self.assertTrue(all(a>b for a,b in zip(samples,samples[1:])))
         self.assertLess(samples[-1],samples[0]*.4)
 
@@ -37,11 +37,12 @@ class ResilienceSlowdownTests(unittest.TestCase):
         effective=baited_rod(rod,{'resilience_bonus_pct':25})
         base=self.burst(rod)
         helped=self.burst(effective)
-        self.assertAlmostEqual(helped[0]/base[0],.75,places=6)
-        self.assertAlmostEqual(helped[1]/base[1],.75,places=6)
+        self.assertEqual(effective['resilience_pct'],80)
+        self.assertAlmostEqual(helped[0]/base[0],.118/.363,places=6)
+        self.assertAlmostEqual(helped[1]/base[1],.118/.363,places=6)
         self.assertEqual(rod,before)
         self.assertEqual(effective['max_kg'],2500)
-        self.assertGreater(resilience_factor(effective,{}),0)
+        self.assertEqual(remaining_resilience(effective,{'resilience_pct':90}),10)
 
     def test_resilient_fish_resist_calming_but_equipment_still_slows_real_motion(self):
         rod={'resilience_pct':55,'control_pct':65}
@@ -52,11 +53,60 @@ class ResilienceSlowdownTests(unittest.TestCase):
             unassisted=self.burst(dict(rod,resilience_pct=0),fish_resilience)[0]
             base=self.burst(rod,fish_resilience)[0]
             baited=self.burst(helped,fish_resilience)[0]
-            self.assertLess(baited,base)
+            self.assertLessEqual(baited,base)
             self.assertLess(base,unassisted)
-            self.assertGreaterEqual(baited/unassisted,.35)
+            self.assertAlmostEqual(base/unassisted,(.02+.98*max(0,fish_resilience-55)/100)/(.02+.98*fish_resilience/100))
+            self.assertAlmostEqual(baited/unassisted,(.02+.98*max(0,fish_resilience-80)/100)/(.02+.98*fish_resilience/100))
             samples.append((baited,turn_frequency_factor(helped,fish)))
-        self.assertTrue(all(a[0]<b[0] and a[1]<b[1] for a,b in zip(samples,samples[1:])))
+        self.assertTrue(all(a[0]<=b[0] and a[1]<=b[1] for a,b in zip(samples,samples[1:])))
+        self.assertGreater(samples[-1][0],0)
+
+    def test_zero_remaining_resilience_has_tiny_movements_and_long_freezes(self):
+        rod=baited_rod({'resilience_pct':65,'control_pct':65},{'resilience_bonus_pct':25})
+        fish={'resilience_pct':90,'difficulty':10,'rarity':'legendary'}
+        reel=Reeling(rod,fish,rng=random.Random(9),ready_remaining=0)
+        frozen=moving=0
+        for _ in range(3600):
+            reel.progress=50
+            before=reel.fish_y
+            was_paused=reel.movement_mode=='pause'
+            reel.tick(1/60,False)
+            self.assertLessEqual(abs(reel.fish_velocity),130*.02)
+            self.assertLessEqual(abs(reel.target_y-reel.fish_y),3.1)
+            if reel.movement_mode=='pause':
+                if was_paused:
+                    self.assertEqual(reel.fish_y,before)
+                frozen+=1
+            else:
+                moving+=abs(reel.fish_y-before)>1e-6
+            self.assertEqual(reel.state,'active')
+        self.assertEqual(remaining_resilience(rod,fish),0)
+        self.assertGreater(frozen,moving)
+        self.assertGreater(moving,60)
+        self.assertEqual(fish['resilience_pct'],90)
+
+    def test_low_remaining_resilience_has_actual_freezes_between_movements(self):
+        rod={'resilience_pct':55,'control_pct':65}
+        fish={'resilience_pct':60,'difficulty':9,'rarity':'legendary','movement_pattern':'dart'}
+        frozen=moving=0
+        longest_freeze=streak=0
+        reel=Reeling(rod,fish,rng=random.Random(6),ready_remaining=0)
+        for _ in range(3600):
+            before=reel.fish_y
+            was_paused=reel.movement_mode=='pause'
+            reel.tick(1/60,False)
+            reel.progress=50
+            if reel.movement_mode=='pause':
+                if was_paused:
+                    self.assertEqual(reel.fish_y,before)
+                frozen+=1;streak+=1
+                longest_freeze=max(longest_freeze,streak)
+            else:
+                moving+=abs(reel.fish_y-before)>1e-6
+                streak=0
+        self.assertGreater(frozen,moving)
+        self.assertGreater(moving,60)
+        self.assertGreater(longest_freeze,60)
 
     def test_control_follows_rod_and_bait_without_filling_the_track(self):
         data=GameData(AssetManager())
@@ -81,6 +131,7 @@ class ResilienceSlowdownTests(unittest.TestCase):
                 rod=data.rods[boss['required_rod_id']]
                 combined=baited_rod(rod,data.baits['glow_worm'])
                 encounter=Encounter(boss,resistance=resistance,rod=combined)
+                encounter.resistance=resistance
                 encounter.elapsed=encounter.duration
                 encounter.tick(.01)
                 self.assertEqual(encounter.reeling.progress,20)

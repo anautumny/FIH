@@ -13,10 +13,10 @@ FISH = {f['id']: f for f in json.loads((ROOT/'data/catalogs/fish.json').read_tex
 
 class FishMovementTests(unittest.TestCase):
     def sample(self, seed, pattern='dart'):
-        fish = dict(FISH['mackerel'], difficulty=8, movement_pattern=pattern)
+        fish = dict(FISH['mackerel'], difficulty=8, movement_pattern=pattern, resilience_pct=90)
         reel = Reeling(RODS['harbor_master_rod'], fish, rng=random.Random(seed), ready_remaining=0)
         trace, modes, tempos = [], set(), set()
-        for frame in range(2400):
+        for frame in range(7200):
             before = reel.fish_y
             turn = reel.change_in <= 1/120
             reel.tick(1/120, reel.bar_y + reel.velocity*.18 > reel.fish_y)

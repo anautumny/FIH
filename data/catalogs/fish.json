@@ -279,7 +279,7 @@
     "preferred_time": "night",
     "discovery_hint": "An old whiskered giant stirs beneath the far pier. Learn the smaller residents and bring a stronger rod.",
     "progress_speed_penalty_pct": 35,
-    "resilience_pct": 25
+    "resilience_pct": 45
   },
   {
     "id": "matt_tilapia",
@@ -626,7 +626,7 @@
     "preferred_time": "day",
     "discovery_hint": "The reef hides a watchful giant. Learn its smaller residents before seeking the deepest coral waters.",
     "progress_speed_penalty_pct": 42,
-    "resilience_pct": 32
+    "resilience_pct": 55
   },
   {
     "id": "gerald_gulp",
@@ -1005,7 +1005,7 @@
     "preferred_time": "night",
     "discovery_hint": "A great pale bell glows beyond the shore. Discover its smaller neighbours before following its rings.",
     "progress_speed_penalty_pct": 38,
-    "resilience_pct": 40
+    "resilience_pct": 65
   },
   {
     "id": "raffy_puffamos",
@@ -1416,7 +1416,7 @@
     "preferred_time": "night",
     "discovery_hint": "Restless water hides a powerful spark. Learn the local residents before testing the deepest pool.",
     "progress_speed_penalty_pct": 55,
-    "resilience_pct": 48
+    "resilience_pct": 75
   },
   {
     "id": "karl_chonkuello",
@@ -1859,7 +1859,7 @@
     "preferred_time": "night",
     "discovery_hint": "A great shape circles beyond clear sight. Know the smaller residents before following its wake.",
     "progress_speed_penalty_pct": 60,
-    "resilience_pct": 55
+    "resilience_pct": 85
   },
   {
     "id": "sir_raffishington",
@@ -1924,7 +1924,7 @@
     "preferred_time": "night",
     "discovery_hint": "An ancient presence coils beyond the last shore. Gather the island trophies before seeking its wake.",
     "progress_speed_penalty_pct": 65,
-    "resilience_pct": 55
+    "resilience_pct": 90
   },
   {
     "id": "cennejay_ray",
