@@ -15,11 +15,10 @@ from fih.app import GameApp
 from fih.gameplay.cheats import BOSS_CODES
 from fih.core.config import Config, ROOT
 from fih.core.save import Progress
-from fih.screens.abyss import VictoryState
 from fih.screens.boss import BossState
 from fih.screens.cheats import CheatState
 from fih.screens.harbor import HarborState
-from fih.screens.overlays import ControlsState, PauseState
+from fih.screens.overlays import ControlsState, PauseState, MessageState
 
 
 class CheatTests(unittest.TestCase):
@@ -66,7 +65,7 @@ class CheatTests(unittest.TestCase):
         for code in ('BALIKPASSION', *BOSS_CODES):
             self.assertNotIn(code, readme)
 
-    def test_balikpassion_finishes_game_unlocks_everything_and_adds_one_million(self):
+    def test_balikpassion_unlocks_everything_in_place_and_adds_one_million(self):
         self.start()
         p = self.app.progress
         p.discoveries['sardine'] = 8
@@ -77,7 +76,9 @@ class CheatTests(unittest.TestCase):
         self.type_code('balikpassion')
         self.app.render()
         self.press(pygame.K_RETURN)
-        self.assertIsInstance(self.app.states.current, VictoryState)
+        self.assertIsInstance(self.app.states.current, MessageState)
+        self.assertEqual(self.app.progress.current_region, 'level_01')
+        self.assertFalse(self.app.progress.ending_seen)
         p = self.app.progress
         self.assertEqual(p.gold, 1_000_037)
         self.assertEqual(p.character, 'girl')
@@ -100,7 +101,7 @@ class CheatTests(unittest.TestCase):
         self.app.close()
         self.app = GameApp(self.config)
         self.press(pygame.K_RETURN)
-        self.assertIsInstance(self.app.states.current, VictoryState)
+        self.assertIsInstance(self.app.states.current, HarborState)
         self.assertEqual(self.app.progress.gold, 2_000_037)
 
     def test_each_island_code_starts_a_real_winnable_boss_and_valid_save(self):

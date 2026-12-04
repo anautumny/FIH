@@ -54,7 +54,7 @@ class ReelPacingTests(unittest.TestCase):
             self.assertEqual(progress_speed_penalty(e.reeling.fish), self.data.fish[boss['id']]['progress_speed_penalty_pct'])
             self.assertEqual(e.reeling.ready_remaining, READY_SECONDS)
             for _ in range(4): e.tick(.25, held=True)
-            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 30))
+            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 40))
             self.assertEqual(e.resistance, 100)
         e.reeling.ready_remaining = READY_SECONDS
         e.reeling.tick(100, True)
@@ -197,6 +197,8 @@ class PacingInputTests(unittest.TestCase):
         boss = self.hook_boss()
         boss.encounter.state = 'captured'
         self.app.states.update(.01)
+        self.app.states.update(2)
+        self.press(pygame.K_RETURN)
         self.assertIsInstance(self.app.states.current, RegionUnlockedState)
         return self.app.states.current
 
@@ -289,6 +291,8 @@ class PacingInputTests(unittest.TestCase):
         self.assertIs(self.app.states.current, boss)
         self.assertNotIn('level_02', self.app.progress.unlocked_regions)
         boss.progression.save = self.app.saves.save
+        self.press(pygame.K_RETURN)
+        self.app.states.update(2)
         self.press(pygame.K_RETURN)
         self.assertIsInstance(self.app.states.current, RegionUnlockedState)
         self.assertEqual(self.app.progress.discoveries['ancient_catfish'], 1)

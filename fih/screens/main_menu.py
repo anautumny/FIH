@@ -33,11 +33,12 @@ class MainMenuState(State):
             MenuItem("Controls", self.controls),
             MenuItem("Sound", self.sound),
             MenuItem("Display", self.display),
+            MenuItem("Settings", self.settings),
             MenuItem("Credits", self.credits),
             MenuItem("Quit", self.app.request_quit),
         ])
         self.menu = TitleMenu(self.app, items, 142, 94 if self.saved is not None else 106,
-                              width=196, row_height=18, gap=3)
+                              width=196, row_height=16, gap=2)
 
     def islands(self):
         from fih.screens.sea_chart import SeaChartState
@@ -70,6 +71,10 @@ class MainMenuState(State):
         from fih.screens.overlays import DisplayState
         self.app.states.push(DisplayState(self.app))
 
+    def settings(self):
+        from fih.screens.settings import SettingsState
+        self.app.states.push(SettingsState(self.app))
+
     def new_game(self):
         from fih.screens.character import CharacterSelectState
         from fih.screens.overlays import ConfirmState
@@ -84,8 +89,8 @@ class MainMenuState(State):
         from fih.screens.harbor import HarborState
         self.app.progress = self.saved
         self.app.world = self.app.get_world(self.saved.current_region)
-        from fih.screens.abyss import AbyssState, VictoryState
-        state = (VictoryState(self.app) if 'abyssal_serpent' in self.saved.captured_bosses else AbyssState(self.app)) if self.saved.current_region == 'final_boss' else HarborState(self.app)
+        from fih.screens.abyss import AbyssState
+        state = AbyssState(self.app) if self.saved.current_region == 'final_boss' else HarborState(self.app)
         self.app.states.reset(state)
 
     def controls(self):

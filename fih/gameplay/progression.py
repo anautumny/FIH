@@ -47,6 +47,8 @@ class Progression:
                 p.captured_bosses.append(boss_id)
             p.discoveries[boss_id] = p.discoveries.get(boss_id, 0) + 1
             p.store_boss(data,boss_id)
+            if boss_id == 'abyssal_serpent':
+                p.ending_seen = True
             if first:
                 p.gold += boss["reward_gold"]
             if first and boss["reward_rod_id"] and boss["reward_rod_id"] not in p.owned_rods:

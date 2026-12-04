@@ -94,8 +94,9 @@ class PauseState(State):
             MenuItem("Save & Quit", self.app.request_quit),
             MenuItem("Sound", self.sound),
             MenuItem("Display", self.display),
+            MenuItem("Settings", self.settings),
             MenuItem('Islands', self.islands, self.can_travel),
-        ], 151, 71, 178, 19, 4)
+        ], 151, 67, 178, 18, 3)
 
     def islands(self):
         from fih.screens.sea_chart import SeaChartState
@@ -113,6 +114,10 @@ class PauseState(State):
 
     def display(self):
         self.app.states.push(DisplayState(self.app))
+
+    def settings(self):
+        from fih.screens.settings import SettingsState
+        self.app.states.push(SettingsState(self.app))
 
     def controls(self):
         self.app.states.push(ControlsState(self.app))

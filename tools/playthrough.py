@@ -206,7 +206,12 @@ def main():
                             total_casts += more_casts
                         if battle.encounter.state == "captured": break
                     assert battle.rewarded, region["boss_id"]
+                    from fih.screens.capture import BossCaptureState
+                    if isinstance(app.states.current, BossCaptureState):
+                        app.states.update(2)
                     capture(region["id"] + "-captured")
+                    if isinstance(app.states.current, BossCaptureState):
+                        press(pygame.K_RETURN)
                     press(pygame.K_RETURN)
                     press(pygame.K_RETURN)
                     app.progress.validate(app.data)
@@ -255,6 +260,15 @@ def main():
                                 seed=args.seed + total_casts + final_casts)
                             final_casts += more_casts
                         if battle.encounter.state == "captured": break
+                    from fih.screens.capture import BossCaptureState
+                    from fih.screens.ending import EndingState
+                    if isinstance(app.states.current, BossCaptureState):
+                        app.states.update(2)
+                        capture('abyss-caught')
+                        press(pygame.K_RETURN)
+                    if isinstance(app.states.current, EndingState):
+                        capture('ending-reflection')
+                        press(pygame.K_ESCAPE)
                     from fih.screens.abyss import VictoryState
                     assert isinstance(app.states.current, VictoryState)
                     assert "leviathan_rod" in app.progress.owned_rods

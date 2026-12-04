@@ -184,7 +184,7 @@ class Encounter:
                     'progress_speed_penalty_pct':self.boss.get('progress_speed_penalty_pct',0),
                     'movement_pattern':'dart' if self.phase==2 else self.boss.get('reeling_pattern','zigzag'),
                     'boss_encounter': True},
-                    progress=30,rng=random.Random(self.rng.getrandbits(64)))
+                    progress=40,rng=random.Random(self.rng.getrandbits(64)))
                 return
             if self.pattern == 'rain':
                 # Lock an aimed shot when it spawns. Falling shots never home

@@ -124,7 +124,8 @@ class DisplayTests(unittest.TestCase):
         self.assertTrue(settings.save(True))
         with patch('fih.core.settings.os.replace', side_effect=OSError('Read only')):
             self.assertFalse(settings.save(False))
-        self.assertEqual(json.loads(path.read_text()), {'fullscreen': True})
+        self.assertEqual(json.loads(path.read_text()),
+                         {'fullscreen': True, 'boss_animations': True, 'boss_notifications': True})
         self.assertEqual(list(path.parent.glob('display-*.tmp')), [])
 
 

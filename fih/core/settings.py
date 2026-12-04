@@ -12,12 +12,19 @@ class DisplaySettings:
     def __init__(self, path):
         self.path = Path(path)
         self.fullscreen = False
+        self.boss_animations = True
+        self.boss_notifications = True
         self.error = ''
         try:
             document = json.loads(self.path.read_text(encoding='utf-8'))
             if not isinstance(document, dict) or type(document.get('fullscreen')) is not bool:
                 raise ValueError('Invalid display settings')
+            for key in ('boss_animations', 'boss_notifications'):
+                if type(document.get(key, True)) is not bool:
+                    raise ValueError('Invalid capture setting')
             self.fullscreen = document['fullscreen']
+            self.boss_animations = document.get('boss_animations', True)
+            self.boss_notifications = document.get('boss_notifications', True)
         except FileNotFoundError:
             pass
         except (OSError, ValueError, TypeError, RecursionError):
@@ -31,7 +38,8 @@ class DisplaySettings:
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=self.path.parent,
                                              prefix='display-', suffix='.tmp', delete=False) as stream:
                 temporary = Path(stream.name)
-                json.dump({'fullscreen': fullscreen}, stream)
+                json.dump({'fullscreen': fullscreen, 'boss_animations': self.boss_animations,
+                           'boss_notifications': self.boss_notifications}, stream)
                 stream.write('\n')
                 stream.flush()
                 os.fsync(stream.fileno())

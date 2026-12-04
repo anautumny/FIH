@@ -39,6 +39,8 @@ class BossState(State):
         self.rewarded = self.award_attempted = False
         self.unlocked_next = None
         self.notice = ""
+        self.capture_started = False
+        self.show_ending = False
         self.menu = Menu(app, [MenuItem("Save catch", self.confirm)], 150, 195, 180, 24)
 
     def enter(self):
@@ -57,12 +59,14 @@ class BossState(State):
         try:
             region = self.app.progress.current_region
             completed_before = region in self.app.progress.completed_regions
+            first_ending = self.boss_id == 'abyssal_serpent' and not self.app.progress.ending_seen
             self.progression.capture_boss(self.boss_id, repeat=True)
+            self.show_ending = first_ending
             if not completed_before and region in self.app.progress.completed_regions:
                 order = list(self.app.data.levels)
                 self.unlocked_next = order[order.index(region)+1]
             self.rewarded = True
-            if self.catch_probability is not None:
+            if self.catch_probability is not None and self.app.display_settings.boss_notifications:
                 species = self.app.data.fish[self.boss_id]
                 self.harbor.record_catch(species, {'weight_kg': species['weight_max_kg']}, self.catch_probability)
             self.app.audio.catch("legendary")
@@ -77,19 +81,27 @@ class BossState(State):
 
     def confirm(self):
         e = self.encounter
-        if e.state == "captured":
+        if e.state == "captured" and not self.capture_started:
             if not self.rewarded:
                 self.award()
                 if not self.rewarded: return
-            if self.boss_id == "abyssal_serpent":
-                from fih.screens.abyss import VictoryState
-                self.app.states.reset(VictoryState(self.app))
-                return
-            self.app.states.pop()
-            if self.unlocked_next:
-                self.app.states.push(RegionUnlockedState(self.app, self.app.progress.current_region, self.unlocked_next))
+            self.capture_started = True
+            prefs = self.app.display_settings
+            if prefs.boss_animations or prefs.boss_notifications:
+                from fih.screens.capture import BossCaptureState
+                self.app.states.replace(BossCaptureState(self.app, self.harbor, self.boss_id,
+                    self.animations[-1]['captured'], self.after_capture))
             else:
-                self.harbor.notify('Legendary caught!\nComplete the index to unlock an island.' if self.app.progress.current_region not in self.app.progress.completed_regions else 'Legendary caught again!')
+                self.app.states.pop()
+                self.after_capture()
+
+    def after_capture(self):
+        self.harbor.update_music()
+        if self.show_ending:
+            from fih.screens.ending import EndingState
+            self.app.states.push(EndingState(self.app))
+        elif self.unlocked_next and self.app.display_settings.boss_notifications:
+            self.app.states.push(RegionUnlockedState(self.app, self.app.progress.current_region, self.unlocked_next))
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:

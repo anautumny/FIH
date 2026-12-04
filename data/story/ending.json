@@ -1,0 +1,30 @@
+{
+  "title": "What the Tide Leaves",
+  "verses": [
+    "At dawn, you carried a small rod and a question. The water offered neither a promise nor a map. Still, you cast.",
+    "Some days, nothing answered. You learned that an empty hand is not an empty day. Patience was growing where no one could see it.",
+    "Some days, the line broke. What escaped you was real. So was the courage it took to try again. A loss can leave a lesson without becoming your name.",
+    "You crossed shores that once looked impossibly far away. The distance did not disappear. You became someone who could travel it.",
+    "Remember the small catches. They fed the journey before anyone called it an adventure. A quiet kindness, a little practice, a friend who stayed: these are not lesser treasures.",
+    "The deepest water was never asking you to be fearless. It asked you to breathe, to notice, and to move when the next opening came.",
+    "Strength is not holding every line forever. Sometimes it is resting your hands. Sometimes it is letting the current pass without mistaking stillness for defeat.",
+    "Beyond this last horizon, life will keep its weather. You will not control every storm. You can choose what you carry into it, and whose boat you help bring home.",
+    "Take your victories lightly enough to share them. Hold your lessons gently enough to change. Leave room in your story for a morning you have not imagined.",
+    "And when the world feels wide again, begin with one small thing. Mend the line. Call the friend. Step outside. Cast.",
+    "The shore will not be exactly as you left it. Neither will you. There is a quiet kind of hope in that."
+  ],
+  "credits_title": "Made by RAFFISHING",
+  "names": [
+    "Matt Daniel Delotavo",
+    "Gerald Orillo",
+    "Raffy Ramos",
+    "Karl John Troy Cuello"
+  ],
+  "acknowledgements": [
+    "Created with Python and Pygame.",
+    "Art, audio and code made with ChatGPT assistance.",
+    "Spleen font: Frederic Cambus. Small font: X.Org Misc Fixed.",
+    "Thank you for spending part of your day on these shores.",
+    "Your adventure is saved. The sea is still waiting."
+  ]
+}

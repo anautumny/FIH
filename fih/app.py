@@ -90,6 +90,8 @@ class GameApp:
 
     def apply_cheat(self, code):
         from fih.gameplay.cheats import code_region, prepare_code
+        from fih.screens.harbor import HarborState
+        from fih.screens.abyss import AbyssState
         if self.progress is None:
             raise ValueError('Start an adventure first.')
         region = code_region(code, self.progress.current_region)
@@ -98,15 +100,31 @@ class GameApp:
         if not self.save_progress():
             raise ValueError('Could not save. Code was not applied.')
         progress = prepare_code(self.data, self.progress, code, world.map['spawn'][0])
+        source_shore = next((state for state in self.states.stack if isinstance(state, HarborState)), None)
+        full_unlock = code.strip().upper() == 'BALIKPASSION'
+        held_index = None
+        if full_unlock and source_shore is not None:
+            progress.player_x = float(source_shore.player.x)
+            held_index = next((i for i, catch in enumerate(self.progress.inventory_fish)
+                               if catch is source_shore.held_catch), None)
         if not self.saves.save(progress):
             raise ValueError('Could not save. Code was not applied.')
         self.progress, self.world = progress, world
-        if code.strip().upper() == 'BALIKPASSION':
-            from fih.screens.abyss import VictoryState
-            self.states.reset(VictoryState(self))
+        if full_unlock:
+            from fih.screens.overlays import MessageState
+            shore = AbyssState(self) if region == 'final_boss' else HarborState(self)
+            self.states.reset(shore)
+            if source_shore is not None:
+                shore.player.facing = source_shore.player.facing
+                shore.camera = source_shore.camera
+                shore.selected_slot = source_shore.selected_slot
+                if held_index is not None:
+                    shore.held_catch = progress.inventory_fish[held_index]
+                shore.sync_held_rod()
+            self.states.push(MessageState(self, 'Everything unlocked',
+                'All islands and equipment unlocked.\nFish index revealed.\n'
+                'At least 100 of every bait.\n+1,000,000 gold.'))
         else:
-            from fih.screens.harbor import HarborState
-            from fih.screens.abyss import AbyssState
             from fih.screens.boss import BossState
             shore = AbyssState(self) if region == 'final_boss' else HarborState(self)
             self.states.reset(shore)

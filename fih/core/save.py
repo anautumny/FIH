@@ -34,6 +34,7 @@ class Progress:
     player_x: float = 76.0
     weather_seed: int = field(default_factory=lambda: random.SystemRandom().randrange(2**31))
     boss_inventory_version: int = 1
+    ending_seen: bool = False
 
     def to_dict(self):
         return {"version": SCHEMA_VERSION, **asdict(self)}
@@ -43,9 +44,10 @@ class Progress:
         if (not isinstance(document, dict) or type(document.get("version")) is not int
                 or document["version"] != SCHEMA_VERSION):
             raise ValueError("Unsupported save format")
-        values = {key: document[key] for key in cls.__dataclass_fields__ if key not in ('weather_seed','boss_inventory_version')}
+        values = {key: document[key] for key in cls.__dataclass_fields__ if key not in ('weather_seed','boss_inventory_version','ending_seen')}
         values['weather_seed'] = document.get('weather_seed', 0)
         values['boss_inventory_version'] = document.get('boss_inventory_version',0)
+        values['ending_seen'] = document.get('ending_seen', 'abyssal_serpent' in document.get('captured_bosses', []))
         progress = cls(**values)
         progress.validate(data)
         if progress.boss_inventory_version==0:
@@ -111,6 +113,8 @@ class Progress:
                 "Invalid discoveries")
         require(ids(self.captured_bosses, data.bosses) and
                 set(self.captured_bosses).issubset(self.discoveries), "Invalid boss captures")
+        require(type(self.ending_seen) is bool and
+                (not self.ending_seen or 'abyssal_serpent' in self.captured_bosses), 'Invalid ending flag')
         require(ids(self.completed_regions, data.levels), "Invalid completed regions")
         ordered = list(data.levels)
         regional = ordered[:5]

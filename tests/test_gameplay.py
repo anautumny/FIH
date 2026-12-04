@@ -392,8 +392,8 @@ class GameplayAppTests(unittest.TestCase):
         self.app.travel("level_01")
         self.assertEqual(p.discoveries["ancient_catfish"], 1)
 
-    def test_completed_final_save_continues_to_victory_without_duplicate_reward(self):
-        from fih.screens.abyss import VictoryState
+    def test_completed_final_save_continues_to_shore_without_duplicate_reward(self):
+        from fih.screens.abyss import AbyssState
         from fih.screens.main_menu import MainMenuState
         p = self.app.progress
         p.discoveries = {f: 1 for f in self.app.data.fish}
@@ -406,13 +406,14 @@ class GameplayAppTests(unittest.TestCase):
         self.assertTrue(self.app.saves.save(p))
         self.app.states.reset(MainMenuState(self.app))
         self.press(pygame.K_RETURN)
-        self.assertIsInstance(self.app.states.current, VictoryState)
+        self.assertIsInstance(self.app.states.current, AbyssState)
         self.assertEqual(self.app.progress.owned_rods.count("leviathan_rod"), 1)
         self.app.render()
         self.press(pygame.K_ESCAPE)
+        self.app.states.current.to_menu()
         self.assertIsInstance(self.app.states.current, MainMenuState)
         self.press(pygame.K_RETURN)
-        self.assertIsInstance(self.app.states.current, VictoryState)
+        self.assertIsInstance(self.app.states.current, AbyssState)
 
     def test_final_reward_save_failure_retries_into_victory(self):
         from fih.screens.abyss import AbyssState, VictoryState
@@ -435,6 +436,11 @@ class GameplayAppTests(unittest.TestCase):
         self.assertTrue(self.app.save_progress())
         self.assertEqual(p.owned_rods.count("leviathan_rod"), 1)
         self.press(pygame.K_RETURN)
+        self.app.states.update(2)
+        self.press(pygame.K_RETURN)
+        from fih.screens.ending import EndingState
+        self.assertIsInstance(self.app.states.current, EndingState)
+        self.press(pygame.K_ESCAPE)
         self.assertIsInstance(self.app.states.current, VictoryState)
         self.assertEqual(p.owned_rods.count("leviathan_rod"), 1)
 

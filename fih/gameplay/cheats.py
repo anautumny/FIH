@@ -24,8 +24,7 @@ def code_region(code, current_region):
     code = code.strip().upper()
     if code != 'BALIKPASSION' and code != 'BOSS' and code not in BOSS_CODES:
         raise ValueError('Unknown code.')
-    return ('final_boss' if code == 'BALIKPASSION' else
-            current_region if code == 'BOSS' else BOSS_CODES[code])
+    return current_region if code in ('BALIKPASSION', 'BOSS') else BOSS_CODES[code]
 
 
 def prepare_code(data, original, code, spawn_x):
@@ -65,6 +64,7 @@ def prepare_code(data, original, code, spawn_x):
                 progress.owned_rods.append(rod_id)
             progress.equipped_rod = rod_id
 
-    progress.current_region = region
-    progress.player_x = float(spawn_x)
+    if code != 'BALIKPASSION':
+        progress.current_region = region
+        progress.player_x = float(spawn_x)
     return progress

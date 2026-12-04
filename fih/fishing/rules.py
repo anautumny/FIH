@@ -21,6 +21,8 @@ def baited_rod(rod, bait=None):
         return rod
     effective = dict(rod)
     base = max(0, min(90, rod['resilience_pct']))
+    effective['movement_resilience_pct'] = rod['resilience_pct']
+    effective['bait_calm_pct'] = resilience
     effective['resilience_pct'] = min(90, base + (100-base) * resilience / 100)
     effective['control_pct'] = min(100, rod['control_pct'] + control)
     return effective

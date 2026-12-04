@@ -22,14 +22,18 @@ def progress_gain(fish):
     return max(12, 24 - .9 * difficulty) * (1 - progress_speed_penalty(fish) / 100)
 
 
+def resilience_factor(rod, strength=.7):
+    resilience = min(90, max(0, rod.get('movement_resilience_pct', rod['resilience_pct'])))
+    bait = min(30, max(0, rod.get('bait_calm_pct', 0)))
+    return max(.25, (1 - strength * resilience / 100) * (1 - bait / 100))
+
+
 def movement_factor(rod, fish):
-    resilience = min(90, max(0, rod['resilience_pct']))
-    return RARITY_ACTIVITY.get(fish.get('rarity', 'common'), 1.0) * (1 - .35 * resilience / 100)
+    return RARITY_ACTIVITY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod)
 
 
 def turn_frequency_factor(rod, fish):
-    resilience = min(90, max(0, rod['resilience_pct']))
-    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * (1 - .35 * resilience / 100)
+    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod, .55)
 
 
 def control_height(rod, track_height=TRACK_HEIGHT):
@@ -71,7 +75,7 @@ class Reeling:
 
     @property
     def bar_height(self):
-        return control_height(self.rod) * (.85 if self.fish.get('boss_encounter') else 1)
+        return control_height(self.rod) * (.95 if self.fish.get('boss_encounter') else 1)
     @property
     def inside(self): return abs(self.fish_y-self.bar_y) <= self.bar_height/2
 
@@ -117,13 +121,14 @@ class Reeling:
     def _step(self,dt,held):
         self.elapsed+=dt; self.change_in-=dt
         d=max(1,min(10,self.fish.get('difficulty',1)))
-        activity = movement_factor(self.rod, self.fish)
-        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier)
+        activity = RARITY_ACTIVITY.get(self.fish.get('rarity', 'common'), 1.0)
         pattern=self.fish.get('movement_pattern','smooth')
         interval=self.fish.get('direction_change_seconds',max(.35,1.8-.12*d)) / turn_frequency_factor(self.rod, self.fish)
         if self.change_in<=0:
             self.choose_movement(d, pattern, interval)
-            speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier)
+        # Cap the unmodified burst first so resilience always slows it, even
+        # when a difficult fish would otherwise saturate the speed limit.
+        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier) * resilience_factor(self.rod)
         delta=self.target_y-self.fish_y
         response = {'smooth': 10, 'hover': 8, 'sink': 10, 'zigzag': 14, 'dart': 20}.get(pattern, 10)
         response *= self.response_multiplier

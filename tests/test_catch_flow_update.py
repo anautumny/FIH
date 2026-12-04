@@ -174,10 +174,13 @@ class CatchFlowEngineTests(unittest.TestCase):
         self.app.states.push(battle);battle.encounter.state='captured'
         battle.award();gold=p.gold;battle.award()
         self.assertEqual(p.gold,gold);self.assertEqual(p.discoveries['ancient_catfish'],1)
-        battle.confirm();self.assertIsInstance(self.app.states.current,RegionUnlockedState)
+        battle.confirm()
+        self.app.states.update(2);self.app.states.current.finish()
+        self.assertIsInstance(self.app.states.current,RegionUnlockedState)
         self.app.states.pop()
         second=BossState(self.app,self.shore,'ancient_catfish',catch_probability=.1)
         self.app.states.push(second);second.encounter.state='captured';second.award();second.confirm()
+        self.app.states.update(2);self.app.states.current.finish()
         self.assertIs(self.app.states.current,self.shore)
         self.assertEqual(p.gold,gold);self.assertEqual(p.discoveries['ancient_catfish'],2)
 
