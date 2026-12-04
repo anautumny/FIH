@@ -96,6 +96,10 @@ def audit(root=ROOT, decode=False):
     rod_by_id = {r["id"]: r for r in rods}
     bait_ids = {b["id"] for b in baits}
     boss_by_id = {b["id"]: b for b in bosses}
+    for f in fish:
+        resilience = f.get('resilience_pct')
+        if type(resilience) is not int or not 0 <= resilience <= 90:
+            errors.append(f"{f['id']}: invalid fish resilience")
     global_catches=[f for f in fish if f.get('global_catch')]
     if len(global_catches)!=2 or {f['kind'] for f in global_catches}!={'secret','trash'}:
         errors.append('Expected one global secret and one global trash catch')
@@ -141,6 +145,8 @@ def audit(root=ROOT, decode=False):
                 if rod is None or rod["max_kg"] < f["weight_max_kg"]:
                     errors.append(f"{f['id']}: impossible required rod capacity")
                 boss = boss_by_id.get(f["id"], {})
+                if boss.get('resilience_pct') != f.get('resilience_pct'):
+                    errors.append(f"{f['id']}: conflicting boss resilience")
                 if boss.get('progress_speed_penalty_pct') != penalty:
                     errors.append(f"{f['id']}: conflicting boss progress-speed penalty")
                 if boss.get("required_rod_id") != f["required_rod_id"]:

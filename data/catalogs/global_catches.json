@@ -30,7 +30,8 @@
     "progress_speed_penalty_pct": 45,
     "fixed_bite_chance": 0.0012,
     "expansion": true,
-    "global_catch": true
+    "global_catch": true,
+    "resilience_pct": 24
   },
   {
     "id": "brep_ni_raffy",
@@ -63,6 +64,7 @@
     "progress_speed_penalty_pct": 0,
     "fixed_bite_chance": 0.005,
     "expansion": true,
-    "global_catch": true
+    "global_catch": true,
+    "resilience_pct": 8
   }
 ]

@@ -22,22 +22,27 @@ def progress_gain(fish):
     return max(12, 24 - .9 * difficulty) * (1 - progress_speed_penalty(fish) / 100)
 
 
-def resilience_factor(rod, strength=.7):
+def resilience_factor(rod, fish, strength=.7):
+    """Equipment calms motion; resilient fish resist part of that calming."""
     resilience = min(90, max(0, rod.get('movement_resilience_pct', rod['resilience_pct'])))
     bait = min(30, max(0, rod.get('bait_calm_pct', 0)))
-    return max(.25, (1 - strength * resilience / 100) * (1 - bait / 100))
+    fish_resilience = min(90, max(0, fish.get('resilience_pct', 0)))
+    calmability = 1 - .6 * fish_resilience / 100
+    return max(.35, (1 - strength * resilience / 100 * calmability) *
+               (1 - bait / 100 * calmability))
 
 
 def movement_factor(rod, fish):
-    return RARITY_ACTIVITY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod)
+    return RARITY_ACTIVITY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod, fish)
 
 
 def turn_frequency_factor(rod, fish):
-    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod, .55)
+    return RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) * resilience_factor(rod, fish, .55)
 
 
 def control_height(rod, track_height=TRACK_HEIGHT):
-    return min(track_height * .55, max(12, track_height * .22 * (1 + rod['control_pct']/100)))
+    control = min(100, max(0, rod['control_pct']))
+    return track_height * (.20 + .14 * control / 100)
 
 
 def progress_loss(base, rod):
@@ -128,7 +133,7 @@ class Reeling:
             self.choose_movement(d, pattern, interval)
         # Cap the unmodified burst first so resilience always slows it, even
         # when a difficult fish would otherwise saturate the speed limit.
-        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier) * resilience_factor(self.rod)
+        speed=min(130, self.fish.get('swim_speed_px_s',20+6*d) * activity * self.speed_multiplier) * resilience_factor(self.rod, self.fish)
         delta=self.target_y-self.fish_y
         response = {'smooth': 10, 'hover': 8, 'sink': 10, 'zigzag': 14, 'dart': 20}.get(pattern, 10)
         response *= self.response_multiplier

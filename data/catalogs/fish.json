@@ -27,7 +27,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "Silvery schools gather near the pier, nosing at tiny drifting scraps when the water grows calm.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 8
   },
   {
     "id": "anchovy",
@@ -57,7 +58,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "day",
     "discovery_hint": "A restless little school follows soft crumbs through the shallows. Look for many ripples together.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 8
   },
   {
     "id": "mackerel",
@@ -87,7 +89,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "day",
     "discovery_hint": "A striped sprinter chases small prey beneath rippled water. It often follows a change in the air.",
-    "progress_speed_penalty_pct": 12
+    "progress_speed_penalty_pct": 12,
+    "resilience_pct": 12
   },
   {
     "id": "red_snapper",
@@ -117,7 +120,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "A red flash lurks beneath deeper ripples, waiting for a smaller swimmer to pass.",
-    "progress_speed_penalty_pct": 28
+    "progress_speed_penalty_pct": 28,
+    "resilience_pct": 18
   },
   {
     "id": "golden_koi",
@@ -147,7 +151,8 @@
     "preferred_weather": "fog",
     "preferred_time": "day",
     "discovery_hint": "A golden shimmer glides through hushed water near fresh reeds. Patience may reveal its path.",
-    "progress_speed_penalty_pct": 18
+    "progress_speed_penalty_pct": 18,
+    "resilience_pct": 24
   },
   {
     "id": "mullet",
@@ -178,7 +183,8 @@
     "preferred_time": "day",
     "discovery_hint": "A blunt silver nose follows crumbs where the village meets the tide.",
     "progress_speed_penalty_pct": 0,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 8
   },
   {
     "id": "mudskipper",
@@ -209,7 +215,8 @@
     "preferred_time": "day",
     "discovery_hint": "Two watchful eyes peek above muddy shallows after a gentle shower.",
     "progress_speed_penalty_pct": 0,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 8
   },
   {
     "id": "milkfish",
@@ -240,7 +247,8 @@
     "preferred_time": "day",
     "discovery_hint": "A bright forked tail cuts through sheltered water, searching for soft scraps.",
     "progress_speed_penalty_pct": 8,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 12
   },
   {
     "id": "ancient_catfish",
@@ -270,7 +278,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "An old whiskered giant stirs beneath the far pier. Learn the smaller residents and bring a stronger rod.",
-    "progress_speed_penalty_pct": 35
+    "progress_speed_penalty_pct": 35,
+    "resilience_pct": 25
   },
   {
     "id": "matt_tilapia",
@@ -302,7 +311,8 @@
     "discovery_hint": "An unlisted oddity slipped past the Balaring Harbor paperwork.",
     "progress_speed_penalty_pct": 47,
     "fixed_bite_chance": 0.0012,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "clownfish",
@@ -332,7 +342,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "A bright reef resident darts between shelter and open water, chasing tiny drifting morsels.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 12
   },
   {
     "id": "butterflyfish",
@@ -362,7 +373,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "Delicate fins flutter beside the reef. Fresh growth and drifting scraps draw this gentle visitor closer.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 12
   },
   {
     "id": "pufferfish",
@@ -392,7 +404,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "day",
     "discovery_hint": "A round little scavenger patrols sheltered water. It grows curious when small prey drifts by.",
-    "progress_speed_penalty_pct": 10
+    "progress_speed_penalty_pct": 10,
+    "resilience_pct": 18
   },
   {
     "id": "lionfish",
@@ -422,7 +435,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "night",
     "discovery_hint": "A striped hunter rests among sharp reef shadows, then slips out after smaller swimmers.",
-    "progress_speed_penalty_pct": 22
+    "progress_speed_penalty_pct": 22,
+    "resilience_pct": 24
   },
   {
     "id": "coral_jellyfish",
@@ -452,7 +466,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "night",
     "discovery_hint": "A soft glow drifts beyond the reef as the water cools. Follow the quiet pulses between ripples.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 30
   },
   {
     "id": "needlefish",
@@ -483,7 +498,8 @@
     "preferred_time": "day",
     "discovery_hint": "A thin silver spear skims the port surface after small drifting prey.",
     "progress_speed_penalty_pct": 12,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 18
   },
   {
     "id": "parrotfish",
@@ -514,7 +530,8 @@
     "preferred_time": "day",
     "discovery_hint": "A blunt beak nibbles around the reef while cargo ships rest nearby.",
     "progress_speed_penalty_pct": 5,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 18
   },
   {
     "id": "triggerfish",
@@ -545,7 +562,8 @@
     "preferred_time": "day",
     "discovery_hint": "A diamond-shaped reef defender stirs when the trading waters grow rough.",
     "progress_speed_penalty_pct": 25,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 24
   },
   {
     "id": "blue_tang",
@@ -576,7 +594,8 @@
     "preferred_time": "day",
     "discovery_hint": "A small blue flash disappears behind coral whenever the water brightens.",
     "progress_speed_penalty_pct": 20,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "coral_guardian",
@@ -606,7 +625,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "The reef hides a watchful giant. Learn its smaller residents before seeking the deepest coral waters.",
-    "progress_speed_penalty_pct": 42
+    "progress_speed_penalty_pct": 42,
+    "resilience_pct": 32
   },
   {
     "id": "gerald_gulp",
@@ -638,7 +658,8 @@
     "discovery_hint": "An unlisted oddity slipped past the Banago Coast paperwork.",
     "progress_speed_penalty_pct": 49,
     "fixed_bite_chance": 0.0012,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "silver_carp",
@@ -668,7 +689,8 @@
     "preferred_weather": "clear",
     "preferred_time": "day",
     "discovery_hint": "Silver scales flash close to the surface as fresh growth returns. Drifting crumbs draw curious ripples.",
-    "progress_speed_penalty_pct": 15
+    "progress_speed_penalty_pct": 15,
+    "resilience_pct": 18
   },
   {
     "id": "moon_sardine",
@@ -698,7 +720,8 @@
     "preferred_weather": "clear",
     "preferred_time": "night",
     "discovery_hint": "Pale schools shimmer beneath reflected stars. A faint glow beneath the surface may draw them closer.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 18
   },
   {
     "id": "dusky_bass",
@@ -728,7 +751,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "day",
     "discovery_hint": "A patient hunter waits below drifting leaves, watching for movement that falls from the bank.",
-    "progress_speed_penalty_pct": 25
+    "progress_speed_penalty_pct": 25,
+    "resilience_pct": 24
   },
   {
     "id": "nightfin",
@@ -758,7 +782,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "night",
     "discovery_hint": "A dark fin cuts through sheltered shadows. Small glimmers sometimes break its silent patrol.",
-    "progress_speed_penalty_pct": 12
+    "progress_speed_penalty_pct": 12,
+    "resilience_pct": 30
   },
   {
     "id": "phantom_eel",
@@ -788,7 +813,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "A long shape slips between blurred reflections. It follows the scent of soft prey into quiet water.",
-    "progress_speed_penalty_pct": 32
+    "progress_speed_penalty_pct": 32,
+    "resilience_pct": 36
   },
   {
     "id": "rabbitfish",
@@ -819,7 +845,8 @@
     "preferred_time": "day",
     "discovery_hint": "A pale grazing school lingers near the quiet shoreline and fallen leaves.",
     "progress_speed_penalty_pct": 0,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 18
   },
   {
     "id": "spotted_goby",
@@ -850,7 +877,8 @@
     "preferred_time": "day",
     "discovery_hint": "Brown spots vanish against sandy rock when a mist rolls across the huts.",
     "progress_speed_penalty_pct": 5,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 24
   },
   {
     "id": "threadfin",
@@ -881,7 +909,8 @@
     "preferred_time": "night",
     "discovery_hint": "Long feelers search the wet sand beneath a darkening coastal sky.",
     "progress_speed_penalty_pct": 22,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "silver_pompano",
@@ -912,7 +941,8 @@
     "preferred_time": "day",
     "discovery_hint": "A broad silver flank turns quietly between the limestone shadows.",
     "progress_speed_penalty_pct": 20,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "reef_wrasse",
@@ -943,7 +973,8 @@
     "preferred_time": "night",
     "discovery_hint": "Muted bands weave through the deeper reef when the calm shore turns restless.",
     "progress_speed_penalty_pct": 35,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 36
   },
   {
     "id": "moonlight_jellyfish",
@@ -973,7 +1004,8 @@
     "preferred_weather": "clear",
     "preferred_time": "night",
     "discovery_hint": "A great pale bell glows beyond the shore. Discover its smaller neighbours before following its rings.",
-    "progress_speed_penalty_pct": 38
+    "progress_speed_penalty_pct": 38,
+    "resilience_pct": 40
   },
   {
     "id": "raffy_puffamos",
@@ -1005,7 +1037,8 @@
     "discovery_hint": "An unlisted oddity slipped past the Sipalay Shores paperwork.",
     "progress_speed_penalty_pct": 51,
     "fixed_bite_chance": 0.0012,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "cavefish",
@@ -1035,7 +1068,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "A shy pale resident hugs the dim stones. Search where the water stays cool and drifting food settles.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 24
   },
   {
     "id": "silverfin",
@@ -1065,7 +1099,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "day",
     "discovery_hint": "Quick silver flashes follow fresh water over the stones. Small tumbling morsels catch their attention.",
-    "progress_speed_penalty_pct": 8
+    "progress_speed_penalty_pct": 8,
+    "resilience_pct": 24
   },
   {
     "id": "crystal_perch",
@@ -1095,7 +1130,8 @@
     "preferred_weather": "clear",
     "preferred_time": "night",
     "discovery_hint": "A glassy shape rests in cold, still water. A small glimmer can disturb its patient watch.",
-    "progress_speed_penalty_pct": 15
+    "progress_speed_penalty_pct": 15,
+    "resilience_pct": 30
   },
   {
     "id": "sapphire_trout",
@@ -1125,7 +1161,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "day",
     "discovery_hint": "A blue streak races through moving water. It watches the current for smaller swimmers.",
-    "progress_speed_penalty_pct": 30
+    "progress_speed_penalty_pct": 30,
+    "resilience_pct": 36
   },
   {
     "id": "prismatic_ray",
@@ -1155,7 +1192,8 @@
     "preferred_weather": "fog",
     "preferred_time": "day",
     "discovery_hint": "Many colours flicker beneath veiled reflections. An unusual scent may bring this quiet wanderer closer.",
-    "progress_speed_penalty_pct": 40
+    "progress_speed_penalty_pct": 40,
+    "resilience_pct": 42
   },
   {
     "id": "brook_trout",
@@ -1186,7 +1224,8 @@
     "preferred_time": "day",
     "discovery_hint": "Pale spots follow cool rivulets down from the wooded mountain slopes.",
     "progress_speed_penalty_pct": 5,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 24
   },
   {
     "id": "mountain_loach",
@@ -1217,7 +1256,8 @@
     "preferred_time": "day",
     "discovery_hint": "Short whiskers sweep the stones beneath the stream, rarely leaving shelter.",
     "progress_speed_penalty_pct": 0,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 24
   },
   {
     "id": "river_catfish",
@@ -1248,7 +1288,8 @@
     "preferred_time": "night",
     "discovery_hint": "A broad brown head noses through the riverbed after the lodge lights fade.",
     "progress_speed_penalty_pct": 15,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "mahseer",
@@ -1279,7 +1320,8 @@
     "preferred_time": "day",
     "discovery_hint": "A bronze river runner tests the strong current below a rain-fed cascade.",
     "progress_speed_penalty_pct": 28,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 36
   },
   {
     "id": "rainbow_dace",
@@ -1310,7 +1352,8 @@
     "preferred_time": "day",
     "discovery_hint": "One quiet stripe catches the mountain light before slipping under the mist.",
     "progress_speed_penalty_pct": 18,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 36
   },
   {
     "id": "stone_carp",
@@ -1341,7 +1384,8 @@
     "preferred_time": "day",
     "discovery_hint": "A heavy stone-grey body waits in the coldest clear mountain pool.",
     "progress_speed_penalty_pct": 40,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 42
   },
   {
     "id": "thunder_eel",
@@ -1371,7 +1415,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "night",
     "discovery_hint": "Restless water hides a powerful spark. Learn the local residents before testing the deepest pool.",
-    "progress_speed_penalty_pct": 55
+    "progress_speed_penalty_pct": 55,
+    "resilience_pct": 48
   },
   {
     "id": "karl_chonkuello",
@@ -1403,7 +1448,8 @@
     "discovery_hint": "An unlisted oddity slipped past the Patag Highlands paperwork.",
     "progress_speed_penalty_pct": 53,
     "fixed_bite_chance": 0.0012,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "ashfish",
@@ -1433,7 +1479,8 @@
     "preferred_weather": "cloudy",
     "preferred_time": "day",
     "discovery_hint": "A soot-coloured scavenger noses through dim water, searching for scraps near the bottom.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 30
   },
   {
     "id": "shadow_bass",
@@ -1463,7 +1510,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "A heavy shadow waits where reflections fade. It strikes when a smaller swimmer wanders too close.",
-    "progress_speed_penalty_pct": 0
+    "progress_speed_penalty_pct": 0,
+    "resilience_pct": 30
   },
   {
     "id": "bonefish",
@@ -1493,7 +1541,8 @@
     "preferred_weather": "clear",
     "preferred_time": "night",
     "discovery_hint": "A pale shape glides above the deep floor. Soft prey draws it out of the cold stillness.",
-    "progress_speed_penalty_pct": 18
+    "progress_speed_penalty_pct": 18,
+    "resilience_pct": 36
   },
   {
     "id": "obsidian_ray",
@@ -1523,7 +1572,8 @@
     "preferred_weather": "drizzle",
     "preferred_time": "night",
     "discovery_hint": "A broad dark shape passes beneath broken reflections. Watch where the deep water begins to stir.",
-    "progress_speed_penalty_pct": 38
+    "progress_speed_penalty_pct": 38,
+    "resilience_pct": 42
   },
   {
     "id": "void_angler",
@@ -1553,7 +1603,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "A lonely glimmer hangs in the deepest gloom. Something unusual may tempt its hidden owner.",
-    "progress_speed_penalty_pct": 52
+    "progress_speed_penalty_pct": 52,
+    "resilience_pct": 48
   },
   {
     "id": "glass_eel",
@@ -1584,7 +1635,8 @@
     "preferred_time": "night",
     "discovery_hint": "A pale ribbon slips between the old pillars whenever the coast turns hazy.",
     "progress_speed_penalty_pct": 10,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "gloom_grouper",
@@ -1615,7 +1667,8 @@
     "preferred_time": "night",
     "discovery_hint": "A wide mouth waits beneath the broken masonry for wandering smaller prey.",
     "progress_speed_penalty_pct": 20,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 36
   },
   {
     "id": "dusk_stingray",
@@ -1646,7 +1699,8 @@
     "preferred_time": "night",
     "discovery_hint": "A dark diamond passes under the ruined dock as rough weather closes in.",
     "progress_speed_penalty_pct": 38,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 42
   },
   {
     "id": "lantern_smelt",
@@ -1677,7 +1731,8 @@
     "preferred_time": "night",
     "discovery_hint": "Two faint lights drift together below the abandoned coastal landmarks.",
     "progress_speed_penalty_pct": 8,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 36
   },
   {
     "id": "ghost_moray",
@@ -1708,7 +1763,8 @@
     "preferred_time": "night",
     "discovery_hint": "An ivory jaw opens briefly in the gaps between submerged arch stones.",
     "progress_speed_penalty_pct": 42,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 42
   },
   {
     "id": "ruin_coelacanth",
@@ -1739,7 +1795,8 @@
     "preferred_time": "night",
     "discovery_hint": "Ancient lobed fins stir under the ruins when a flash lights the coast.",
     "progress_speed_penalty_pct": 52,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 48
   },
   {
     "id": "night_oarfish",
@@ -1770,7 +1827,8 @@
     "preferred_time": "night",
     "discovery_hint": "A long fin crest traces the deepest old channel after the horizon darkens.",
     "progress_speed_penalty_pct": 55,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 48
   },
   {
     "id": "phantom_shark",
@@ -1800,7 +1858,8 @@
     "preferred_weather": "fog",
     "preferred_time": "night",
     "discovery_hint": "A great shape circles beyond clear sight. Know the smaller residents before following its wake.",
-    "progress_speed_penalty_pct": 60
+    "progress_speed_penalty_pct": 60,
+    "resilience_pct": 55
   },
   {
     "id": "sir_raffishington",
@@ -1832,7 +1891,8 @@
     "discovery_hint": "An unlisted oddity slipped past the Mambulac Depths paperwork.",
     "progress_speed_penalty_pct": 55,
     "fixed_bite_chance": 0.0012,
-    "expansion": true
+    "expansion": true,
+    "resilience_pct": 30
   },
   {
     "id": "abyssal_serpent",
@@ -1863,7 +1923,8 @@
     "preferred_weather": "clear",
     "preferred_time": "night",
     "discovery_hint": "An ancient presence coils beyond the last shore. Gather the island trophies before seeking its wake.",
-    "progress_speed_penalty_pct": 65
+    "progress_speed_penalty_pct": 65,
+    "resilience_pct": 55
   },
   {
     "id": "cennejay_ray",
@@ -1896,7 +1957,8 @@
     "progress_speed_penalty_pct": 45,
     "fixed_bite_chance": 0.0012,
     "expansion": true,
-    "global_catch": true
+    "global_catch": true,
+    "resilience_pct": 24
   },
   {
     "id": "brep_ni_raffy",
@@ -1929,6 +1991,7 @@
     "progress_speed_penalty_pct": 0,
     "fixed_bite_chance": 0.005,
     "expansion": true,
-    "global_catch": true
+    "global_catch": true,
+    "resilience_pct": 8
   }
 ]

@@ -19,6 +19,9 @@ class GameData:
                     or (fish['kind']=='trash') != (fish.get('rarity')=='trash')):
                 raise ValueError(f"Invalid fish category: {fish['id']}")
             penalty = fish.get('progress_speed_penalty_pct')
+            resilience = fish.get('resilience_pct')
+            if type(resilience) is not int or not 0 <= resilience <= 90:
+                raise ValueError(f"Invalid fish resilience: {fish['id']}")
             if type(penalty) is not int or not 0 <= penalty <= 90:
                 raise ValueError(f"Invalid progress-speed penalty: {fish['id']}")
             optional=fish['kind'] in ('secret','trash')
@@ -39,6 +42,8 @@ class GameData:
                     or not isinstance(fish.get('discovery_hint'), str) or not fish['discovery_hint'].strip()):
                 raise ValueError(f"Invalid fishing preferences or clue: {fish['id']}")
         for boss in self.bosses.values():
+            if boss.get('resilience_pct') != self.fish[boss['id']]['resilience_pct']:
+                raise ValueError(f"Boss resilience differs from its fish profile: {boss['id']}")
             if boss.get('progress_speed_penalty_pct') != self.fish[boss['id']]['progress_speed_penalty_pct']:
                 raise ValueError(f"Boss progress-speed penalty differs from its fish profile: {boss['id']}")
 

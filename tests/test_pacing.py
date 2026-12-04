@@ -54,7 +54,7 @@ class ReelPacingTests(unittest.TestCase):
             self.assertEqual(progress_speed_penalty(e.reeling.fish), self.data.fish[boss['id']]['progress_speed_penalty_pct'])
             self.assertEqual(e.reeling.ready_remaining, READY_SECONDS)
             for _ in range(4): e.tick(.25, held=True)
-            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 40))
+            self.assertEqual((e.reeling.bar_y, e.reeling.fish_y, e.reeling.progress), (62, 62, 20))
             self.assertEqual(e.resistance, 100)
         e.reeling.ready_remaining = READY_SECONDS
         e.reeling.tick(100, True)
@@ -104,7 +104,7 @@ class ReelPacingTests(unittest.TestCase):
                 fish = dict(self.data.fish['mackerel'], rarity=rarity)
                 reel = Reeling(rod, fish, rng=random.Random(21), ready_remaining=0)
                 changes = 0
-                for _ in range(1200):
+                for _ in range(3600):
                     before = reel.target_y
                     reel.tick(1 / 120, False)
                     changes += before != reel.target_y

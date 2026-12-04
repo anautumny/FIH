@@ -182,9 +182,10 @@ class Encounter:
                 difficulty=self.boss.get('reeling_difficulty',5)+(1 if self.phase==2 else 0)
                 self.reeling=Reeling(self.rod,{'rarity':'legendary','difficulty':difficulty,
                     'progress_speed_penalty_pct':self.boss.get('progress_speed_penalty_pct',0),
+                    'resilience_pct':self.boss['resilience_pct'],
                     'movement_pattern':'dart' if self.phase==2 else self.boss.get('reeling_pattern','zigzag'),
                     'boss_encounter': True},
-                    progress=40,rng=random.Random(self.rng.getrandbits(64)))
+                    progress=20,rng=random.Random(self.rng.getrandbits(64)))
                 return
             if self.pattern == 'rain':
                 # Lock an aimed shot when it spawns. Falling shots never home

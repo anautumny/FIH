@@ -81,6 +81,7 @@ class FishIndexState(EconomyState):
             capacity_text = 'Fits any rod' if novelty else f'>= {capacity:,} kg'
             description = (summary + '\n' +
                            f"Weight: {weight}\n"
+                           f"Resilience: {f['resilience_pct']}% (resists calming)\n"
                            f"Preferred bait: {bait}\nPreferred season: {f['preferred_season'].title()}\n"
                            f"Preferred time: {f['preferred_time'].title()}\nPreferred weather: {'Any' if novelty else WEATHER_LABELS[f['preferred_weather']]}\n"
                            f"Rod: {rod}\nCapacity: {capacity_text}\nSpot: {spot}\n\n"
