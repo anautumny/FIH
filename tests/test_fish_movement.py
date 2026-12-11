@@ -48,6 +48,18 @@ class FishMovementTests(unittest.TestCase):
                     break
             self.assertEqual(reel.state, 'caught', seed)
 
+    def test_common_fish_swim_visibly_at_the_start_even_with_upgraded_rods(self):
+        for rod_id in ('wooden_rod', 'copper_rod', 'leviathan_rod'):
+            for fish_id in ('sardine', 'anchovy'):
+                for seed in range(12):
+                    with self.subTest(rod=rod_id, fish=fish_id, seed=seed):
+                        reel = Reeling(RODS[rod_id], FISH[fish_id], rng=random.Random(seed), ready_remaining=0)
+                        positions = [reel.fish_y]
+                        for _ in range(120):
+                            reel.tick(1 / 120, reel.bar_y + reel.velocity * .18 > reel.fish_y)
+                            positions.append(reel.fish_y)
+                        self.assertGreaterEqual(max(positions) - min(positions), 6)
+
     def test_boss_control_zone_is_tighter_without_removing_rod_upgrades(self):
         fish = dict(FISH['abyssal_serpent'], boss_encounter=True)
         boss = Reeling(RODS['abyssal_rod'], fish)

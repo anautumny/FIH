@@ -33,9 +33,14 @@ def remaining_resilience(rod, fish):
     return max(0, fish_resilience - min(100, max(0, rod['resilience_pct'])))
 
 
+def uses_boss_movement(fish):
+    return fish.get('boss_encounter') or fish.get('kind') in ('regional_boss', 'final_boss')
+
+
 def resilience_factor(rod, fish):
-    # Even a fully calmed fish can make tiny movements between long pauses.
-    return .02 + .98 * remaining_resilience(rod, fish) / 100
+    # Ordinary catches need a readable swim even when the rod fully calms them.
+    minimum = .02 if uses_boss_movement(fish) else .68
+    return minimum + (1 - minimum) * remaining_resilience(rod, fish) / 100
 
 
 def movement_factor(rod, fish):
@@ -44,8 +49,9 @@ def movement_factor(rod, fish):
 
 def turn_frequency_factor(rod, fish):
     remaining = remaining_resilience(rod, fish) / 100
-    return (RARITY_TURN_FREQUENCY.get(fish.get('rarity', 'common'), 1.0) *
-            (.15 + .85 * remaining))
+    rarity = fish.get('rarity', 'common')
+    minimum = .15 if uses_boss_movement(fish) else .75
+    return RARITY_TURN_FREQUENCY.get(rarity, 1.0) * (minimum + (1 - minimum) * remaining)
 
 
 def control_height(rod, track_height=TRACK_HEIGHT):
@@ -107,9 +113,13 @@ class Reeling:
     def choose_movement(self, difficulty, pattern, interval):
         """Vary intent, tempo and distance per segment, without fixed alternation."""
         modes = ('cruise', 'drift', 'burst', 'feint', 'pause')
-        pressure = remaining_resilience(self.rod, self.fish) / 90
-        calmness = max(0, 1 - remaining_resilience(self.rod, self.fish) / 40)
-        pause_weight = 0 if self.movement_mode == 'pause' else 1 + 24 * calmness**2
+        boss = uses_boss_movement(self.fish)
+        resilience = remaining_resilience(self.rod, self.fish)
+        pressure = resilience / 90
+        calmness = max(0, 1 - resilience / 40)
+        pause_weight = 1 + (24 if boss else 2) * calmness**2
+        if self.movement_mode == 'pause' or (not boss and self.elapsed <= 1 / 120):
+            pause_weight = 0
         self.movement_mode = self.rng.choices(modes,
             (5, 3, .3 + difficulty * .25 * pressure,
              max(0, difficulty - 2) * .3 * pressure, pause_weight))[0]
@@ -120,11 +130,17 @@ class Reeling:
         self.response_multiplier = self.rng.uniform(.75, 1.25)
         self.change_in = max(.18, interval * self.rng.uniform(.55, 1.65) *
                              (.55 if mode in ('burst', 'feint', 'pause') else 1))
+        if not boss:
+            self.change_in = min(1.8, self.change_in)
         if mode == 'pause':
-            self.change_in = self.rng.uniform(1.4, 3.0) * (1 + 1.5 * calmness)
+            if boss:
+                self.change_in = self.rng.uniform(1.4, 3.0) * (1 + 1.5 * calmness)
+            else:
+                self.change_in = self.rng.uniform(.22, .42) * (1 + .5 * calmness)
             self.fish_velocity = 0
-            target = self.fish_y
-        elif mode == 'feint':
+            self.target_y = self.fish_y
+            return
+        if mode == 'feint':
             direction = -1 if self.fish_velocity > 0 else 1
             target = self.fish_y + direction * self.rng.uniform(8, 24)
         elif (pattern == 'hover' and mode != 'burst') or mode == 'drift':
@@ -135,9 +151,14 @@ class Reeling:
             target = self.rng.uniform(6, 38) if self.fish_y > TRACK_HEIGHT / 2 else self.rng.uniform(86, TRACK_HEIGHT - 6)
         else:
             target = self.rng.uniform(6, TRACK_HEIGHT - 6)
-        distance = 3 + remaining_resilience(self.rod, self.fish) * 2
-        target = max(self.fish_y-distance, min(self.fish_y+distance, target))
-        self.target_y = max(6, min(TRACK_HEIGHT - 6, target))
+        target = max(6, min(TRACK_HEIGHT - 6, target))
+        if not boss and abs(target - self.fish_y) < 12:
+            # Give short swims enough room to show on the pixel-art meter.
+            target = self.fish_y + math.copysign(12, target - self.fish_y)
+            if not 6 <= target <= TRACK_HEIGHT - 6:
+                target = 2 * self.fish_y - target
+        distance = (3 if boss else 22) + resilience * 2
+        self.target_y = max(self.fish_y - distance, min(self.fish_y + distance, target))
 
     def _step(self,dt,held):
         self.elapsed+=dt; self.change_in-=dt

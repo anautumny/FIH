@@ -13,7 +13,7 @@ from fih.core.data import GameData
 
 class ResilienceSlowdownTests(unittest.TestCase):
     def burst(self, rod, fish_resilience=90):
-        fish={'rarity':'legendary','difficulty':10,'movement_pattern':'dart','swim_speed_px_s':300,
+        fish={'rarity':'legendary','boss_encounter':True,'difficulty':10,'movement_pattern':'dart','swim_speed_px_s':300,
               'resilience_pct':fish_resilience}
         reel=Reeling(rod,fish,rng=random.Random(5),ready_remaining=0,fish_y=6,
                      target_y=118,change_in=100,speed_multiplier=1.55)
@@ -27,7 +27,7 @@ class ResilienceSlowdownTests(unittest.TestCase):
             distance,velocity=self.burst(rod)
             samples.append(distance)
             self.assertAlmostEqual(distance/samples[0],(.02+.98*(90-value)/100)/.902,places=6)
-            self.assertLessEqual(velocity,130*resilience_factor(rod,{'resilience_pct':90}))
+            self.assertLessEqual(velocity,130*resilience_factor(rod,{'resilience_pct':90,'boss_encounter':True}))
         self.assertTrue(all(a>b for a,b in zip(samples,samples[1:])))
         self.assertLess(samples[-1],samples[0]*.4)
 
@@ -49,7 +49,7 @@ class ResilienceSlowdownTests(unittest.TestCase):
         helped=baited_rod(rod,{'resilience_bonus_pct':25})
         samples=[]
         for fish_resilience in (10,40,70,90):
-            fish={'rarity':'legendary','resilience_pct':fish_resilience}
+            fish={'rarity':'legendary','resilience_pct':fish_resilience,'boss_encounter':True}
             unassisted=self.burst(dict(rod,resilience_pct=0),fish_resilience)[0]
             base=self.burst(rod,fish_resilience)[0]
             baited=self.burst(helped,fish_resilience)[0]
@@ -63,7 +63,7 @@ class ResilienceSlowdownTests(unittest.TestCase):
 
     def test_zero_remaining_resilience_has_tiny_movements_and_long_freezes(self):
         rod=baited_rod({'resilience_pct':65,'control_pct':65},{'resilience_bonus_pct':25})
-        fish={'resilience_pct':90,'difficulty':10,'rarity':'legendary'}
+        fish={'resilience_pct':90,'difficulty':10,'rarity':'legendary','boss_encounter':True}
         reel=Reeling(rod,fish,rng=random.Random(9),ready_remaining=0)
         frozen=moving=0
         for _ in range(3600):
@@ -87,7 +87,7 @@ class ResilienceSlowdownTests(unittest.TestCase):
 
     def test_low_remaining_resilience_has_actual_freezes_between_movements(self):
         rod={'resilience_pct':55,'control_pct':65}
-        fish={'resilience_pct':60,'difficulty':9,'rarity':'legendary','movement_pattern':'dart'}
+        fish={'resilience_pct':60,'difficulty':9,'rarity':'legendary','movement_pattern':'dart','boss_encounter':True}
         frozen=moving=0
         longest_freeze=streak=0
         reel=Reeling(rod,fish,rng=random.Random(6),ready_remaining=0)
